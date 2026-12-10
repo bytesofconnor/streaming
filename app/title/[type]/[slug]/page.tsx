@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { PosterArt } from "@/components/Artwork";
 import { artworkFor } from "@/lib/artwork/resolve";
 import { vseeSlow, type TitleDetail } from "@/lib/vsee";
@@ -11,7 +12,15 @@ function rank(value?: string | null) {
   return index === -1 ? RANK.length : index;
 }
 
-export default async function TitlePage({ params }: { params: Promise<{ type: string; slug: string }> }) {
+export default function TitlePage({ params }: { params: Promise<{ type: string; slug: string }> }) {
+  return (
+    <Suspense fallback={<p className="text-lg text-[#d7c4a3]">Opening the title…</p>}>
+      <TitleBody params={params} />
+    </Suspense>
+  );
+}
+
+async function TitleBody({ params }: { params: Promise<{ type: string; slug: string }> }) {
   const { type, slug } = await params;
   if (type !== "movie" && type !== "show") {
     return <p>Unknown title.</p>;
@@ -71,7 +80,7 @@ export default async function TitlePage({ params }: { params: Promise<{ type: st
         ) : null}
       </section>
       <Link href={`/ask?q=${encodeURIComponent(title.title)}`} className="mt-4 inline-block text-sm text-[#f0b45a]">
-        Ask the remote
+        Search this title
       </Link>
     </article>
   );

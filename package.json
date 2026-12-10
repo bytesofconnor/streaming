@@ -1,12 +1,16 @@
 {
-  "name": "vsee-next",
+  "name": "stream-city",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/resolve.test.mts",
+    "test:data": "node --experimental-strip-types --test tests/data.test.mts",
+    "test:a11y": "playwright test"
   },
   "dependencies": {
     "d3-geo": "^3.1.2",
@@ -17,6 +21,8 @@
     "world-atlas": "^2.0.2"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/d3-geo": "^3.1.1",
     "@types/node": "^20",

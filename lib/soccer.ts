@@ -84,6 +84,7 @@ async function espn(path: string) {
   cacheLife("hours");
   const res = await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/" + path, {
     headers: { accept: "application/json" },
+    signal: AbortSignal.timeout(8000),
   });
   if (!res.ok) throw new Error(`${res.status} ${path}`);
   return res.json();
@@ -274,6 +275,8 @@ function attach(game: SoccerGame, guide: GuideChannel[]) {
 }
 
 export async function weekOfSoccer(): Promise<SoccerGame[]> {
+  "use cache";
+  cacheLife("hours");
   const games: SoccerGame[] = [];
   const seen = new Set<string>();
   const take = (leagueId: string, league: string, payload: { events?: Record<string, unknown>[]; leagues?: { logos?: { href?: string; width?: number; height?: number; rel?: string[] }[] }[] }) => {

@@ -1,11 +1,13 @@
 @import "tailwindcss";
 
 :root {
+  --font-outfit: var(--font-inter), "Inter", sans-serif;
+  --font-fraunces: var(--font-inter), "Inter", sans-serif;
   --bg: #0e0d0b;
   --card: #191714;
   --line: #2e2a24;
   --text: #f6f1e7;
-  --muted: #b4a898;
+  --muted: #d7c4a3;
   --amber: #f0b45a;
   --live: #ff5d3a;
 }
@@ -26,6 +28,22 @@ body {
 
 a {
   color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid #f0b45a;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 ::selection {

@@ -1,8 +1,17 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { PosterArt } from "@/components/Artwork";
 import { filmMatch, filmsAtPlace, getGraph, storedArtwork } from "@/lib/data/store";
 
-export default async function PlacePage({ params }: { params: Promise<{ place: string }> }) {
+export default function PlacePage({ params }: { params: Promise<{ place: string }> }) {
+  return (
+    <Suspense fallback={<p className="text-lg text-[#d7c4a3]">Opening the map…</p>}>
+      <PlaceBody params={params} />
+    </Suspense>
+  );
+}
+
+async function PlaceBody({ params }: { params: Promise<{ place: string }> }) {
   const { place: placeId } = await params;
   const decoded = decodeURIComponent(placeId);
   const graph = getGraph();

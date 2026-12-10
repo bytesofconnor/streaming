@@ -1,15 +1,53 @@
-# vSeeBox Remote
+# Stream City
 
 A phone page for the projector. You ask for a game, a channel, or a title. The page answers with the Heat Live number to punch in, or which vSeeBox app to open and what to say.
 
 It does not control the box. ADB and debugging are not part of this app, and neither is the watchonvseebox Play on TV account.
 
+## Setup
+
+Node 22. From the repo root:
+
+```bash
+npm ci
+cp .env.example .env.local
+npm run dev
+```
+
+## Environment
+
+| Name | Required | What it does |
+| --- | --- | --- |
+| `TMDB_API_KEY` | No | When set, missing posters and backdrops can come from TMDB. Leave it empty and the app uses the vSeeBox poster field and licensed Commons files only. |
+
+Copy `.env.example` to `.env.local`. No other variables are read. There is no passcode and no database in v1.
+
 ## Deploy on Vercel
 
-1. Import this repo in Vercel. Framework preset: Next.js.
-2. Leave the build command as `npm run build` and the output as Next’s default.
-3. No environment variables are required. There is no passcode and no database in v1.
-4. Open the deployed HTTPS URL on an iPhone. The mic uses the Web Speech API in Safari. If the mic is unavailable, type the request. Speech only works on HTTPS, which Vercel provides.
+The project name is `bytesofconnor-streaming`, so the deployment is `https://bytesofconnor-streaming.vercel.app`.
+
+1. Import this repo. Framework preset: Next.js.
+2. Install command: `npm ci`. Build command: `npm run build`. Output: Next’s default. Do not set a custom output directory.
+3. Add `TMDB_API_KEY` only if you have a key. The build and the site both run without it.
+4. Open the HTTPS URL on a phone. The mic uses the Web Speech API in Safari. If the mic is unavailable, type the search. Speech only works on HTTPS.
+
+## Checks
+
+GitHub Actions runs three jobs on pull requests and on `main`. The names to require in branch protection are `CI / checks`, `CI / accessibility`, and `CI / data`. Do not require `Auto-merge / automerge`; that job is what merges after the three succeed.
+
+- `CI / checks` installs, lints, typechecks, runs the unit tests, and builds.
+- `CI / accessibility` runs axe for WCAG 2.2 AA at 390×844 and 1920×1080.
+- `CI / data` fails if the generated JSON breaks its shape, points at a missing id, or drops below `data/audit/baseline.json`.
+
+Locally:
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run test:data
+npm run build && npm run test:a11y
+```
 
 ## What’s on the home screen
 
@@ -32,8 +70,14 @@ Refresh them from the repo root:
 ```bash
 python3 scripts/build_awards.py
 python3 scripts/build_graph.py
+python3 scripts/fill_history.py
+python3 scripts/add_verified_awards.py
 python3 scripts/match_vsee.py
+python3 scripts/build_commons_art.py
+npm run test:data
 ```
+
+`fill_history.py` adds era tags from Wikidata P2408, P921, and P840, and it does not treat pirate films as the Age of Exploration. `add_verified_awards.py` merges winners that were checked against an official page or a press report. `npm run test:data` is the gate for the generated files.
 
 `build_awards.py` reads English Wikipedia ceremony pages and a few official or press pages that were checked by hand. If a year can’t be verified, it is listed under omissions and left blank. `build_graph.py` uses Wikipedia categories and Wikidata (P2408, P840, P921, P136, P495, P17, P131, P1366). A future sub-era is applied only when a category or a Wikidata year says so. Historical states become modern countries only when Wikidata says one replaced the other.
 

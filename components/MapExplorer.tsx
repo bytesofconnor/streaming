@@ -43,6 +43,11 @@ export function MapExplorer({ geo, counts }: Props) {
         const iso = isoOf(feature);
         const count = iso ? counts[iso] || 0 : 0;
         const d = path(feature) || undefined;
+        const name = String((feature.properties as { name?: string } | null)?.name || "");
+        const label = count ? `${name}, ${count} titles` : name;
+        function open() {
+          if (iso) router.push(`/world/country:${iso}`);
+        }
         return (
           <path
             key={String(feature.id)}
@@ -50,15 +55,19 @@ export function MapExplorer({ geo, counts }: Props) {
             fill={fill(count)}
             stroke="#0e0d0b"
             strokeWidth={0.4}
+            role={iso ? "link" : "presentation"}
+            tabIndex={iso ? 0 : undefined}
+            aria-label={iso ? label : undefined}
             className={iso ? "cursor-pointer" : undefined}
-            onClick={() => {
-              if (iso) router.push(`/world/country:${iso}`);
+            onClick={open}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                open();
+              }
             }}
           >
-            <title>
-              {String((feature.properties as { name?: string } | null)?.name || "")}
-              {count ? ` · ${count}` : ""}
-            </title>
+            <title>{label}</title>
           </path>
         );
       })}

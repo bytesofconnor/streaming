@@ -21,7 +21,7 @@ async function Answer({ searchParams }: { searchParams: Promise<{ q?: string }> 
     <div>
       <AskBar initial={q} autoFocus={!q} />
       <div className="mt-5">
-        {result ? <InstructionCard result={result} /> : <p className="text-sm text-[#b4a898]">Ask for a team, a channel, a movie, or a show.</p>}
+        {result ? <InstructionCard result={result} /> : <p className="text-lg text-[#d7c4a3]">Search results show the channel or the app and the phrase.</p>}
       </div>
     </div>
   );

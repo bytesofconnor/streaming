@@ -1,8 +1,57 @@
 # Data audit
 
-Generated 2026-12-10 from the JSON in this repo and from live checks the same day. The machine-readable copy is `data/audit/stats.json`, produced by `scripts/data_audit.py`.
+Generated 2026-12-10 from the JSON in this repo and from live checks the same day. The machine-readable copy of that first pass is `data/audit/stats.json`, produced by `scripts/data_audit.py`. The floors the CI data job enforces are `data/audit/baseline.json`.
 
 There is no preview deploy yet.
+
+## Wikidata and festival pass
+
+These are the counts after filling thin eras from Wikidata, dropping the pirate-genre mapping, and adding festival winners that an official page or a press report named. The sections further down are the earlier snapshot.
+
+| | Before | After |
+| --- | ---: | ---: |
+| History titles | 3,596 | 4,194 |
+| Era tags | 2,411 | 3,004 |
+| Geo tags | 11,098 | 11,098 |
+| Award films | 730 | 746 |
+| Award entries | 1,819 | 1,849 |
+| Winner rows | 488 | 518 |
+| Winner film-years on vSeeBox | 303 of 391 (77.5%) | 311 of 413 (75.3%) |
+| Catalog rows | 1,143 | 1,145 |
+| Catalog rows on vSeeBox | 672 | 671 |
+
+The catalog row count went up when newly verified films were searched, then 14 rows whose film id was no longer in the awards or history files were removed. Four of those removed rows had been on vSeeBox, which is why 675 hits became 671.
+
+| Era | Before | After | How |
+| --- | ---: | ---: | --- |
+| 20th century | 0 | 576 | P2408 is the 20th century. The search reported 2,096 films; the first 600 results were fetched and 576 were films. |
+| 9/11 and the War on Terror | 0 | 104 | P921 is the September 11 attacks or the War on Terrorism. |
+| American Revolution | 0 | 5 | P2408 or P921 is the American Revolutionary War. |
+| Space Race | 0 | 3 | P921 is the space race. P2408 for that item returned nothing. |
+| Space colonization | 0 | 2 | P921 is space colonization. |
+| Ancient World | 0 | 1 | P2408 is ancient history, and that period’s dates sit inside the era. |
+| Biblical era | 0 | 1 | *House of David* is set in the United Kingdom of Israel. No other film had a biblical-period statement. |
+| Dot-com era | 0 | 1 | P921 is the dot-com bubble. |
+| Early Silicon Valley | 0 | 0 | Five items are set in Silicon Valley. None also has a period statement inside 1970–1989, so none were tagged. |
+| Personal computer and the 90s internet | 0 | 0 | 513 items have P921 personal computer. None of them is a film. |
+| Age of Exploration | 100 | 0 | The Pirate films category was removed. Age of Discovery statements exist, and none of those items is a film. |
+
+| Festival year | Before | After |
+| --- | ---: | --- |
+| Asian Film Awards 2022 | 0 of 5 | Still empty. There was no 2022 ceremony. The 15th was in 2021 and the 16th was on 12 March 2023. |
+| Asian Film Awards 2023 | 0 of 5 | 5 winner rows, 4 films, 3 on vSeeBox. *Where the Wind Blows* was searched and is not in the catalog. |
+| Asian Film Awards 2026 | 0 of 5 | Still empty. Competitive prizes were suspended. Special honors are not film prizes. |
+| Ariel 2022 | 0 of 5 | 5 winner rows, 2 films, neither on vSeeBox. Spanish Wikipedia names *Noche de fuego* and *Una película de policías*. |
+| Guadalajara 2022 | 0 of 2 | 2 films. *Carajita* is on vSeeBox. *El reino de Dios* is not. |
+| Morelia 2022 | 0 of 2 | 2 films, neither on vSeeBox. |
+| Morelia 2023 | 0 of 2 | 2 films, both on vSeeBox (*Tótem*, *The Echo*). |
+| Mar del Plata 2026 | 0 of 1 | 1 film, *The Night Arezou Disappeared*, not on vSeeBox. |
+| FENAVID 2022 | empty | Bolivian documentary only: *Héroes de piedra*. The other feature prizes were not named in the closing reports. |
+| FENAVID 2023 | empty | Fiction, documentary, both SIGNIS feature prizes, audience, and Bolivian feature, from the official winners page. None of the three films is on vSeeBox. |
+| FENAVID 2024 | empty | Fiction, documentary, and both SIGNIS feature prizes, from the official list. Audience and Bolivian feature were not named. |
+| FENAVID 2025 | empty | Best film and best documentary, from El Deber. SIGNIS and the audience award were not in that report. |
+
+Matching now searches the original title and up to eight alternate titles, and still accepts a year within one. The TMDB adapter is unchanged and still returns nothing until `TMDB_API_KEY` is set.
 
 ## What was corrected before these numbers
 
@@ -34,6 +83,8 @@ Channel numbers exist. `/live/now` returns `channel.number`. The first row in th
 `/meta` said the catalog was updated 2026-12-10 15:12 and the live guide 2026-12-10 15:15. The sports feed still has no soccer leagues and no scores. Title payloads have a `poster` field and no backdrop field.
 
 ## Awards, 2022–2026
+
+These counts are from before the festival pass above.
 
 730 films, 1,819 entries (488 winners, 1,123 nominees, 208 competition rows). 625 films have a Wikidata id. 621 have an IMDb id.
 
@@ -162,9 +213,11 @@ The 2022 Globes table did not yield a separate animated-picture winner, so that 
 
 ## History
 
+These counts are the category crawl, before the Wikidata pass above.
+
 3,596 titles, 2,411 era tags, 11,098 geo tags. Counts are titles carrying that tag, not a sample.
 
-The ten thinnest eras are empty. The category crawl got nothing back for the Wikipedia categories that were supposed to fill them (rate limiting and missing category names). They were not filled by guessing.
+The ten thinnest eras were empty at this point. The category crawl got nothing back for the Wikipedia categories that were supposed to fill them (rate limiting and missing category names). They were not filled by guessing.
 
 | Era | Titles |
 | --- | ---: |
@@ -193,7 +246,7 @@ A title tagged to a country counts for that country’s region and continent. �
 | Africa | 309 | 112 |
 | Oceania | 128 | 0 |
 
-115 country codes have at least one title. 102 of those have a place record the app can open. The other 13 are real tags whose ISO code is outside the M49 table the builder uses for place rows: Armenia, Azerbaijan, Bhutan, Costa Rica, Georgia, Kyrgyzstan, Kiribati, Liechtenstein, Madagascar, Marshall Islands, Solomon Islands, Vatican City, and the leftover code `YU` (Yugoslavia). None of those 13 has 10 titles, so the thicker thresholds are unchanged.
+115 country codes have at least one title. At this snapshot, 102 of those had a place record the app can open. The other 13 were real tags whose ISO code was outside the M49 table the builder used: Armenia, Azerbaijan, Bhutan, Costa Rica, Georgia, Kyrgyzstan, Kiribati, Liechtenstein, Madagascar, Marshall Islands, Solomon Islands, Vatican City, and `YU` (Yugoslavia). The pass above added those place rows. None of those 13 has 10 titles, so the thicker thresholds are unchanged.
 
 | Threshold | Countries |
 | --- | ---: |
@@ -220,7 +273,7 @@ Largest countries: United States 1,681, United Kingdom 502, France 380, Italy 35
 
 ### Ten most suspicious tags
 
-100 tags are broader than the era they were filed under. 96 are “Pirate films” filed as Age of Exploration. That category includes modern piracy (*A Hijacking*, 2012) and comedies, not only the Age of Exploration. Four more were Western-genre labels used as a Wild West setting; the non-film pages in that category have been removed, and the remaining Western-genre films are still a genre label rather than a “set in the West” statement.
+At this snapshot, 100 tags were broader than the era they were filed under. 96 were “Pirate films” filed as Age of Exploration, including *A Hijacking* (2012). That mapping was removed in the pass above, and the era is now empty because no film has an Age of Discovery statement. Four more were Western-genre labels used as a Wild West setting; the non-film pages in that category have been removed.
 
 The ten to look at first:
 
@@ -316,16 +369,16 @@ History titles beyond the award films and a 400-title sample were not all search
 
 ## Gaps left open
 
-- Asian Film Awards 2022, 2023, and 2026; Ariel 2022; Guadalajara 2022; Morelia 2022 and 2023; Mar del Plata 2026; FENAVID 2022–2025. The pages were missing, the infobox year disagreed, or the press note was not year-labeled. They were left empty.
+- Asian Film Awards 2022 had no ceremony, and 2026 suspended competitive prizes. FENAVID 2022 is still missing the fiction feature, the international documentary, both SIGNIS prizes, and the audience award. FENAVID 2024 does not name an audience award or a Bolivian feature. FENAVID 2025 does not name SIGNIS or the audience award.
 - IFTA 2022 stored only Best Film. The page did not bold the other film prizes.
 - Tokyo 2022, 2025, and 2026 stored only the Grand Prix. Director, actor, and actress were not in the parsed prize list.
 - Guadalajara is missing one of the two prizes in 2024, 2025, and 2026. Morelia 2026 is missing the documentary.
 - Busan 2025 stored one winner. The page did not name a second New Currents or Kim Jiseok film.
 - Sundance 2025 is missing four directing awards.
 - Globe documentary prizes are not collected.
-- The ten eras listed above are empty, and 44 Wikipedia categories returned no members, including “American films”, “French films”, and “Films set in the United States”. Country totals still come from Wikidata `P495` and `P840`.
-- Pirate films are still filed under Age of Exploration. That is the loosest era rule left in the file.
-- Thirteen country codes have tags and no place record, including `YU`.
+- Early Silicon Valley, the personal-computer era, and the Age of Exploration are still empty. The statements that were checked did not name a film inside those eras. Forty-four Wikipedia categories returned no members, including “American films”, “French films”, and “Films set in the United States”. Country totals still come from Wikidata `P495` and `P840`.
+- The 20th-century era stores 576 of the 2,096 films the Wikidata search reported.
+- The thirteen country codes that had tags and no place row now have one. Yugoslavia is a historical place, not a modern country, and it is not copied onto the successor states.
 - Category crawls stop at 70 or 100 pages, so the large eras are samples of the Wikipedia category, not the whole category.
 - Redirecting category members were dropped on the original graph build. The builder now keeps the redirect source. The current JSON was not rebuilt, so those members are still absent.
 - No preview URL.

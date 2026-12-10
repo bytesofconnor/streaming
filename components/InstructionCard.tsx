@@ -3,20 +3,18 @@ import type { Resolution } from "@/lib/data/types";
 
 export function InstructionCard({ result }: { result: Resolution }) {
   const action = result.action;
-  const number = action?.kind === "tune" ? action.channelNumber : null;
+  const watch = action?.kind === "tune"
+    ? `${action.appName} · Ch ${action.channelNumber}`
+    : action?.kind === "search"
+      ? `${action.appName} · say “${action.phrase}”`
+      : null;
   return (
     <article className="overflow-hidden rounded-3xl border border-[#2e2a24] bg-[#191714]">
       <div className="px-5 pt-5 pb-3">
-        <p className="text-[11px] tracking-[0.18em] text-[#f0b45a] uppercase">{result.kicker}</p>
-        {number ? (
-          <p className="font-[family-name:var(--font-fraunces)] text-[92px] leading-none text-[#f6f1e7]">
-            {number}
-          </p>
-        ) : (
-          <h1 className="font-[family-name:var(--font-fraunces)] text-4xl leading-tight">{result.headline}</h1>
-        )}
-        {number ? <p className="mt-1 text-lg text-[#f6f1e7]">{result.kicker}</p> : null}
-        {result.detail ? <p className="mt-3 text-sm leading-relaxed text-[#b4a898]">{result.detail}</p> : null}
+        <h1 className="text-2xl leading-snug">{result.headline}</h1>
+        {watch ? <p className="mt-2 text-3xl leading-snug text-[#f6f1e7]">{watch}</p> : null}
+        {result.kicker ? <p className="mt-2 text-lg leading-snug text-[#d7c4a3]">{result.kicker}</p> : null}
+        {result.detail ? <p className="mt-3 text-lg leading-relaxed text-[#d7c4a3]">{result.detail}</p> : null}
       </div>
       {action ? (
         <ol className="space-y-2 border-t border-[#2e2a24] px-5 py-4">

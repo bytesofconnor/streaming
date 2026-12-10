@@ -76,8 +76,9 @@ export function AskBar({ initial = "", autoFocus = false }: { initial?: string; 
         value={value}
         autoFocus={autoFocus}
         onChange={(event) => setValue(event.target.value)}
+        aria-label="Search for a game, a channel, or a title"
         placeholder="Heat game, ESPN, Dune…"
-        className="h-14 min-w-0 flex-1 rounded-full border border-[#2e2a24] bg-[#191714] px-4 text-base outline-none placeholder:text-[#7d7468]"
+        className="h-14 min-w-0 flex-1 rounded-full border border-[#2e2a24] bg-[#191714] px-4 text-lg outline-none placeholder:text-[#d7c4a3]"
       />
     </form>
   );

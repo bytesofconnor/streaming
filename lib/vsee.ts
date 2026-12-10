@@ -14,6 +14,7 @@ export async function vsee<T = unknown>(path: string): Promise<T> {
   assertPath(path);
   const res = await fetch(BASE + path.replace(/^\//, ""), {
     headers: { accept: "application/json" },
+    signal: AbortSignal.timeout(8000),
   });
   if (!res.ok) throw new Error(`${res.status} ${path}`);
   return (await res.json()) as T;
@@ -26,6 +27,7 @@ export async function vseeSlow<T = unknown>(path: string): Promise<T> {
   assertPath(path);
   const res = await fetch(BASE + path.replace(/^\//, ""), {
     headers: { accept: "application/json" },
+    signal: AbortSignal.timeout(8000),
   });
   if (!res.ok) throw new Error(`${res.status} ${path}`);
   return (await res.json()) as T;

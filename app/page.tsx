@@ -8,7 +8,7 @@ import { listOf, vsee, type LiveRow, type TitleCard } from "@/lib/vsee";
 export default function HomePage() {
   return (
     <div>
-      <p className="mb-3 text-sm text-[#b4a898]">Say it. Punch it in on the remote.</p>
+      <p className="mb-3 text-lg text-[#d7c4a3]">Search a game, a channel, or a title.</p>
       <AskBar />
       <Tonight />
       <LiveStrip />

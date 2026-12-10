@@ -50,8 +50,8 @@ const emptyGraph = (): GraphDoc => ({
   },
 });
 
-function readJson<T>(rel: string, fallback: T): T {
-  const file = path.join(process.cwd(), rel);
+function readJson<T>(name: string, fallback: T): T {
+  const file = path.join(process.cwd(), "data", name);
   if (!fs.existsSync(file)) return fallback;
   return JSON.parse(fs.readFileSync(file, "utf8")) as T;
 }
@@ -64,18 +64,18 @@ let matchCache: Map<string, VseeMatch> | null = null;
 let commonsCache: Record<string, ArtworkSet> | null = null;
 
 export function getAwards(): AwardsDoc {
-  awardsCache ??= readJson("data/awards/awards.json", emptyAwards());
+  awardsCache ??= readJson("awards/awards.json", emptyAwards());
   return awardsCache;
 }
 
 export function getGraph(): GraphDoc {
-  graphCache ??= readJson("data/graph/graph.json", emptyGraph());
+  graphCache ??= readJson("graph/graph.json", emptyGraph());
   return graphCache;
 }
 
 export function getMatches(): Map<string, VseeMatch> {
   if (matchCache) return matchCache;
-  const doc = readJson<MatchesDoc>("data/catalog/matches.json", {
+  const doc = readJson<MatchesDoc>("catalog/matches.json", {
     version: 1,
     generatedAt: "",
     matches: [],
@@ -90,7 +90,7 @@ export function filmMatch(filmId: string): VseeMatch | undefined {
 
 function getCommons(): Record<string, ArtworkSet> {
   if (commonsCache) return commonsCache;
-  const doc = readJson<CommonsDoc>("data/artwork/commons.json", { images: {} });
+  const doc = readJson<CommonsDoc>("artwork/commons.json", { images: {} });
   commonsCache = doc.images || {};
   return commonsCache;
 }

@@ -45,7 +45,8 @@ CATS: list[tuple[str, str | None, tuple | None]] = [
     ("Films about the Crusades", "crusades", None),
     ("Films set in the Renaissance", "renaissance", None),
     ("Films set in Tudor England", "renaissance", None),
-    ("Pirate films", "exploration", None),
+    # Pirate films is a genre category, not a period. Age of Exploration
+    # comes only from a period or subject statement.
     ("Films about the Age of Discovery", "exploration", None),
     ("American Revolution films", "american-revolution", None),
     ("Napoleonic Wars films", "napoleonic", None),

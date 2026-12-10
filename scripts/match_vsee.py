@@ -77,7 +77,9 @@ def search(film):
     if film.get("imdbId"):
         queries.append(film["imdbId"])
     queries.append(film.get("title") or "")
-    for alt in (film.get("altTitles") or [])[:2]:
+    if film.get("originalTitle"):
+        queries.append(film["originalTitle"])
+    for alt in (film.get("altTitles") or [])[:8]:
         if alt not in queries:
             queries.append(alt)
     for query in queries:
@@ -138,9 +140,23 @@ def main():
             continue
         seen.add(film["id"])
         unique.append(film)
-    print("matching", len(unique))
-    matches = []
-    for index, film in enumerate(unique):
+    previous = {}
+    if OUT.exists():
+        for row in json.loads(OUT.read_text()).get("matches", []):
+            previous[row["filmId"]] = row
+    # Recheck misses that now have an original-language or alternate title
+    # past the two titles the first pass searched. New films are always checked.
+    pending = []
+    for film in unique:
+        prior = previous.get(film["id"])
+        alts = [film.get("title") or "", film.get("originalTitle") or ""]
+        alts.extend(film.get("altTitles") or [])
+        extra = len({item for item in alts if item}) > 3
+        if prior is None or (prior.get("onVsee") is False and extra):
+            pending.append(film)
+    print("matching", len(pending), "of", len(unique), "already", len(previous))
+    fresh = {row["filmId"]: row for row in previous.values()}
+    for index, film in enumerate(pending):
         hit = search(film)
         if hit:
             full = detail(hit)
@@ -171,7 +187,7 @@ def main():
                     "sourceField": backdrop_field,
                 } if backdrop_url else None,
             }
-            matches.append({
+            fresh[film["id"]] = {
                 "filmId": film["id"],
                 "checked": True,
                 "onVsee": True,
@@ -185,16 +201,16 @@ def main():
                 "imdb": scores.get("imdb"),
                 "rottenTomatoes": scores.get("rotten_tomatoes"),
                 "apps": apps,
-            })
+            }
         else:
-            matches.append({"filmId": film["id"], "checked": True, "onVsee": False})
+            fresh[film["id"]] = {"filmId": film["id"], "checked": True, "onVsee": False}
         if index % 25 == 0:
             print(index, film.get("title"), "hit" if hit else "miss", flush=True)
         if index % 40 == 0:
-            write(matches)
-    write(matches, True)
-    on = sum(1 for row in matches if row["onVsee"])
-    print("wrote", len(matches), "on", on, OUT)
+            write(list(fresh.values()))
+    write(list(fresh.values()), True)
+    on = sum(1 for row in fresh.values() if row["onVsee"])
+    print("wrote", len(fresh), "on", on, OUT)
 
 
 if __name__ == "__main__":
