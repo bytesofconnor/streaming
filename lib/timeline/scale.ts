@@ -112,6 +112,12 @@ export function axisTicks(zoom: ZoomName, todayYear: number) {
     .sort((a, b) => a.year - b.year);
 }
 
+export function depthLimit(zoom: ZoomName) {
+  if (zoom === "millennia") return 0;
+  if (zoom === "centuries") return 1;
+  return 99;
+}
+
 export function nearestZoom(stops: Stop[], todayYear: number, width: number): ZoomName {
   const names: ZoomName[] = ["millennia", "centuries", "decades"];
   return names.reduce((best, name) =>

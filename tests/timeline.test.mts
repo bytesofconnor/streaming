@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { bandFor } from "../lib/timeline/bands.ts";
+import { placeBar } from "../lib/timeline/place.ts";
+import { parseYear, parseZoom, timelineHref } from "../lib/timeline/query.ts";
 
 const root = new URL("..", import.meta.url);
 
@@ -34,4 +37,41 @@ test("every era has reviewed timeline bounds", () => {
       assert.ok(rows.has(row.parent), `${row.id} parent ${row.parent} has no bounds`);
     }
   }
+});
+
+test("eras inherit their root band", () => {
+  const parent = new Map<string, string | null>(bounds.eras.map((row: { id: string; parent: string | null }) => [row.id, row.parent]));
+  const of = (id: string) => parent.get(id) ?? null;
+  assert.equal(bandFor("crusades", of), "europe");
+  assert.equal(bandFor("ww2", of), "modern");
+  assert.equal(bandFor("holocaust", of), "modern");
+  assert.equal(bandFor("feudal-japan", of), "asia");
+  assert.equal(bandFor("napoleonic", of), "wars");
+  assert.equal(bandFor("american-revolution", of), "americas");
+  assert.equal(bandFor("not-a-real-era", of), "more");
+});
+
+test("short bars stay inside the track", () => {
+  const long = placeBar(0.4, 0.7, 80, 1000);
+  assert.equal(long.beside, false);
+  assert.ok(long.t0 >= 0 && long.t0 + long.span <= 1);
+  const start = placeBar(0.01, 0.02, 220, 800);
+  assert.equal(start.beside, true);
+  assert.equal(start.side, "start");
+  assert.ok(start.t0 >= 0 && start.t0 + start.span <= 1);
+  const end = placeBar(0.97, 0.99, 220, 800);
+  assert.equal(end.beside, true);
+  assert.equal(end.side, "end");
+  assert.ok(end.t0 >= 0 && end.t0 + end.span <= 1);
+});
+
+test("timeline links keep millennia as the default zoom", () => {
+  assert.equal(parseZoom(undefined), "millennia");
+  assert.equal(parseZoom("decades"), "decades");
+  assert.equal(parseZoom("nope"), "millennia");
+  assert.equal(parseYear(undefined, 2026), 2026);
+  assert.equal(parseYear("1492", 2026), 1492);
+  assert.equal(parseYear("nope", 2026), 2026);
+  assert.equal(timelineHref({}), "/history");
+  assert.equal(timelineHref({ zoom: "centuries", at: 1776, era: "feudal-japan" }), "/history?zoom=centuries&at=1776&era=feudal-japan");
 });

@@ -1,6 +1,7 @@
 import boundsDoc from "@/data/timeline/bounds.json";
 import { posterSource } from "@/lib/artwork/display";
 import { filmMatch, getGraph, storedArtwork } from "@/lib/data/store";
+import { bandFor } from "./bands";
 import { packLanes } from "./layout";
 import type { TimelineEra, TimelinePoster } from "./types";
 
@@ -67,6 +68,7 @@ export function timelineModel(): TimelineModel {
       depth: depthOf(id),
       lane: 0,
       count: graph.coverage.perEra?.[id] || 0,
+      band: bandFor(id, (eraId) => bounds.get(eraId)?.parent ?? null),
       posters,
     });
   }
