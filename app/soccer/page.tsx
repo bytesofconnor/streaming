@@ -4,6 +4,7 @@ import { SoccerCard } from "@/components/SoccerCard";
 import {
   LEAGUES,
   groupByDay,
+  isListed,
   leagueFilterCopy,
   leagueName,
   parseLeagueFilter,
@@ -34,7 +35,8 @@ async function SoccerSchedule({ searchParams }: { searchParams: Promise<{ league
   }
   const upcoming = games.filter((game) => game.state === "pre" || game.state === "in");
   const scoped = scopeGames(upcoming, filter);
-  const verified = scoped.filter((game) => game.channel);
+  const listed = scoped.filter((game) => isListed(game));
+  const verified = listed.filter((game) => game.channel);
   const liveGames = (filter === "live" ? scoped : upcoming.filter((game) => game.state === "in"));
   const name = filter !== "all" && filter !== "live" && filter !== "unknown" ? leagueName(filter) : undefined;
   const copy = leagueFilterCopy({
@@ -42,16 +44,17 @@ async function SoccerSchedule({ searchParams }: { searchParams: Promise<{ league
     leagueName: name,
     upcoming: scoped.length,
     verified: verified.length,
+    listed: listed.length,
     live: liveGames.length,
     verifiedLive: liveGames.filter((game) => game.channel).length,
     broadcasters: scoped.filter((game) => !game.channel).flatMap((game) => game.broadcasters),
   });
-  const groups = copy ? [] : groupByDay(verified);
+  const groups = copy ? [] : groupByDay(listed);
   return (
     <div>
       <h1 className="font-[family-name:var(--font-fraunces)] text-3xl">Soccer</h1>
       <p className="mt-2 text-base text-[#d7c4a3]">
-        Kickoffs in Chicago time. A match is listed only when a Heat Live guide names both clubs at that kickoff.
+        Kickoffs in Chicago time. A Heat Live number is shown only when a guide listing supports it. A US broadcaster is still named when no channel is confirmed.
       </p>
       <nav aria-label="Leagues" className="mt-4">
         <ul className="flex flex-wrap gap-2">

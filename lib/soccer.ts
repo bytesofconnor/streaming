@@ -3,12 +3,19 @@ import type { Artwork, RemoteAction } from "./data/types";
 import {
   FETCH_LEAGUES,
   compareKickoff,
+  guideAhead,
+  howToWatch,
   inChicagoWindow,
+  isStableCarrier,
   kickoffLabel,
+  matchCarrierFeed,
   matchChannel,
   parseKickoff,
+  recognizeServices,
+  searchToken,
   weekStamps,
   type ChannelListing,
+  type ChannelPick,
 } from "./soccer-match";
 import { vseeSlow, type LiveItem, type LiveRow } from "./vsee";
 
@@ -33,9 +40,23 @@ export type SoccerGame = {
   leagueArt: Artwork | null;
   pinned: boolean;
   channel: { number: number; name: string; slug: string } | null;
+  watch: string[];
   note: string;
   action: RemoteAction | null;
 };
+
+const FIND_QUERIES = [
+  "paramount+",
+  "golazo",
+  "cbs sports",
+  "peacock",
+  "apple tv",
+  "fox soccer",
+  "tudn",
+  "vix deportes",
+  "usa soccer",
+  "efl",
+];
 
 const GUIDE = [
   "sky-sports-football",
@@ -157,15 +178,39 @@ function parseEvent(leagueId: string, league: string, event: Record<string, unkn
     leagueArt,
     pinned: /southampton/i.test(home.name) || /southampton/i.test(away.name),
     channel: null,
+    watch: [],
     note: "",
     action: null,
   };
 }
 
+async function discoverSlugs(): Promise<string[]> {
+  const slugs: string[] = [];
+  const seen = new Set(GUIDE);
+  for (const query of FIND_QUERIES) {
+    try {
+      const payload = await vseeSlow<{ results?: { channel?: { slug?: string; name?: string } }[] }>(
+        `live/now?q=${encodeURIComponent(query)}&per_page=50`,
+      );
+      for (const row of payload.results || []) {
+        const slug = row.channel?.slug || "";
+        const name = row.channel?.name || "";
+        if (!slug || seen.has(slug) || !isStableCarrier(name)) continue;
+        seen.add(slug);
+        slugs.push(slug);
+      }
+    } catch {
+      // A search miss leaves the known guide in place.
+    }
+  }
+  return slugs;
+}
+
 async function loadGuide(): Promise<ChannelListing[]> {
   const listings: ChannelListing[] = [];
   const seen = new Set<string>();
-  await pool(GUIDE, 3, async (slug) => {
+  const slugs = [...GUIDE, ...(await discoverSlugs())];
+  await pool(slugs, 3, async (slug) => {
     try {
       const payload = await vseeSlow<{
         channel?: { number?: number; name?: string; slug?: string };
@@ -193,19 +238,9 @@ async function loadGuide(): Promise<ChannelListing[]> {
   return listings;
 }
 
-function attach(game: SoccerGame, listings: ChannelListing[]) {
-  const pick = matchChannel(
-    {
-      home: game.home.name,
-      away: game.away.name,
-      kickoff: game.start,
-      broadcasters: game.broadcasters,
-    },
-    listings,
-  );
-  if (!pick) return;
+function applyPick(game: SoccerGame, pick: ChannelPick) {
   game.channel = { number: pick.number, name: pick.name, slug: pick.slug };
-  game.note = pick.title;
+  game.note = pick.evidence || pick.title;
   game.action = {
     kind: "tune",
     app: "heatlive",
@@ -215,6 +250,51 @@ function attach(game: SoccerGame, listings: ChannelListing[]) {
     channelSlug: pick.slug,
     steps: ["Open Heat Live", `Punch in ${pick.number}`, `You're on ${pick.name}`],
   };
+}
+
+function attach(game: SoccerGame, listings: ChannelListing[]) {
+  const query = {
+    home: game.home.name,
+    away: game.away.name,
+    kickoff: game.start,
+    broadcasters: game.broadcasters,
+  };
+  const pick = matchChannel(query, listings) || matchCarrierFeed(query, listings);
+  if (pick) applyPick(game, pick);
+  game.watch = howToWatch(game.broadcasters, game.channel, game.pinned);
+}
+
+async function searchSlot(game: SoccerGame, now: Date): Promise<ChannelListing[]> {
+  const token = searchToken(game.home.name, game.away.name);
+  const ahead = guideAhead(now, game.start);
+  if (!token || ahead === null) return [];
+  if (!game.pinned && recognizeServices(game.broadcasters).length === 0) return [];
+  try {
+    const payload = await vseeSlow<{
+      results?: {
+        channel?: { number?: number; name?: string; slug?: string };
+        schedule?: (LiveItem & { match?: boolean })[];
+      }[];
+    }>(`live/now?q=${encodeURIComponent(token)}&hours=6&ahead=${ahead}&per_page=20`);
+    const listings: ChannelListing[] = [];
+    for (const row of payload.results || []) {
+      const channel = row.channel;
+      if (!channel?.number || !channel.name || !channel.slug) continue;
+      for (const item of row.schedule || []) {
+        if (!item.match || !item.title) continue;
+        listings.push({
+          number: channel.number,
+          name: channel.name,
+          slug: channel.slug,
+          title: item.title,
+          start: item.start,
+        });
+      }
+    }
+    return listings;
+  } catch {
+    return [];
+  }
 }
 
 export async function weekOfSoccer(): Promise<SoccerGame[]> {
@@ -248,6 +328,12 @@ export async function weekOfSoccer(): Promise<SoccerGame[]> {
     listings = [];
   }
   for (const game of games) attach(game, listings);
+  const open = games.filter((game) => !game.channel && (game.pinned || recognizeServices(game.broadcasters).length > 0) && game.state !== "post");
+  await pool(open, 3, async (game) => {
+    const extra = await searchSlot(game, now);
+    if (extra.length === 0 || game.channel) return;
+    attach(game, extra);
+  });
   games.sort(compareKickoff);
   return games;
 }

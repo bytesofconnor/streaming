@@ -4,7 +4,6 @@ import { kickoffLabel } from "@/lib/soccer-match";
 import type { SoccerGame } from "@/lib/soccer";
 
 export function SoccerCard({ game, linked = false, compact = false }: { game: SoccerGame; linked?: boolean; compact?: boolean }) {
-  if (!game.channel) return null;
   const body = (
     <>
       <div className="flex items-start gap-3">
@@ -22,12 +21,22 @@ export function SoccerCard({ game, linked = false, compact = false }: { game: So
             </p>
           ) : null}
         </div>
-        <p className="max-w-40 shrink-0 text-right">
-          <span className="sr-only">Heat Live channel </span>
-          <span className="block font-[family-name:var(--font-fraunces)] text-3xl text-[#f0b45a]">{game.channel.number}</span>
-          <span className="block text-base">{game.channel.name}</span>
-        </p>
+        {game.channel ? (
+          <p className="max-w-40 shrink-0 text-right">
+            <span className="sr-only">Heat Live channel </span>
+            <span className="block font-[family-name:var(--font-fraunces)] text-3xl text-[#f0b45a]">{game.channel.number}</span>
+            <span className="block text-base">{game.channel.name}</span>
+          </p>
+        ) : null}
       </div>
+      {game.watch.length > 0 ? (
+        <div className="mt-3">
+          <p className="text-base">How to watch</p>
+          {game.watch.map((line) => (
+            <p key={line} className="text-base text-[#d7c4a3]">{line}</p>
+          ))}
+        </div>
+      ) : null}
       {!compact && game.note ? <p className="mt-3 text-base text-[#d7c4a3]">{game.note}</p> : null}
       {!compact && game.action ? (
         <ol className="mt-3 list-decimal space-y-1 pl-5 text-base">
