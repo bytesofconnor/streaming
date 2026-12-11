@@ -48,6 +48,7 @@ export type TitleCard = {
 
 export type TitleDetail = TitleCard & {
   overview?: string | null;
+  release_date?: string | null;
   cast?: string[] | null;
   rated?: string | null;
   original_title?: string | null;
@@ -62,6 +63,7 @@ export type LiveItem = {
   end?: string;
   description?: string;
   sports?: boolean;
+  catalog_title?: { type?: string; slug?: string; url?: string } | null;
 };
 
 export type LiveChannel = {

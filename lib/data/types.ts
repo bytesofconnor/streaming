@@ -137,6 +137,66 @@ export type MatchesDoc = {
   matches: VseeMatch[];
 };
 
+export type ScoreSource = "imdb-dataset" | "wikidata" | "omdb";
+
+/** A score copied from one source. Nothing here is estimated. */
+export type ScoreRecord = {
+  value: number;
+  votes?: number;
+  source: ScoreSource;
+  sourceUrl: string;
+  capturedAt: string;
+  reviewedAt?: string | null;
+};
+
+export type TitleRatings = {
+  imdbId: string;
+  wikidataId?: string | null;
+  imdb?: ScoreRecord;
+  rottenTomatoes?: ScoreRecord;
+  metacritic?: ScoreRecord;
+};
+
+export type RatingsDoc = {
+  version: number;
+  generatedAt: string;
+  notes: string[];
+  coverage: {
+    datasetTitles: number;
+    datasetWithImdbRating: number;
+    datasetWithRottenTomatoes: number;
+    datasetWithMetacritic: number;
+  };
+  byImdb: Record<string, TitleRatings>;
+};
+
+export type ReleasePrecision = "day" | "month";
+
+export type ReleaseSource = "wikidata-p577" | "vseebox-catalog";
+
+/** A title confirmed on vSeeBox with a real publication date. */
+export type ReleaseRecord = {
+  type: "movie" | "show";
+  slug: string;
+  title: string;
+  imdbId: string | null;
+  wikidataId?: string | null;
+  poster: string | null;
+  quality: string | null;
+  releaseDate: string;
+  precision: ReleasePrecision;
+  source: ReleaseSource;
+  capturedAt: string;
+  usRelease: boolean;
+};
+
+export type ReleasesDoc = {
+  version: number;
+  generatedAt: string;
+  notes: string[];
+  titles: ReleaseRecord[];
+};
+
 export type RemoteAction =
   | {
       kind: "tune";
@@ -165,4 +225,95 @@ export type Resolution = {
   detail: string;
   action: RemoteAction | null;
   alternatives: Alternative[];
+};
+
+/** A credited person. `source` is the Wikidata property or catalog field. */
+export type MetaPerson = {
+  qid: string | null;
+  name: string;
+  source: string;
+  billing?: number | null;
+};
+
+export type MetaName = {
+  qid: string | null;
+  name: string;
+  source: string;
+};
+
+/** A narrative location or origin, with a country rollup when a statement supports one. */
+export type MetaPlace = {
+  qid: string;
+  name: string;
+  source: string;
+  countryQid: string | null;
+  countryName: string | null;
+  countryIso2: string | null;
+  countrySource: string | null;
+  regionId: string | null;
+  regionName: string | null;
+  regionM49: string | null;
+  regionSource: string | null;
+  continentId: string | null;
+  continentName: string | null;
+  continentM49: string | null;
+  continentSource: string | null;
+};
+
+export type TitleVerification = {
+  onVsee: boolean;
+  method: string;
+  source: string;
+  imdbId: string | null;
+};
+
+/** One future Convex `titleMetadata` document. Only verified titles are stored. */
+export type TitleMetadata = {
+  id: string;
+  wikidataId: string | null;
+  imdbId: string | null;
+  type: "movie" | "show";
+  title: string;
+  year: number | null;
+  verification: TitleVerification;
+  vsee: {
+    slug: string;
+    type: "movie" | "show";
+    title: string;
+    year: number | null;
+    poster: string | null;
+    quality: string | null;
+    apps: { key: string; name: string; quality: string | null }[];
+    source: "watchonvseebox";
+  };
+  directors: MetaPerson[];
+  cast: MetaPerson[];
+  screenwriters: MetaPerson[];
+  genres: MetaName[];
+  narrativeLocations: MetaPlace[];
+  origins: MetaPlace[];
+  languages: { qid: string | null; name: string; code: string | null; source: string }[];
+  subjects: MetaName[];
+  eras: { eraId: string; source: string }[];
+  runtimeMinutes: { value: number; source: string } | null;
+  published: { value: string; source: string } | null;
+  aliases: { text: string; lang: string; source: string }[];
+  basedOn: MetaName[];
+  series: MetaName | null;
+};
+
+export type MetadataDoc = {
+  version: number;
+  generatedAt: string;
+  notes: string[];
+  titles: TitleMetadata[];
+  coverage: Record<string, { count: number; percent: number }>;
+};
+
+export type VectorDoc = {
+  version: number;
+  model: string;
+  dimensions: number;
+  notes: string[];
+  items: { filmId: string; vector: number[] }[];
 };

@@ -1,3 +1,4 @@
+import { pathForVsee } from "./title/catalog.ts";
 import type { Alternative, RemoteAction, Resolution } from "./data/types";
 import type { TitleCard, TitleDetail } from "./vsee";
 
@@ -28,6 +29,7 @@ const TEAMS: Team[] = [
   { keys: ["eagles"], name: "Philadelphia Eagles", league: "nfl" },
   { keys: ["49ers", "niners"], name: "San Francisco 49ers", league: "nfl" },
   { keys: ["blackhawks"], name: "Chicago Blackhawks", league: "nhl" },
+  { keys: ["minnesota wild", "the wild"], name: "Minnesota Wild", league: "nhl" },
   { keys: ["bruins"], name: "Boston Bruins", league: "nhl" },
   { keys: ["cubs"], name: "Chicago Cubs", league: "mlb" },
   { keys: ["yankees"], name: "New York Yankees", league: "mlb" },
@@ -142,6 +144,12 @@ export async function resolveRequest(raw: string, api: Api): Promise<Resolution>
     if (channel && (text === channel.keys[0] || /\b(on now|what's on|whats on|channel)\b/.test(text) || text.split(" ").length <= 4)) {
       const tuned = await tuneChannel(api, channel.slug, channel.name);
       if (tuned) return tuned;
+    }
+
+    const wildCue = /\b(game|tonight|hockey|nhl|play|vs|score)\b/.test(text) && !/\b(west|wilder)\b/.test(text);
+    if (/\bminnesota wild\b/.test(text) || (/\bwild\b/.test(text) && wildCue)) {
+      const card = await teamGame(api, { keys: ["minnesota wild"], name: "Minnesota Wild", league: "nhl" });
+      if (card) return card;
     }
 
     const team = !soccerContext || !/\bwolves\b/.test(text)
@@ -266,7 +274,7 @@ async function titleSearch(api: Api, query: string, base: Resolution): Promise<R
   const phrase = sameName > 1 && top.year ? `${top.title} ${top.year}` : top.title;
   const alternatives = results.slice(1, 4).map((item) => ({
     label: `${item.title}${item.year ? ` (${item.year})` : ""}`,
-    href: `/title/${item.type}/${item.slug}`,
+    href: pathForVsee(item.type, item.slug),
   }));
   if (!best) {
     return {

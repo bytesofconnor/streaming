@@ -19,6 +19,8 @@ npm run dev
 | Name | Required | What it does |
 | --- | --- | --- |
 | `TMDB_API_KEY` | No | When set, missing posters and backdrops can come from TMDB. Leave it empty and the app uses the vSeeBox poster field and licensed Commons files only. |
+| `OPENAI_API_KEY` | No | Search works with no key. When set, a query that matched nothing can pick up a country phrase from the model. The model is not asked to name titles or write an answer. |
+| `OMDB_API_KEY` | No | When set, `scripts/refresh_ratings.py` may fill a rating that the IMDb dataset and Wikidata did not provide. The site does not call OMDb. |
 
 Copy `.env.example` to `.env.local`. No other variables are read. There is no passcode and no database in v1.
 
@@ -51,7 +53,15 @@ npm run build && npm run test:a11y
 
 ## What’s on the home screen
 
-The mic sits on the home screen. Under it: tonight’s soccer, what’s live, new arrivals, awards, history, and the world map. Movies, shows, and US sports are linked from home.
+The search bar sits on the home screen: one field, with the mic as a button inside it. Results open under the field on a wide screen and as a full-screen sheet on a phone. Under the bar: tonight’s soccer, what’s live, new arrivals, awards, history, and the world map. Movies, shows, and US sports are linked from home.
+
+Search is a hybrid of three lookups, merged with reciprocal rank fusion. Live and tonight results are boosted. Only vSeeBox-verified titles are returned.
+
+1. A parser for countries (including demonyms), regions, eras, leagues, teams, award bodies, people, genres, years, and channel numbers.
+2. Fuzzy lexical search over titles, aliases, people, and tags.
+3. Cosine search over vectors built at index time with `Xenova/all-MiniLM-L6-v2` (384 dimensions, mean pooled, normalized). The same model embeds the query in the search route. If that model fails to load, the parser and the lexical index still answer.
+
+The vectors live in `data/search/vectors.json` as `{ filmId, vector }`. A later Convex `titleVectors` table can store the same rows and serve them with `ctx.vectorSearch`. The query text is embedded with the same model, so the distance stays comparable.
 
 Soccer scores and crests come from the public ESPN site API, because the vSeeBox sports feed only has NFL, NBA, NHL, MLB, college football, college basketball, and MLS, and those games have no scores. A Heat Live number is shown only when a guide listing supports it. Peacock, Paramount+, ESPN+, Apple TV, FOX, and TUDN are named from the ESPN broadcaster when no number is confirmed. Southampton is always listed. `/football` redirects to `/soccer`.
 
@@ -63,7 +73,10 @@ Awards, history, and the map are generated JSON, shaped like the Convex tables a
 
 - `data/awards/awards.json` — films (Wikidata QID when we have one), award entries, omissions
 - `data/graph/graph.json` — eras, places, era tags, geo tags, each tag with its source
-- `data/catalog/matches.json` — vSeeBox matches. Every published title has one, with a match key (`imdb:`, `tmdb:`, or exact `title:|year`). Misses are not stored.
+- `data/catalog/matches.json` — vSeeBox matches. A “Not on vSeeBox” badge is only shown after a search missed.
+- `data/catalog/metadata.json` — Wikidata fields for every verified title, each value with its source. Rows that were not in the match file were added only after an IMDb id matched a catalog title.
+- `data/search/gazetteer.json` — country, region, era, genre, and topic aliases used by the parser.
+- `data/search/vectors.json` — one MiniLM vector per verified title.
 
 Refresh them from the repo root:
 
@@ -72,16 +85,22 @@ python3 scripts/build_awards.py
 python3 scripts/build_graph.py
 python3 scripts/fill_history.py
 python3 scripts/add_verified_awards.py
-python3 scripts/publish_verified.py
+python3 scripts/match_vsee.py
 python3 scripts/build_commons_art.py
+python3 scripts/build_metadata.py
+npm run build:index
+python3 scripts/refresh_releases.py
+python3 scripts/refresh_ratings.py
 npm run test:data
 ```
 
-`fill_history.py` adds era tags from Wikidata P2408 and P921, from a subject's time period or part-of link, and from Wikipedia categories that say a work is set in or about that period. It does not treat a genre category as an era. `publish_verified.py` is the filter the site reads: a title is kept only when it matches a vSeeBox catalog row, and only when Wikidata says it is a film, television series, or miniseries. Empty eras and countries are dropped. `add_verified_awards.py` merges winners that were checked against an official page or a press report. `npm run test:data` fails if a published title has no match or if a published era or country is empty.
+`refresh_releases.py` keeps titles the vSeeBox catalog lists whose publication date is inside the last 12 months. The date is Wikidata P577 (the US release when that statement exists, otherwise the earliest month or day) or the catalog `release_date` when Wikidata has neither. `refresh_ratings.py` joins [IMDb's title.ratings.tsv.gz](https://datasets.imdbws.com/title.ratings.tsv.gz) on the IMDb id, and Wikidata P444 for Rotten Tomatoes (P447 Q105584) and Metacritic (P447 Q150248). A score out of 10 is not turned into a percent. Both files store the source and the capture date.
+
+`fill_history.py` adds era tags from Wikidata P2408, P921, and P840, and it does not treat pirate films as the Age of Exploration. `add_verified_awards.py` merges winners that were checked against an official page or a press report. `npm run test:data` is the gate for the generated files.
 
 `build_awards.py` reads English Wikipedia ceremony pages and a few official or press pages that were checked by hand. If a year can’t be verified, it is listed under omissions and left blank. `build_graph.py` uses Wikipedia categories and Wikidata (P2408, P840, P921, P136, P495, P17, P131, P1366). A future sub-era is applied only when a category or a Wikidata year says so. Historical states become modern countries only when Wikidata says one replaced the other.
 
-`publish_verified.py` matches the catalog by IMDb id, TMDB id, or the exact title and the same year. A year that is merely close does not count. The list API only serves pages 1–1000, so the movie index is that slice of the default sort and a title search covers anything past it. A row with no catalog poster is dropped, and Wikipedia disambiguators such as “(film)” are removed from titles. When a match has a `poster`, that URL is stored with `source: "watchonvseebox"`. The title API has no backdrop field.
+`match_vsee.py` searches the catalog by IMDb id, then by title and year. It sleeps between calls. It checks award films first, then a capped history sample. When a match has a `poster`, that URL is stored with `source: "watchonvseebox"`. The title API has no backdrop field.
 
 ## Artwork
 

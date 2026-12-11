@@ -1,0 +1,2225 @@
+{
+  "version": 1,
+  "countries": [
+    {
+      "id": "country:US",
+      "name": "United States",
+      "iso2": "US",
+      "aliases": [
+        "united states",
+        "american",
+        "usa",
+        "u s a"
+      ],
+      "parentId": "northern-america"
+    },
+    {
+      "id": "country:CA",
+      "name": "Canada",
+      "iso2": "CA",
+      "aliases": [
+        "canada",
+        "canadian"
+      ],
+      "parentId": "northern-america"
+    },
+    {
+      "id": "country:MX",
+      "name": "Mexico",
+      "iso2": "MX",
+      "aliases": [
+        "mexico",
+        "mexican"
+      ],
+      "parentId": "central-america"
+    },
+    {
+      "id": "country:GT",
+      "name": "Guatemala",
+      "iso2": "GT",
+      "aliases": [
+        "guatemala"
+      ],
+      "parentId": "central-america"
+    },
+    {
+      "id": "country:CU",
+      "name": "Cuba",
+      "iso2": "CU",
+      "aliases": [
+        "cuba",
+        "cuban"
+      ],
+      "parentId": "caribbean"
+    },
+    {
+      "id": "country:DO",
+      "name": "Dominican Republic",
+      "iso2": "DO",
+      "aliases": [
+        "dominican republic"
+      ],
+      "parentId": "caribbean"
+    },
+    {
+      "id": "country:HT",
+      "name": "Haiti",
+      "iso2": "HT",
+      "aliases": [
+        "haiti"
+      ],
+      "parentId": "caribbean"
+    },
+    {
+      "id": "country:JM",
+      "name": "Jamaica",
+      "iso2": "JM",
+      "aliases": [
+        "jamaica"
+      ],
+      "parentId": "caribbean"
+    },
+    {
+      "id": "country:BR",
+      "name": "Brazil",
+      "iso2": "BR",
+      "aliases": [
+        "brazil",
+        "brazilian"
+      ],
+      "parentId": "south-america"
+    },
+    {
+      "id": "country:AR",
+      "name": "Argentina",
+      "iso2": "AR",
+      "aliases": [
+        "argentina",
+        "argentine",
+        "argentinian"
+      ],
+      "parentId": "south-america"
+    },
+    {
+      "id": "country:CL",
+      "name": "Chile",
+      "iso2": "CL",
+      "aliases": [
+        "chile",
+        "chilean"
+      ],
+      "parentId": "south-america"
+    },
+    {
+      "id": "country:PE",
+      "name": "Peru",
+      "iso2": "PE",
+      "aliases": [
+        "peru",
+        "peruvian"
+      ],
+      "parentId": "south-america"
+    },
+    {
+      "id": "country:CO",
+      "name": "Colombia",
+      "iso2": "CO",
+      "aliases": [
+        "colombia",
+        "colombian"
+      ],
+      "parentId": "south-america"
+    },
+    {
+      "id": "country:VE",
+      "name": "Venezuela",
+      "iso2": "VE",
+      "aliases": [
+        "venezuela"
+      ],
+      "parentId": "south-america"
+    },
+    {
+      "id": "country:UY",
+      "name": "Uruguay",
+      "iso2": "UY",
+      "aliases": [
+        "uruguay"
+      ],
+      "parentId": "south-america"
+    },
+    {
+      "id": "country:PY",
+      "name": "Paraguay",
+      "iso2": "PY",
+      "aliases": [
+        "paraguay"
+      ],
+      "parentId": "south-america"
+    },
+    {
+      "id": "country:BO",
+      "name": "Bolivia",
+      "iso2": "BO",
+      "aliases": [
+        "bolivia",
+        "bolivian"
+      ],
+      "parentId": "south-america"
+    },
+    {
+      "id": "country:EC",
+      "name": "Ecuador",
+      "iso2": "EC",
+      "aliases": [
+        "ecuador"
+      ],
+      "parentId": "south-america"
+    },
+    {
+      "id": "country:GB",
+      "name": "United Kingdom",
+      "iso2": "GB",
+      "aliases": [
+        "united kingdom",
+        "british",
+        "uk",
+        "u k"
+      ],
+      "parentId": "northern-europe"
+    },
+    {
+      "id": "country:IE",
+      "name": "Ireland",
+      "iso2": "IE",
+      "aliases": [
+        "ireland",
+        "irish"
+      ],
+      "parentId": "northern-europe"
+    },
+    {
+      "id": "country:IS",
+      "name": "Iceland",
+      "iso2": "IS",
+      "aliases": [
+        "iceland",
+        "icelandic"
+      ],
+      "parentId": "nordics"
+    },
+    {
+      "id": "country:NO",
+      "name": "Norway",
+      "iso2": "NO",
+      "aliases": [
+        "norway",
+        "norwegian"
+      ],
+      "parentId": "nordics"
+    },
+    {
+      "id": "country:SE",
+      "name": "Sweden",
+      "iso2": "SE",
+      "aliases": [
+        "sweden",
+        "swedish"
+      ],
+      "parentId": "nordics"
+    },
+    {
+      "id": "country:DK",
+      "name": "Denmark",
+      "iso2": "DK",
+      "aliases": [
+        "denmark",
+        "danish"
+      ],
+      "parentId": "nordics"
+    },
+    {
+      "id": "country:FI",
+      "name": "Finland",
+      "iso2": "FI",
+      "aliases": [
+        "finland",
+        "finnish"
+      ],
+      "parentId": "nordics"
+    },
+    {
+      "id": "country:EE",
+      "name": "Estonia",
+      "iso2": "EE",
+      "aliases": [
+        "estonia"
+      ],
+      "parentId": "northern-europe"
+    },
+    {
+      "id": "country:LV",
+      "name": "Latvia",
+      "iso2": "LV",
+      "aliases": [
+        "latvia"
+      ],
+      "parentId": "northern-europe"
+    },
+    {
+      "id": "country:LT",
+      "name": "Lithuania",
+      "iso2": "LT",
+      "aliases": [
+        "lithuania"
+      ],
+      "parentId": "northern-europe"
+    },
+    {
+      "id": "country:FR",
+      "name": "France",
+      "iso2": "FR",
+      "aliases": [
+        "france",
+        "french"
+      ],
+      "parentId": "western-europe"
+    },
+    {
+      "id": "country:DE",
+      "name": "Germany",
+      "iso2": "DE",
+      "aliases": [
+        "germany",
+        "german"
+      ],
+      "parentId": "western-europe"
+    },
+    {
+      "id": "country:NL",
+      "name": "Netherlands",
+      "iso2": "NL",
+      "aliases": [
+        "netherlands",
+        "dutch"
+      ],
+      "parentId": "western-europe"
+    },
+    {
+      "id": "country:BE",
+      "name": "Belgium",
+      "iso2": "BE",
+      "aliases": [
+        "belgium",
+        "belgian"
+      ],
+      "parentId": "western-europe"
+    },
+    {
+      "id": "country:AT",
+      "name": "Austria",
+      "iso2": "AT",
+      "aliases": [
+        "austria",
+        "austrian"
+      ],
+      "parentId": "western-europe"
+    },
+    {
+      "id": "country:CH",
+      "name": "Switzerland",
+      "iso2": "CH",
+      "aliases": [
+        "switzerland",
+        "swiss"
+      ],
+      "parentId": "western-europe"
+    },
+    {
+      "id": "country:LU",
+      "name": "Luxembourg",
+      "iso2": "LU",
+      "aliases": [
+        "luxembourg"
+      ],
+      "parentId": "western-europe"
+    },
+    {
+      "id": "country:ES",
+      "name": "Spain",
+      "iso2": "ES",
+      "aliases": [
+        "spain",
+        "spanish"
+      ],
+      "parentId": "southern-europe"
+    },
+    {
+      "id": "country:PT",
+      "name": "Portugal",
+      "iso2": "PT",
+      "aliases": [
+        "portugal",
+        "portuguese"
+      ],
+      "parentId": "southern-europe"
+    },
+    {
+      "id": "country:IT",
+      "name": "Italy",
+      "iso2": "IT",
+      "aliases": [
+        "italy",
+        "italian"
+      ],
+      "parentId": "southern-europe"
+    },
+    {
+      "id": "country:GR",
+      "name": "Greece",
+      "iso2": "GR",
+      "aliases": [
+        "greece",
+        "greek"
+      ],
+      "parentId": "southern-europe"
+    },
+    {
+      "id": "country:HR",
+      "name": "Croatia",
+      "iso2": "HR",
+      "aliases": [
+        "croatia"
+      ],
+      "parentId": "southern-europe"
+    },
+    {
+      "id": "country:RS",
+      "name": "Serbia",
+      "iso2": "RS",
+      "aliases": [
+        "serbia"
+      ],
+      "parentId": "southern-europe"
+    },
+    {
+      "id": "country:SI",
+      "name": "Slovenia",
+      "iso2": "SI",
+      "aliases": [
+        "slovenia"
+      ],
+      "parentId": "southern-europe"
+    },
+    {
+      "id": "country:BA",
+      "name": "Bosnia and Herzegovina",
+      "iso2": "BA",
+      "aliases": [
+        "bosnia and herzegovina"
+      ],
+      "parentId": "southern-europe"
+    },
+    {
+      "id": "country:ME",
+      "name": "Montenegro",
+      "iso2": "ME",
+      "aliases": [
+        "montenegro"
+      ],
+      "parentId": "southern-europe"
+    },
+    {
+      "id": "country:MK",
+      "name": "North Macedonia",
+      "iso2": "MK",
+      "aliases": [
+        "north macedonia"
+      ],
+      "parentId": "southern-europe"
+    },
+    {
+      "id": "country:AL",
+      "name": "Albania",
+      "iso2": "AL",
+      "aliases": [
+        "albania"
+      ],
+      "parentId": "southern-europe"
+    },
+    {
+      "id": "country:MT",
+      "name": "Malta",
+      "iso2": "MT",
+      "aliases": [
+        "malta"
+      ],
+      "parentId": "southern-europe"
+    },
+    {
+      "id": "country:PL",
+      "name": "Poland",
+      "iso2": "PL",
+      "aliases": [
+        "poland",
+        "polish"
+      ],
+      "parentId": "eastern-europe"
+    },
+    {
+      "id": "country:CZ",
+      "name": "Czech Republic",
+      "iso2": "CZ",
+      "aliases": [
+        "czech republic",
+        "czech"
+      ],
+      "parentId": "eastern-europe"
+    },
+    {
+      "id": "country:SK",
+      "name": "Slovakia",
+      "iso2": "SK",
+      "aliases": [
+        "slovakia"
+      ],
+      "parentId": "eastern-europe"
+    },
+    {
+      "id": "country:HU",
+      "name": "Hungary",
+      "iso2": "HU",
+      "aliases": [
+        "hungary",
+        "hungarian"
+      ],
+      "parentId": "eastern-europe"
+    },
+    {
+      "id": "country:RO",
+      "name": "Romania",
+      "iso2": "RO",
+      "aliases": [
+        "romania",
+        "romanian"
+      ],
+      "parentId": "eastern-europe"
+    },
+    {
+      "id": "country:BG",
+      "name": "Bulgaria",
+      "iso2": "BG",
+      "aliases": [
+        "bulgaria"
+      ],
+      "parentId": "eastern-europe"
+    },
+    {
+      "id": "country:UA",
+      "name": "Ukraine",
+      "iso2": "UA",
+      "aliases": [
+        "ukraine",
+        "ukrainian"
+      ],
+      "parentId": "eastern-europe"
+    },
+    {
+      "id": "country:BY",
+      "name": "Belarus",
+      "iso2": "BY",
+      "aliases": [
+        "belarus"
+      ],
+      "parentId": "eastern-europe"
+    },
+    {
+      "id": "country:MD",
+      "name": "Moldova",
+      "iso2": "MD",
+      "aliases": [
+        "moldova"
+      ],
+      "parentId": "eastern-europe"
+    },
+    {
+      "id": "country:RU",
+      "name": "Russia",
+      "iso2": "RU",
+      "aliases": [
+        "russia",
+        "russian"
+      ],
+      "parentId": "eastern-europe"
+    },
+    {
+      "id": "country:JP",
+      "name": "Japan",
+      "iso2": "JP",
+      "aliases": [
+        "japan",
+        "japanese"
+      ],
+      "parentId": "eastern-asia"
+    },
+    {
+      "id": "country:CN",
+      "name": "China",
+      "iso2": "CN",
+      "aliases": [
+        "china",
+        "chinese"
+      ],
+      "parentId": "eastern-asia"
+    },
+    {
+      "id": "country:KR",
+      "name": "South Korea",
+      "iso2": "KR",
+      "aliases": [
+        "south korea",
+        "south korean",
+        "korean"
+      ],
+      "parentId": "eastern-asia"
+    },
+    {
+      "id": "country:KP",
+      "name": "North Korea",
+      "iso2": "KP",
+      "aliases": [
+        "north korea",
+        "north korean"
+      ],
+      "parentId": "eastern-asia"
+    },
+    {
+      "id": "country:MN",
+      "name": "Mongolia",
+      "iso2": "MN",
+      "aliases": [
+        "mongolia"
+      ],
+      "parentId": "eastern-asia"
+    },
+    {
+      "id": "country:TW",
+      "name": "Taiwan",
+      "iso2": "TW",
+      "aliases": [
+        "taiwan",
+        "taiwanese"
+      ],
+      "parentId": "eastern-asia"
+    },
+    {
+      "id": "country:HK",
+      "name": "Hong Kong",
+      "iso2": "HK",
+      "aliases": [
+        "hong kong"
+      ],
+      "parentId": "eastern-asia"
+    },
+    {
+      "id": "country:MO",
+      "name": "Macau",
+      "iso2": "MO",
+      "aliases": [
+        "macau"
+      ],
+      "parentId": "eastern-asia"
+    },
+    {
+      "id": "country:VN",
+      "name": "Vietnam",
+      "iso2": "VN",
+      "aliases": [
+        "vietnam",
+        "vietnamese"
+      ],
+      "parentId": "southeast-asia"
+    },
+    {
+      "id": "country:TH",
+      "name": "Thailand",
+      "iso2": "TH",
+      "aliases": [
+        "thailand",
+        "thai"
+      ],
+      "parentId": "southeast-asia"
+    },
+    {
+      "id": "country:ID",
+      "name": "Indonesia",
+      "iso2": "ID",
+      "aliases": [
+        "indonesia",
+        "indonesian"
+      ],
+      "parentId": "southeast-asia"
+    },
+    {
+      "id": "country:PH",
+      "name": "Philippines",
+      "iso2": "PH",
+      "aliases": [
+        "philippines",
+        "filipino"
+      ],
+      "parentId": "southeast-asia"
+    },
+    {
+      "id": "country:MY",
+      "name": "Malaysia",
+      "iso2": "MY",
+      "aliases": [
+        "malaysia"
+      ],
+      "parentId": "southeast-asia"
+    },
+    {
+      "id": "country:SG",
+      "name": "Singapore",
+      "iso2": "SG",
+      "aliases": [
+        "singapore"
+      ],
+      "parentId": "southeast-asia"
+    },
+    {
+      "id": "country:KH",
+      "name": "Cambodia",
+      "iso2": "KH",
+      "aliases": [
+        "cambodia"
+      ],
+      "parentId": "southeast-asia"
+    },
+    {
+      "id": "country:LA",
+      "name": "Laos",
+      "iso2": "LA",
+      "aliases": [
+        "laos"
+      ],
+      "parentId": "southeast-asia"
+    },
+    {
+      "id": "country:MM",
+      "name": "Myanmar",
+      "iso2": "MM",
+      "aliases": [
+        "myanmar"
+      ],
+      "parentId": "southeast-asia"
+    },
+    {
+      "id": "country:BN",
+      "name": "Brunei",
+      "iso2": "BN",
+      "aliases": [
+        "brunei"
+      ],
+      "parentId": "southeast-asia"
+    },
+    {
+      "id": "country:TL",
+      "name": "Timor-Leste",
+      "iso2": "TL",
+      "aliases": [
+        "timor leste"
+      ],
+      "parentId": "southeast-asia"
+    },
+    {
+      "id": "country:IN",
+      "name": "India",
+      "iso2": "IN",
+      "aliases": [
+        "india",
+        "indian"
+      ],
+      "parentId": "southern-asia"
+    },
+    {
+      "id": "country:PK",
+      "name": "Pakistan",
+      "iso2": "PK",
+      "aliases": [
+        "pakistan"
+      ],
+      "parentId": "southern-asia"
+    },
+    {
+      "id": "country:BD",
+      "name": "Bangladesh",
+      "iso2": "BD",
+      "aliases": [
+        "bangladesh"
+      ],
+      "parentId": "southern-asia"
+    },
+    {
+      "id": "country:LK",
+      "name": "Sri Lanka",
+      "iso2": "LK",
+      "aliases": [
+        "sri lanka"
+      ],
+      "parentId": "southern-asia"
+    },
+    {
+      "id": "country:NP",
+      "name": "Nepal",
+      "iso2": "NP",
+      "aliases": [
+        "nepal"
+      ],
+      "parentId": "southern-asia"
+    },
+    {
+      "id": "country:AF",
+      "name": "Afghanistan",
+      "iso2": "AF",
+      "aliases": [
+        "afghanistan"
+      ],
+      "parentId": "southern-asia"
+    },
+    {
+      "id": "country:IR",
+      "name": "Iran",
+      "iso2": "IR",
+      "aliases": [
+        "iran",
+        "iranian"
+      ],
+      "parentId": "southern-asia"
+    },
+    {
+      "id": "country:TR",
+      "name": "Turkey",
+      "iso2": "TR",
+      "aliases": [
+        "turkey",
+        "turkish"
+      ],
+      "parentId": "western-asia"
+    },
+    {
+      "id": "country:IL",
+      "name": "Israel",
+      "iso2": "IL",
+      "aliases": [
+        "israel",
+        "israeli"
+      ],
+      "parentId": "western-asia"
+    },
+    {
+      "id": "country:PS",
+      "name": "Palestine",
+      "iso2": "PS",
+      "aliases": [
+        "palestine"
+      ],
+      "parentId": "western-asia"
+    },
+    {
+      "id": "country:SA",
+      "name": "Saudi Arabia",
+      "iso2": "SA",
+      "aliases": [
+        "saudi arabia",
+        "saudi"
+      ],
+      "parentId": "western-asia"
+    },
+    {
+      "id": "country:AE",
+      "name": "United Arab Emirates",
+      "iso2": "AE",
+      "aliases": [
+        "united arab emirates"
+      ],
+      "parentId": "western-asia"
+    },
+    {
+      "id": "country:QA",
+      "name": "Qatar",
+      "iso2": "QA",
+      "aliases": [
+        "qatar"
+      ],
+      "parentId": "western-asia"
+    },
+    {
+      "id": "country:KW",
+      "name": "Kuwait",
+      "iso2": "KW",
+      "aliases": [
+        "kuwait"
+      ],
+      "parentId": "western-asia"
+    },
+    {
+      "id": "country:IQ",
+      "name": "Iraq",
+      "iso2": "IQ",
+      "aliases": [
+        "iraq"
+      ],
+      "parentId": "western-asia"
+    },
+    {
+      "id": "country:SY",
+      "name": "Syria",
+      "iso2": "SY",
+      "aliases": [
+        "syria"
+      ],
+      "parentId": "western-asia"
+    },
+    {
+      "id": "country:JO",
+      "name": "Jordan",
+      "iso2": "JO",
+      "aliases": [
+        "jordan"
+      ],
+      "parentId": "western-asia"
+    },
+    {
+      "id": "country:LB",
+      "name": "Lebanon",
+      "iso2": "LB",
+      "aliases": [
+        "lebanon"
+      ],
+      "parentId": "western-asia"
+    },
+    {
+      "id": "country:YE",
+      "name": "Yemen",
+      "iso2": "YE",
+      "aliases": [
+        "yemen"
+      ],
+      "parentId": "western-asia"
+    },
+    {
+      "id": "country:OM",
+      "name": "Oman",
+      "iso2": "OM",
+      "aliases": [
+        "oman"
+      ],
+      "parentId": "western-asia"
+    },
+    {
+      "id": "country:BH",
+      "name": "Bahrain",
+      "iso2": "BH",
+      "aliases": [
+        "bahrain"
+      ],
+      "parentId": "western-asia"
+    },
+    {
+      "id": "country:KZ",
+      "name": "Kazakhstan",
+      "iso2": "KZ",
+      "aliases": [
+        "kazakhstan"
+      ],
+      "parentId": "central-asia"
+    },
+    {
+      "id": "country:UZ",
+      "name": "Uzbekistan",
+      "iso2": "UZ",
+      "aliases": [
+        "uzbekistan"
+      ],
+      "parentId": "central-asia"
+    },
+    {
+      "id": "country:EG",
+      "name": "Egypt",
+      "iso2": "EG",
+      "aliases": [
+        "egypt",
+        "egyptian"
+      ],
+      "parentId": "northern-africa"
+    },
+    {
+      "id": "country:MA",
+      "name": "Morocco",
+      "iso2": "MA",
+      "aliases": [
+        "morocco",
+        "moroccan"
+      ],
+      "parentId": "northern-africa"
+    },
+    {
+      "id": "country:DZ",
+      "name": "Algeria",
+      "iso2": "DZ",
+      "aliases": [
+        "algeria"
+      ],
+      "parentId": "northern-africa"
+    },
+    {
+      "id": "country:TN",
+      "name": "Tunisia",
+      "iso2": "TN",
+      "aliases": [
+        "tunisia"
+      ],
+      "parentId": "northern-africa"
+    },
+    {
+      "id": "country:LY",
+      "name": "Libya",
+      "iso2": "LY",
+      "aliases": [
+        "libya"
+      ],
+      "parentId": "northern-africa"
+    },
+    {
+      "id": "country:SD",
+      "name": "Sudan",
+      "iso2": "SD",
+      "aliases": [
+        "sudan"
+      ],
+      "parentId": "northern-africa"
+    },
+    {
+      "id": "country:NG",
+      "name": "Nigeria",
+      "iso2": "NG",
+      "aliases": [
+        "nigeria",
+        "nigerian"
+      ],
+      "parentId": "western-africa"
+    },
+    {
+      "id": "country:GH",
+      "name": "Ghana",
+      "iso2": "GH",
+      "aliases": [
+        "ghana"
+      ],
+      "parentId": "western-africa"
+    },
+    {
+      "id": "country:SN",
+      "name": "Senegal",
+      "iso2": "SN",
+      "aliases": [
+        "senegal"
+      ],
+      "parentId": "western-africa"
+    },
+    {
+      "id": "country:CI",
+      "name": "Côte d'Ivoire",
+      "iso2": "CI",
+      "aliases": [
+        "c te divoire"
+      ],
+      "parentId": "western-africa"
+    },
+    {
+      "id": "country:ML",
+      "name": "Mali",
+      "iso2": "ML",
+      "aliases": [
+        "mali"
+      ],
+      "parentId": "western-africa"
+    },
+    {
+      "id": "country:BF",
+      "name": "Burkina Faso",
+      "iso2": "BF",
+      "aliases": [
+        "burkina faso"
+      ],
+      "parentId": "western-africa"
+    },
+    {
+      "id": "country:NE",
+      "name": "Niger",
+      "iso2": "NE",
+      "aliases": [
+        "niger"
+      ],
+      "parentId": "western-africa"
+    },
+    {
+      "id": "country:GN",
+      "name": "Guinea",
+      "iso2": "GN",
+      "aliases": [
+        "guinea"
+      ],
+      "parentId": "western-africa"
+    },
+    {
+      "id": "country:BJ",
+      "name": "Benin",
+      "iso2": "BJ",
+      "aliases": [
+        "benin"
+      ],
+      "parentId": "western-africa"
+    },
+    {
+      "id": "country:TG",
+      "name": "Togo",
+      "iso2": "TG",
+      "aliases": [
+        "togo"
+      ],
+      "parentId": "western-africa"
+    },
+    {
+      "id": "country:SL",
+      "name": "Sierra Leone",
+      "iso2": "SL",
+      "aliases": [
+        "sierra leone"
+      ],
+      "parentId": "western-africa"
+    },
+    {
+      "id": "country:LR",
+      "name": "Liberia",
+      "iso2": "LR",
+      "aliases": [
+        "liberia"
+      ],
+      "parentId": "western-africa"
+    },
+    {
+      "id": "country:KE",
+      "name": "Kenya",
+      "iso2": "KE",
+      "aliases": [
+        "kenya",
+        "kenyan"
+      ],
+      "parentId": "eastern-africa"
+    },
+    {
+      "id": "country:ET",
+      "name": "Ethiopia",
+      "iso2": "ET",
+      "aliases": [
+        "ethiopia"
+      ],
+      "parentId": "eastern-africa"
+    },
+    {
+      "id": "country:TZ",
+      "name": "Tanzania",
+      "iso2": "TZ",
+      "aliases": [
+        "tanzania"
+      ],
+      "parentId": "eastern-africa"
+    },
+    {
+      "id": "country:UG",
+      "name": "Uganda",
+      "iso2": "UG",
+      "aliases": [
+        "uganda"
+      ],
+      "parentId": "eastern-africa"
+    },
+    {
+      "id": "country:RW",
+      "name": "Rwanda",
+      "iso2": "RW",
+      "aliases": [
+        "rwanda"
+      ],
+      "parentId": "eastern-africa"
+    },
+    {
+      "id": "country:SO",
+      "name": "Somalia",
+      "iso2": "SO",
+      "aliases": [
+        "somalia"
+      ],
+      "parentId": "eastern-africa"
+    },
+    {
+      "id": "country:ZA",
+      "name": "South Africa",
+      "iso2": "ZA",
+      "aliases": [
+        "south africa",
+        "south african"
+      ],
+      "parentId": "southern-africa"
+    },
+    {
+      "id": "country:BW",
+      "name": "Botswana",
+      "iso2": "BW",
+      "aliases": [
+        "botswana"
+      ],
+      "parentId": "southern-africa"
+    },
+    {
+      "id": "country:NA",
+      "name": "Namibia",
+      "iso2": "NA",
+      "aliases": [
+        "namibia"
+      ],
+      "parentId": "southern-africa"
+    },
+    {
+      "id": "country:ZW",
+      "name": "Zimbabwe",
+      "iso2": "ZW",
+      "aliases": [
+        "zimbabwe"
+      ],
+      "parentId": "southern-africa"
+    },
+    {
+      "id": "country:MZ",
+      "name": "Mozambique",
+      "iso2": "MZ",
+      "aliases": [
+        "mozambique"
+      ],
+      "parentId": "eastern-africa"
+    },
+    {
+      "id": "country:AO",
+      "name": "Angola",
+      "iso2": "AO",
+      "aliases": [
+        "angola"
+      ],
+      "parentId": "middle-africa"
+    },
+    {
+      "id": "country:CD",
+      "name": "DR Congo",
+      "iso2": "CD",
+      "aliases": [
+        "dr congo"
+      ],
+      "parentId": "middle-africa"
+    },
+    {
+      "id": "country:CG",
+      "name": "Congo",
+      "iso2": "CG",
+      "aliases": [
+        "congo"
+      ],
+      "parentId": "middle-africa"
+    },
+    {
+      "id": "country:CM",
+      "name": "Cameroon",
+      "iso2": "CM",
+      "aliases": [
+        "cameroon"
+      ],
+      "parentId": "middle-africa"
+    },
+    {
+      "id": "country:GA",
+      "name": "Gabon",
+      "iso2": "GA",
+      "aliases": [
+        "gabon"
+      ],
+      "parentId": "middle-africa"
+    },
+    {
+      "id": "country:AU",
+      "name": "Australia",
+      "iso2": "AU",
+      "aliases": [
+        "australia",
+        "australian"
+      ],
+      "parentId": "australia-nz"
+    },
+    {
+      "id": "country:NZ",
+      "name": "New Zealand",
+      "iso2": "NZ",
+      "aliases": [
+        "new zealand"
+      ],
+      "parentId": "australia-nz"
+    },
+    {
+      "id": "country:FJ",
+      "name": "Fiji",
+      "iso2": "FJ",
+      "aliases": [
+        "fiji"
+      ],
+      "parentId": "melanesia"
+    },
+    {
+      "id": "country:PG",
+      "name": "Papua New Guinea",
+      "iso2": "PG",
+      "aliases": [
+        "papua new guinea"
+      ],
+      "parentId": "melanesia"
+    },
+    {
+      "id": "country:WS",
+      "name": "Samoa",
+      "iso2": "WS",
+      "aliases": [
+        "samoa"
+      ],
+      "parentId": "polynesia"
+    },
+    {
+      "id": "country:MH",
+      "name": "Marshall Islands",
+      "iso2": "MH",
+      "aliases": [
+        "marshall islands"
+      ],
+      "parentId": "micronesia"
+    },
+    {
+      "id": "country:KI",
+      "name": "Kiribati",
+      "iso2": "KI",
+      "aliases": [
+        "kiribati"
+      ],
+      "parentId": "micronesia"
+    },
+    {
+      "id": "country:KG",
+      "name": "Kyrgyzstan",
+      "iso2": "KG",
+      "aliases": [
+        "kyrgyzstan"
+      ],
+      "parentId": "central-asia"
+    },
+    {
+      "id": "country:GE",
+      "name": "Georgia",
+      "iso2": "GE",
+      "aliases": [
+        "georgia"
+      ],
+      "parentId": "western-asia"
+    },
+    {
+      "id": "country:CR",
+      "name": "Costa Rica",
+      "iso2": "CR",
+      "aliases": [
+        "costa rica"
+      ],
+      "parentId": "central-america"
+    },
+    {
+      "id": "country:MG",
+      "name": "Madagascar",
+      "iso2": "MG",
+      "aliases": [
+        "madagascar"
+      ],
+      "parentId": "eastern-africa"
+    },
+    {
+      "id": "country:SB",
+      "name": "Solomon Islands",
+      "iso2": "SB",
+      "aliases": [
+        "solomon islands"
+      ],
+      "parentId": "melanesia"
+    },
+    {
+      "id": "country:LI",
+      "name": "Liechtenstein",
+      "iso2": "LI",
+      "aliases": [
+        "liechtenstein"
+      ],
+      "parentId": "western-europe"
+    },
+    {
+      "id": "country:AM",
+      "name": "Armenia",
+      "iso2": "AM",
+      "aliases": [
+        "armenia"
+      ],
+      "parentId": "western-asia"
+    },
+    {
+      "id": "country:AZ",
+      "name": "Azerbaijan",
+      "iso2": "AZ",
+      "aliases": [
+        "azerbaijan"
+      ],
+      "parentId": "western-asia"
+    },
+    {
+      "id": "country:VA",
+      "name": "Vatican City",
+      "iso2": "VA",
+      "aliases": [
+        "vatican city"
+      ],
+      "parentId": "southern-europe"
+    },
+    {
+      "id": "country:BT",
+      "name": "Bhutan",
+      "iso2": "BT",
+      "aliases": [
+        "bhutan"
+      ],
+      "parentId": "southern-asia"
+    },
+    {
+      "id": "country:YU",
+      "name": "Yugoslavia",
+      "iso2": "YU",
+      "aliases": [
+        "yugoslavia"
+      ],
+      "parentId": "europe"
+    }
+  ],
+  "regions": [
+    {
+      "id": "africa",
+      "name": "Africa",
+      "level": "continent",
+      "parentId": null,
+      "m49": "002",
+      "aliases": [
+        "africa",
+        "african"
+      ]
+    },
+    {
+      "id": "americas",
+      "name": "Americas",
+      "level": "continent",
+      "parentId": null,
+      "m49": "019",
+      "aliases": [
+        "the americas"
+      ]
+    },
+    {
+      "id": "asia",
+      "name": "Asia",
+      "level": "continent",
+      "parentId": null,
+      "m49": "142",
+      "aliases": [
+        "asia",
+        "asian"
+      ]
+    },
+    {
+      "id": "europe",
+      "name": "Europe",
+      "level": "continent",
+      "parentId": null,
+      "m49": "150",
+      "aliases": [
+        "europe",
+        "european"
+      ]
+    },
+    {
+      "id": "oceania",
+      "name": "Oceania",
+      "level": "continent",
+      "parentId": null,
+      "m49": "009",
+      "aliases": [
+        "oceania"
+      ]
+    },
+    {
+      "id": "northern-africa",
+      "name": "Northern Africa",
+      "level": "region",
+      "parentId": "africa",
+      "m49": "015",
+      "aliases": [
+        "north africa",
+        "northern africa"
+      ]
+    },
+    {
+      "id": "western-africa",
+      "name": "West Africa",
+      "level": "region",
+      "parentId": "africa",
+      "m49": "011",
+      "aliases": [
+        "west africa",
+        "western africa"
+      ]
+    },
+    {
+      "id": "eastern-africa",
+      "name": "Eastern Africa",
+      "level": "region",
+      "parentId": "africa",
+      "m49": "014",
+      "aliases": [
+        "east africa",
+        "eastern africa"
+      ]
+    },
+    {
+      "id": "middle-africa",
+      "name": "Middle Africa",
+      "level": "region",
+      "parentId": "africa",
+      "m49": "017",
+      "aliases": [
+        "central africa",
+        "middle africa"
+      ]
+    },
+    {
+      "id": "southern-africa",
+      "name": "Southern Africa",
+      "level": "region",
+      "parentId": "africa",
+      "m49": "018",
+      "aliases": [
+        "southern africa",
+        "south africa"
+      ]
+    },
+    {
+      "id": "northern-america",
+      "name": "Northern America",
+      "level": "region",
+      "parentId": "americas",
+      "m49": "021",
+      "aliases": [
+        "north america",
+        "northern america"
+      ]
+    },
+    {
+      "id": "latin-america",
+      "name": "Latin America & Caribbean",
+      "level": "region",
+      "parentId": "americas",
+      "m49": "419",
+      "aliases": [
+        "latin america",
+        "latin american"
+      ]
+    },
+    {
+      "id": "central-america",
+      "name": "Central America",
+      "level": "region",
+      "parentId": "latin-america",
+      "m49": "013",
+      "aliases": [
+        "central america",
+        "central american"
+      ]
+    },
+    {
+      "id": "caribbean",
+      "name": "Caribbean",
+      "level": "region",
+      "parentId": "latin-america",
+      "m49": "029",
+      "aliases": [
+        "the caribbean",
+        "caribbean"
+      ]
+    },
+    {
+      "id": "south-america",
+      "name": "South America",
+      "level": "region",
+      "parentId": "latin-america",
+      "m49": "005",
+      "aliases": [
+        "south america",
+        "south american"
+      ]
+    },
+    {
+      "id": "eastern-asia",
+      "name": "Eastern Asia",
+      "level": "region",
+      "parentId": "asia",
+      "m49": "030",
+      "aliases": [
+        "east asia",
+        "eastern asia",
+        "east asian"
+      ]
+    },
+    {
+      "id": "southeast-asia",
+      "name": "Southeast Asia",
+      "level": "region",
+      "parentId": "asia",
+      "m49": "035",
+      "aliases": [
+        "southeast asia",
+        "south east asia"
+      ]
+    },
+    {
+      "id": "southern-asia",
+      "name": "Southern Asia",
+      "level": "region",
+      "parentId": "asia",
+      "m49": "034",
+      "aliases": [
+        "south asia",
+        "southern asia"
+      ]
+    },
+    {
+      "id": "western-asia",
+      "name": "Middle East (Western Asia)",
+      "level": "region",
+      "parentId": "asia",
+      "m49": "145",
+      "aliases": [
+        "middle east",
+        "western asia"
+      ]
+    },
+    {
+      "id": "central-asia",
+      "name": "Central Asia",
+      "level": "region",
+      "parentId": "asia",
+      "m49": "143",
+      "aliases": [
+        "central asia"
+      ]
+    },
+    {
+      "id": "northern-europe",
+      "name": "Northern Europe",
+      "level": "region",
+      "parentId": "europe",
+      "m49": "154",
+      "aliases": [
+        "northern europe",
+        "north europe"
+      ]
+    },
+    {
+      "id": "nordics",
+      "name": "Nordics",
+      "level": "region",
+      "parentId": "northern-europe",
+      "m49": "154",
+      "aliases": [
+        "nordics"
+      ]
+    },
+    {
+      "id": "western-europe",
+      "name": "Western Europe",
+      "level": "region",
+      "parentId": "europe",
+      "m49": "155",
+      "aliases": [
+        "western europe",
+        "west europe"
+      ]
+    },
+    {
+      "id": "southern-europe",
+      "name": "Southern Europe",
+      "level": "region",
+      "parentId": "europe",
+      "m49": "039",
+      "aliases": [
+        "southern europe",
+        "south europe"
+      ]
+    },
+    {
+      "id": "eastern-europe",
+      "name": "Eastern Europe",
+      "level": "region",
+      "parentId": "europe",
+      "m49": "151",
+      "aliases": [
+        "eastern europe",
+        "east europe"
+      ]
+    },
+    {
+      "id": "australia-nz",
+      "name": "Australia and New Zealand",
+      "level": "region",
+      "parentId": "oceania",
+      "m49": "053",
+      "aliases": [
+        "australia and new zealand"
+      ]
+    },
+    {
+      "id": "melanesia",
+      "name": "Melanesia",
+      "level": "region",
+      "parentId": "oceania",
+      "m49": "054",
+      "aliases": [
+        "melanesia"
+      ]
+    },
+    {
+      "id": "polynesia",
+      "name": "Polynesia",
+      "level": "region",
+      "parentId": "oceania",
+      "m49": "061",
+      "aliases": [
+        "polynesia"
+      ]
+    },
+    {
+      "id": "micronesia",
+      "name": "Micronesia",
+      "level": "region",
+      "parentId": "oceania",
+      "m49": "057",
+      "aliases": [
+        "micronesia"
+      ]
+    }
+  ],
+  "eras": [
+    {
+      "id": "prehistoric",
+      "name": "Prehistoric",
+      "parentId": null,
+      "aliases": [
+        "prehistoric"
+      ]
+    },
+    {
+      "id": "ancient-world",
+      "name": "Ancient World",
+      "parentId": null,
+      "aliases": [
+        "ancient world"
+      ]
+    },
+    {
+      "id": "ancient-egypt",
+      "name": "Ancient Egypt",
+      "parentId": "ancient-world",
+      "aliases": [
+        "ancient egypt"
+      ]
+    },
+    {
+      "id": "ancient-greece",
+      "name": "Ancient Greece",
+      "parentId": "ancient-world",
+      "aliases": [
+        "ancient greece"
+      ]
+    },
+    {
+      "id": "ancient-rome",
+      "name": "Ancient Rome",
+      "parentId": "ancient-world",
+      "aliases": [
+        "ancient rome",
+        "roman empire"
+      ]
+    },
+    {
+      "id": "biblical",
+      "name": "Biblical era",
+      "parentId": null,
+      "aliases": [
+        "biblical era"
+      ]
+    },
+    {
+      "id": "medieval",
+      "name": "Medieval Europe",
+      "parentId": null,
+      "aliases": [
+        "medieval europe",
+        "middle ages",
+        "medieval"
+      ]
+    },
+    {
+      "id": "vikings",
+      "name": "Vikings",
+      "parentId": "medieval",
+      "aliases": [
+        "vikings"
+      ]
+    },
+    {
+      "id": "feudal-japan",
+      "name": "Feudal Japan and Samurai",
+      "parentId": null,
+      "aliases": [
+        "feudal japan and samurai"
+      ]
+    },
+    {
+      "id": "imperial-china",
+      "name": "Imperial China",
+      "parentId": null,
+      "aliases": [
+        "imperial china"
+      ]
+    },
+    {
+      "id": "crusades",
+      "name": "The Crusades",
+      "parentId": "medieval",
+      "aliases": [
+        "the crusades"
+      ]
+    },
+    {
+      "id": "renaissance",
+      "name": "Renaissance and Tudor",
+      "parentId": null,
+      "aliases": [
+        "renaissance and tudor"
+      ]
+    },
+    {
+      "id": "exploration",
+      "name": "Age of Exploration and Pirates",
+      "parentId": null,
+      "aliases": [
+        "age of exploration and pirates"
+      ]
+    },
+    {
+      "id": "american-revolution",
+      "name": "American Revolution",
+      "parentId": null,
+      "aliases": [
+        "american revolution",
+        "revolutionary war"
+      ]
+    },
+    {
+      "id": "napoleonic",
+      "name": "Napoleonic",
+      "parentId": null,
+      "aliases": [
+        "napoleonic"
+      ]
+    },
+    {
+      "id": "victorian",
+      "name": "Victorian and Industrial",
+      "parentId": null,
+      "aliases": [
+        "victorian and industrial",
+        "victorian"
+      ]
+    },
+    {
+      "id": "wild-west",
+      "name": "Wild West",
+      "parentId": null,
+      "aliases": [
+        "wild west",
+        "the old west"
+      ]
+    },
+    {
+      "id": "civil-war",
+      "name": "American Civil War",
+      "parentId": null,
+      "aliases": [
+        "american civil war",
+        "civil war"
+      ]
+    },
+    {
+      "id": "twentieth",
+      "name": "20th century",
+      "parentId": null,
+      "aliases": [
+        "20th century"
+      ]
+    },
+    {
+      "id": "ww1",
+      "name": "World War I",
+      "parentId": "twentieth",
+      "aliases": [
+        "ww1",
+        "wwi",
+        "world war 1",
+        "world war i",
+        "first world war"
+      ]
+    },
+    {
+      "id": "roaring-20s",
+      "name": "Roaring 20s and Depression",
+      "parentId": "twentieth",
+      "aliases": [
+        "roaring 20s and depression",
+        "roaring twenties",
+        "roaring 20s"
+      ]
+    },
+    {
+      "id": "ww2",
+      "name": "World War II",
+      "parentId": "twentieth",
+      "aliases": [
+        "ww2",
+        "wwii",
+        "world war 2",
+        "world war ii",
+        "second world war"
+      ]
+    },
+    {
+      "id": "holocaust",
+      "name": "Holocaust",
+      "parentId": "ww2",
+      "aliases": [
+        "holocaust"
+      ]
+    },
+    {
+      "id": "ww2-pacific",
+      "name": "WW2 Pacific",
+      "parentId": "ww2",
+      "aliases": [
+        "ww2 pacific"
+      ]
+    },
+    {
+      "id": "ww2-europe",
+      "name": "WW2 European theater",
+      "parentId": "ww2",
+      "aliases": [
+        "ww2 european theater"
+      ]
+    },
+    {
+      "id": "korean-war",
+      "name": "Korean War",
+      "parentId": "twentieth",
+      "aliases": [
+        "korean war"
+      ]
+    },
+    {
+      "id": "cold-war",
+      "name": "Cold War",
+      "parentId": "twentieth",
+      "aliases": [
+        "cold war"
+      ]
+    },
+    {
+      "id": "civil-rights",
+      "name": "Civil Rights era",
+      "parentId": "twentieth",
+      "aliases": [
+        "civil rights era"
+      ]
+    },
+    {
+      "id": "vietnam",
+      "name": "Vietnam War",
+      "parentId": "twentieth",
+      "aliases": [
+        "vietnam war",
+        "vietnam"
+      ]
+    },
+    {
+      "id": "space-race",
+      "name": "Space Race",
+      "parentId": "twentieth",
+      "aliases": [
+        "space race",
+        "the space race"
+      ]
+    },
+    {
+      "id": "seventies-eighties",
+      "name": "The 70s and 80s",
+      "parentId": "twentieth",
+      "aliases": [
+        "the 70s and 80s"
+      ]
+    },
+    {
+      "id": "gulf-wars",
+      "name": "Gulf War, Iraq, and Afghanistan",
+      "parentId": null,
+      "aliases": [
+        "gulf war iraq and afghanistan"
+      ]
+    },
+    {
+      "id": "war-on-terror",
+      "name": "9/11 and the War on Terror",
+      "parentId": null,
+      "aliases": [
+        "9 11 and the war on terror",
+        "war on terror",
+        "9 11",
+        "september 11"
+      ]
+    },
+    {
+      "id": "technology",
+      "name": "Technology",
+      "parentId": null,
+      "aliases": [
+        "technology"
+      ]
+    },
+    {
+      "id": "silicon-valley",
+      "name": "Early Silicon Valley",
+      "parentId": "technology",
+      "aliases": [
+        "early silicon valley"
+      ]
+    },
+    {
+      "id": "pc-internet",
+      "name": "Personal computer and the 90s internet",
+      "parentId": "technology",
+      "aliases": [
+        "personal computer and the 90s internet"
+      ]
+    },
+    {
+      "id": "dot-com",
+      "name": "Dot-com era",
+      "parentId": "technology",
+      "aliases": [
+        "dot com era"
+      ]
+    },
+    {
+      "id": "social-media",
+      "name": "Social media and smartphones",
+      "parentId": "technology",
+      "aliases": [
+        "social media and smartphones"
+      ]
+    },
+    {
+      "id": "ai-era",
+      "name": "AI era",
+      "parentId": "technology",
+      "aliases": [
+        "ai era"
+      ]
+    },
+    {
+      "id": "future",
+      "name": "Future",
+      "parentId": null,
+      "aliases": [
+        "future"
+      ]
+    },
+    {
+      "id": "near-future",
+      "name": "Near future",
+      "parentId": "future",
+      "aliases": [
+        "near future"
+      ]
+    },
+    {
+      "id": "far-future",
+      "name": "Far future",
+      "parentId": "future",
+      "aliases": [
+        "far future"
+      ]
+    },
+    {
+      "id": "space-colonization",
+      "name": "Space colonization",
+      "parentId": "future",
+      "aliases": [
+        "space colonization"
+      ]
+    },
+    {
+      "id": "post-apocalyptic",
+      "name": "Post-apocalyptic",
+      "parentId": "future",
+      "aliases": [
+        "post apocalyptic",
+        "post-apocalyptic"
+      ]
+    },
+    {
+      "id": "distant-future",
+      "name": "Distant or cosmic future",
+      "parentId": "future",
+      "aliases": [
+        "distant or cosmic future"
+      ]
+    }
+  ],
+  "genres": [
+    {
+      "id": "horror",
+      "label": "Horror",
+      "aliases": [
+        "horror",
+        "scary",
+        "frightening",
+        "spooky",
+        "slasher"
+      ]
+    },
+    {
+      "id": "science-fiction",
+      "label": "Science fiction",
+      "aliases": [
+        "science fiction",
+        "sci fi",
+        "sci-fi",
+        "scifi"
+      ]
+    },
+    {
+      "id": "comedy",
+      "label": "Comedy",
+      "aliases": [
+        "comedy",
+        "comedies",
+        "funny"
+      ]
+    },
+    {
+      "id": "drama",
+      "label": "Drama",
+      "aliases": [
+        "drama"
+      ]
+    },
+    {
+      "id": "thriller",
+      "label": "Thriller",
+      "aliases": [
+        "thriller",
+        "thrillers"
+      ]
+    },
+    {
+      "id": "action",
+      "label": "Action",
+      "aliases": [
+        "action"
+      ]
+    },
+    {
+      "id": "romance",
+      "label": "Romance",
+      "aliases": [
+        "romance",
+        "romantic"
+      ]
+    },
+    {
+      "id": "documentary",
+      "label": "Documentary",
+      "aliases": [
+        "documentary",
+        "documentaries"
+      ]
+    },
+    {
+      "id": "animation",
+      "label": "Animation",
+      "aliases": [
+        "animation",
+        "animated",
+        "anime"
+      ]
+    },
+    {
+      "id": "war",
+      "label": "War",
+      "aliases": [
+        "war"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "space",
+      "aliases": [
+        "outer space",
+        "space"
+      ],
+      "match": [
+        "space",
+        "science fiction",
+        "sci-fi",
+        "astronaut",
+        "space-race",
+        "space-colonization"
+      ]
+    }
+  ]
+}

@@ -1,12 +1,12 @@
 import { Suspense } from "react";
 import { AskBar } from "@/components/AskBar";
-import { InstructionCard } from "@/components/InstructionCard";
-import { resolveRequest } from "@/lib/resolve";
-import { vsee } from "@/lib/vsee";
+import { SearchResults } from "@/components/SearchResults";
+import { search } from "@/lib/search/engine";
+import { liveSources } from "@/lib/search/live";
 
 export default function AskPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   return (
-    <Suspense fallback={<p className="text-sm text-[#b4a898]">Looking that up…</p>}>
+    <Suspense fallback={<p className="text-base text-[#d7c4a3] lg:text-lg">Searching…</p>}>
       <Answer searchParams={searchParams} />
     </Suspense>
   );
@@ -14,14 +14,23 @@ export default function AskPage({ searchParams }: { searchParams: Promise<{ q?: 
 
 async function Answer({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q = "" } = await searchParams;
-  const result = q
-    ? await resolveRequest(q, (path) => vsee(path))
-    : null;
+  let result = null;
+  if (q) {
+    try {
+      result = await search(q, liveSources());
+    } catch {
+      result = null;
+    }
+  }
   return (
-    <div>
+    <div className="mx-auto max-w-4xl">
       <AskBar initial={q} autoFocus={!q} />
-      <div className="mt-5">
-        {result ? <InstructionCard result={result} /> : <p className="text-lg text-[#d7c4a3]">Search results show the channel or the app and the phrase.</p>}
+      <div className="mt-6">
+        {result ? (
+          <SearchResults groups={result.groups} />
+        ) : (
+          <p className="text-lg text-[#d7c4a3] lg:text-xl">Results show the title, why it matched, and how to watch it.</p>
+        )}
       </div>
     </div>
   );

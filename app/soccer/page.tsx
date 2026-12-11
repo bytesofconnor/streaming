@@ -12,24 +12,30 @@ import {
 } from "@/lib/soccer-match";
 import { weekOfSoccer, type SoccerGame } from "@/lib/soccer";
 
+export const maxDuration = 10;
+
 export default function SoccerPage({ searchParams }: { searchParams: Promise<{ league?: string | string[] }> }) {
   return (
-    <Suspense fallback={<p className="text-base text-[#d7c4a3]">Loading soccer…</p>}>
-      <SoccerSchedule searchParams={searchParams} />
+    <Suspense fallback={<SoccerSchedule filter="all" />}>
+      <FilteredSoccer searchParams={searchParams} />
     </Suspense>
   );
+}
+
+async function FilteredSoccer({ searchParams }: { searchParams: Promise<{ league?: string | string[] }> }) {
+  const filter = parseLeagueFilter(one((await searchParams).league));
+  return <SoccerSchedule filter={filter} />;
 }
 
 function one(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
 }
 
-async function SoccerSchedule({ searchParams }: { searchParams: Promise<{ league?: string | string[] }> }) {
-  const filter = parseLeagueFilter(one((await searchParams).league));
+async function SoccerSchedule({ filter }: { filter: LeagueFilter }) {
   let games: SoccerGame[] = [];
   let error = "";
   try {
-    games = await weekOfSoccer();
+    games = (await weekOfSoccer()).games;
   } catch {
     error = "Scores didn’t load.";
   }
@@ -49,7 +55,7 @@ async function SoccerSchedule({ searchParams }: { searchParams: Promise<{ league
     verifiedLive: liveGames.filter((game) => game.channel).length,
     broadcasters: scoped.filter((game) => !game.channel).flatMap((game) => game.broadcasters),
   });
-  const groups = copy ? [] : groupByDay(listed);
+  const groups = error || copy ? [] : groupByDay(listed);
   return (
     <div>
       <h1 className="font-[family-name:var(--font-fraunces)] text-3xl">Soccer</h1>
@@ -67,8 +73,7 @@ async function SoccerSchedule({ searchParams }: { searchParams: Promise<{ league
           ))}
         </ul>
       </nav>
-      {error ? <p className="mt-4 text-base">{error}</p> : null}
-      {copy ? <p className="mt-4 text-base">{copy}</p> : null}
+      {error ? <p className="mt-4 text-base">{error}</p> : copy ? <p className="mt-4 text-base">{copy}</p> : null}
       {groups.map((group) => (
         <section key={group.key} className="mt-6" aria-labelledby={`day-${group.key}`}>
           <h2 id={`day-${group.key}`} className="font-[family-name:var(--font-fraunces)] text-xl">{group.label}</h2>

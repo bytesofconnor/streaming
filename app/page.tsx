@@ -2,56 +2,69 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { AskBar } from "@/components/AskBar";
-import { Poster, Row } from "@/components/Poster";
-import { SoccerCard } from "@/components/SoccerCard";
-import { fromVseePoster } from "@/lib/artwork/resolve";
-import { filmMatch, filmsByEra, getAwards, getGraph } from "@/lib/data/store";
-import { selectHomeSoccer } from "@/lib/soccer-match";
-import { weekOfSoccer } from "@/lib/soccer";
-import { listOf, vsee, type LiveRow, type TitleCard } from "@/lib/vsee";
+import { HomeAwards, type HomeAwardCard } from "@/components/HomeAwards";
+import { LiveNow } from "@/components/LiveGuide";
+import { OscarContenders } from "@/components/OscarContenders";
+import { SoccerCard, SoccerSkeleton } from "@/components/SoccerCard";
+import { Timeline } from "@/components/Timeline";
+import { WatchCard } from "@/components/WatchCard";
+import { onBoxAwards } from "@/lib/awards/catalog";
+import { oscarContenderRailModel } from "@/lib/awards/oscar-contenders";
+import { getGraph, getReleases, ratingForImdb } from "@/lib/data/store";
+import { loadCuratedGuide } from "@/lib/live-feed";
+import { currentReleases, releasedLabel } from "@/lib/releases/select";
+import { weekOfSoccer, type SoccerHome } from "@/lib/soccer";
+import { timelineModel } from "@/lib/timeline/model";
+
+export const maxDuration = 10;
 
 export default function HomePage() {
   return (
     <div>
-      <p className="mb-3 text-lg text-[#d7c4a3]">Search a game, a channel, or a title.</p>
+      <p className="mb-4 max-w-3xl text-lg text-[#d7c4a3] lg:text-xl">Search a game, a channel, or a title.</p>
       <AskBar />
-      <Suspense fallback={<p className="mt-7 text-base text-[#d7c4a3]">Loading soccer…</p>}>
+      <Suspense fallback={<SoccerSkeleton />}>
         <Tonight />
       </Suspense>
       <LiveStrip />
-      <NewStrip />
-      <AwardStrip />
+      <Suspense fallback={<p className="mt-10 text-base text-[#f6f1e7]">Opening new releases…</p>}>
+        <NewStrip />
+      </Suspense>
+      <Suspense fallback={<p className="mt-10 text-base text-[#f6f1e7]">Opening awards…</p>}>
+        <AwardStrip />
+      </Suspense>
       <HistoryStrip />
-      <Link href="/world" className="mt-7 block rounded-2xl border border-[#2e2a24] bg-[#191714] px-4 py-4">
-        <p className="text-[11px] tracking-[0.16em] text-[#f0b45a] uppercase">Explore the world</p>
-        <p className="font-[family-name:var(--font-fraunces)] text-2xl">Where stories are set</p>
+      <Link href="/world" className="mt-10 block rounded-3xl border border-[#8a7d6c] bg-[#191714] px-5 py-5 lg:mt-14 lg:px-8 lg:py-7">
+        <p className="text-base tracking-wide text-[#f0b45a] uppercase lg:text-lg">Explore the world</p>
+        <p className="section-title mt-1">Where stories are set</p>
       </Link>
-      <div className="mt-4 flex gap-3 text-sm text-[#b4a898]">
-        <Link href="/movies">Movies</Link>
-        <Link href="/shows">Shows</Link>
-        <Link href="/sports">US sports</Link>
+      <div className="mt-5 flex flex-wrap gap-3">
+        <Link href="/movies" className="chip">Movies</Link>
+        <Link href="/shows" className="chip">Shows</Link>
+        <Link href="/directors" className="chip">Directors</Link>
+        <Link href="/sports" className="chip">US sports</Link>
       </div>
     </div>
   );
 }
 
 async function Tonight() {
-  await connection();
-  let games: Awaited<ReturnType<typeof weekOfSoccer>> = [];
+  let home: SoccerHome | null = null;
   try {
-    games = await weekOfSoccer();
+    home = (await weekOfSoccer()).home;
   } catch {
-    games = [];
+    home = null;
   }
-  const home = selectHomeSoccer(games, new Date());
   return (
-    <section className="mt-7" aria-labelledby="tonight-soccer">
-      <div className="mb-2 flex items-baseline justify-between gap-3">
-        <h2 id="tonight-soccer" className="font-[family-name:var(--font-fraunces)] text-xl">Tonight’s soccer</h2>
-        <Link href="/soccer" className="inline-flex min-h-11 items-center text-base text-[#f0b45a]">Schedule</Link>
+    <section className="mt-10 lg:mt-14" aria-labelledby="tonight-soccer">
+      <div className="mb-3 flex items-end justify-between gap-4">
+        <h2 id="tonight-soccer" className="section-title">Tonight’s soccer</h2>
+        <Link href="/soccer" className="inline-flex min-h-11 items-center text-base text-[#f0b45a] underline decoration-2 underline-offset-4 lg:text-lg">
+          Schedule
+        </Link>
       </div>
-      {home.kind === "tonight" ? (
-        <ul className="space-y-2">
+      {!home ? <p className="text-lg">Scores didn’t load.</p> : home.kind === "tonight" ? (
+        <ul className="grid gap-3 lg:grid-cols-2 lg:gap-4">
           {home.games.map((game) => (
             <li key={game.id}>
               <SoccerCard game={game} linked compact />
@@ -60,10 +73,10 @@ async function Tonight() {
         </ul>
       ) : (
         <div>
-          <p className="text-base">No soccer on tonight</p>
+          <p className="text-lg text-[#d7c4a3]">No soccer on tonight</p>
           {home.next ? (
-            <div className="mt-3">
-              <h3 className="mb-2 font-[family-name:var(--font-fraunces)] text-xl">Next match</h3>
+            <div className="mt-4">
+              <h3 className="section-title mb-3">Next match</h3>
               <SoccerCard game={home.next} linked compact />
             </div>
           ) : null}
@@ -74,82 +87,88 @@ async function Tonight() {
 }
 
 async function LiveStrip() {
-  let rows: LiveRow[] = [];
-  try {
-    rows = listOf<LiveRow>(await vsee("live/now?category=sports&hours=4&per_page=12"));
-  } catch {
-    rows = [];
+  const { guide, error } = await loadCuratedGuide();
+  if (error) {
+    return (
+      <section className="mt-10 lg:mt-14" aria-labelledby="live-now">
+        <h2 id="live-now" className="section-title">Live now</h2>
+        <p className="mt-3 text-lg text-[#d7c4a3]">{error}</p>
+      </section>
+    );
   }
-  return (
-    <Row title="Live now" href="/live">
-      {rows.slice(0, 10).map((row) => (
-        <Link key={row.channel.slug} href={`/ask?q=${encodeURIComponent(row.channel.name)}`} className="w-40 shrink-0 rounded-2xl border border-[#2e2a24] bg-[#191714] p-3">
-          <p className="font-[family-name:var(--font-fraunces)] text-3xl">{row.channel.number}</p>
-          <p className="truncate text-sm">{row.channel.name}</p>
-          <p className="line-clamp-2 text-xs text-[#b4a898]">{row.on_now?.title || "On now"}</p>
-        </Link>
-      ))}
-    </Row>
-  );
+  return <LiveNow guide={guide} />;
 }
 
 async function NewStrip() {
-  let items: TitleCard[] = [];
-  try {
-    items = listOf<TitleCard>(await vsee("new?per_page=12"));
-  } catch {
-    items = [];
-  }
+  await connection();
+  const titles = currentReleases(getReleases().titles).slice(0, 12);
+  if (titles.length === 0) return null;
   return (
-    <Row title="New arrivals" href="/new">
-      {items.filter((item) => item.poster).slice(0, 12).map((item) => (
-        <Poster key={item.slug} href={`/title/${item.type}/${item.slug}`} title={item.title} image={item.poster} meta={item.quality || ""} />
-      ))}
-    </Row>
+    <section className="mt-10 lg:mt-14">
+      <div className="mb-3 flex items-end justify-between gap-4">
+        <h2 className="section-title">New releases</h2>
+        <Link href="/new" className="inline-flex min-h-11 items-center text-base text-[#f0b45a] underline decoration-2 underline-offset-4 lg:text-lg">See all</Link>
+      </div>
+      <div className="-mx-4 flex gap-4 overflow-x-auto px-4 py-3 sm:-mx-6 sm:px-6 lg:mx-0 lg:gap-5 lg:px-1">
+        {titles.map((title) => (
+          <WatchCard
+            key={`${title.type}-${title.slug}`}
+            layout="rail"
+            href={title.type === "show" ? `/show/${title.slug}` : `/film/${title.slug}`}
+            title={title.title}
+            poster={title.poster}
+            lines={[releasedLabel(title.releaseDate, title.precision) || ""].filter(Boolean)}
+            rating={ratingForImdb(title.imdbId)}
+            quality={title.quality}
+          />
+        ))}
+      </div>
+    </section>
   );
 }
 
 function AwardStrip() {
-  const awards = getAwards();
-  const films = new Map(awards.films.map((film) => [film.id, film]));
-  const winners = awards.entries.filter((entry) => entry.result === "winner" && fromVseePoster(filmMatch(entry.filmId)?.poster)).slice(0, 12);
-  if (winners.length === 0) return null;
+  const cards: HomeAwardCard[] = onBoxAwards().map((card) => ({
+    key: card.key,
+    filmId: card.filmId,
+    bodyId: card.bodyId,
+    bodyName: card.bodyName,
+    ceremonyYear: card.ceremonyYear,
+    filmYear: card.filmYear,
+    title: card.title,
+    heading: card.heading,
+    categories: card.categories,
+    posterUrl: card.posterUrl,
+    href: card.href,
+    quality: card.quality,
+    rating: card.rating,
+  }));
+  if (cards.length === 0) return null;
+  const rail = oscarContenderRailModel();
   return (
-    <Row title="Awards" href="/awards">
-      {winners.map((entry) => {
-        const film = films.get(entry.filmId);
-        const match = filmMatch(entry.filmId);
-        if (!match?.type || !match.slug) return null;
-        return (
-          <Poster
-            key={entry.id}
-            href={`/title/${match.type}/${match.slug}`}
-            title={film?.title || "Film"}
-            image={match?.poster}
-            meta={String(entry.year)}
-            badge={match?.quality || undefined}
-          />
-        );
-      })}
-    </Row>
+    <HomeAwards cards={cards} showPredictions={rail.items.length > 0}>
+      <OscarContenders items={rail.items} asOf={rail.asOf} status={rail.status} seeAllHref={rail.seeAllHref} />
+    </HomeAwards>
   );
 }
 
 function HistoryStrip() {
-  const eras = getGraph().eras.filter((era) => !era.parentId && filmsByEra(era.id).length > 0).slice(0, 8);
-  if (eras.length === 0) {
+  const graph = getGraph();
+  if (graph.eras.length === 0) {
     return (
-      <Link href="/history" className="mt-7 block text-sm text-[#f0b45a]">Browse history</Link>
+      <Link href="/history" className="mt-10 inline-flex min-h-11 items-center text-base text-[#f0b45a] underline lg:text-lg">Browse history</Link>
     );
   }
+  const timeline = timelineModel();
   return (
-    <Row title="Browse history" href="/history">
-      {eras.map((era) => (
-        <Link key={era.id} href={`/history/${era.id}`} className="w-36 shrink-0 rounded-2xl border border-[#2e2a24] bg-[#191714] p-3">
-          <p className="font-[family-name:var(--font-fraunces)] text-lg leading-tight">{era.name}</p>
-          <p className="text-base text-[#d7c4a3]">{filmsByEra(era.id).length} verified</p>
+    <section className="mt-10 lg:mt-14">
+      <div className="mb-1 flex items-end justify-between gap-4">
+        <h2 className="section-title">Browse history</h2>
+        <Link href="/history" className="inline-flex min-h-11 items-center text-base text-[#f0b45a] underline decoration-2 underline-offset-4 lg:text-lg">
+          Full timeline
         </Link>
-      ))}
-    </Row>
+      </div>
+      <Timeline eras={timeline.eras} todayYear={timeline.todayYear} variant="preview" />
+    </section>
   );
 }

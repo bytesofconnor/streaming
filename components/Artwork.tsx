@@ -1,22 +1,20 @@
 import Image from "next/image";
 import type { Artwork } from "@/lib/data/types";
-import { rasterUrl, svgUrl } from "@/lib/artwork/resolve";
+import { posterSource } from "@/lib/artwork/display";
+import { rasterUrl, svgUrl } from "@/lib/artwork/urls";
 
 function Frame({
   artwork,
   title,
-  backdrop,
   sizes,
 }: {
-  artwork: Artwork | null;
+  artwork: Artwork;
   title: string;
-  backdrop: Artwork | null;
   sizes: string;
 }) {
-  const poster = artwork && rasterUrl(artwork.url);
-  const posterSvg = !poster && artwork ? svgUrl(artwork.url) : null;
-  const direct = !poster && !posterSvg && artwork?.url.startsWith("https://") ? artwork.url : null;
-  const wash = backdrop && rasterUrl(backdrop.url);
+  const poster = rasterUrl(artwork.url);
+  const posterSvg = !poster ? svgUrl(artwork.url) : null;
+  const direct = !poster && !posterSvg && artwork.url.startsWith("https://") ? artwork.url : null;
   if (direct) {
     return (
       <div className="relative grid aspect-[2/3] place-items-center overflow-hidden rounded-xl bg-[#241f1a]">
@@ -43,56 +41,51 @@ function Frame({
       </div>
     );
   }
-  if (wash) {
-    return (
-      <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-[#241f1a]">
-        <Image src={wash} alt="" fill sizes={sizes} className="h-full w-full object-cover" />
-      </div>
-    );
-  }
   return null;
 }
 
 export function PosterArt({
   artwork,
-  backdrop,
   title,
-  sizes = "112px",
+  sizes = "160px",
 }: {
   artwork?: Artwork | null;
   backdrop?: Artwork | null;
   title: string;
   sizes?: string;
 }) {
-  return <Frame artwork={artwork || null} backdrop={backdrop || null} title={title} sizes={sizes} />;
+  if (!artwork || !posterSource(artwork)) return null;
+  return <Frame artwork={artwork} title={title} sizes={sizes} />;
 }
 
 export function Crest({ artwork, name, fallback = "initials" }: { artwork?: Artwork | null; name: string; fallback?: "initials" | "blank" }) {
-  if (!artwork) {
-    if (fallback === "blank") return <span className="inline-block h-8 w-8 shrink-0 rounded-full bg-[#2e2a24]" aria-hidden="true" />;
-    return <span className="grid h-8 w-8 place-items-center rounded-full bg-[#2e2a24] text-[9px] text-[#b4a898]">{name.slice(0, 3)}</span>;
+  const source = posterSource(artwork);
+  if (!source) {
+    if (fallback === "blank") return <span className="inline-block h-12 w-12 shrink-0 rounded-full bg-[#2e2a24]" aria-hidden="true" />;
+    return (
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#2e2a24] text-base leading-none text-[#f6f1e7]">
+        {name.slice(0, 2)}
+      </span>
+    );
   }
-  const svg = svgUrl(artwork.url);
-  if (svg) {
+  if (source.kind === "svg" || source.kind === "img") {
     return (
       // SVG stays a plain image. next/image refuses SVG unless script execution is enabled.
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={svg} alt="" className="h-8 w-8 object-contain" />
+      <img src={source.src} alt="" className="h-12 w-12 shrink-0 object-contain" />
     );
   }
-  const url = rasterUrl(artwork.url);
-  if (!url) return <span className="h-8 w-8 rounded-full bg-[#2e2a24]" />;
-  const width = artwork.width || 500;
-  const height = artwork.height || 500;
+  const width = artwork?.width || 500;
+  const height = artwork?.height || 500;
   return (
     <Image
-      src={url}
+      src={source.src}
       alt=""
       width={width}
       height={height}
-      sizes="32px"
-      className="h-8 w-auto max-w-8 object-contain"
-      style={{ height: "2rem", width: "auto" }}
+      sizes="48px"
+      className="h-12 w-auto max-w-12 shrink-0 object-contain"
+      style={{ height: "3rem", width: "auto" }}
     />
   );
 }
