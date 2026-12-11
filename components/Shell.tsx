@@ -22,9 +22,14 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <Suspense fallback={<NavLinks place="header" pathname="" />}>
             <SiteNav place="header" />
           </Suspense>
-          <Link href="/world" className="inline-flex min-h-12 items-center text-base text-[#f0b45a] underline decoration-2 underline-offset-4 lg:hidden">
-            World
-          </Link>
+          <nav aria-label="More" className="flex items-center gap-3 lg:hidden">
+            <Link href="/directors" className="inline-flex min-h-12 items-center text-base text-[#f0b45a] underline decoration-2 underline-offset-4">
+              Directors
+            </Link>
+            <Link href="/world" className="inline-flex min-h-12 items-center text-base text-[#f0b45a] underline decoration-2 underline-offset-4">
+              World
+            </Link>
+          </nav>
         </div>
       </header>
       <div className="mx-auto w-full max-w-[1720px] px-4 py-5 sm:px-6 lg:px-12 lg:py-8 xl:px-16">

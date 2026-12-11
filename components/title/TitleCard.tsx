@@ -136,7 +136,7 @@ export function TitleCard({
     closeTimer.current = window.setTimeout(() => setOpen(false), 120);
   }
 
-  const width = layout === "mini" ? "w-16 shrink-0" : layout === "grid" ? "w-full" : "w-36 shrink-0 sm:w-40";
+  const width = layout === "mini" ? "w-16 shrink-0" : layout === "grid" ? "w-full" : "w-36 shrink-0 sm:w-44 lg:w-52 xl:w-60";
   const director = card.directors[0];
 
   return (

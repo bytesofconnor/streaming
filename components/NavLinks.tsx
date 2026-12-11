@@ -41,7 +41,7 @@ export function NavLinks({ place, pathname }: { place: "header" | "bar"; pathnam
   return (
     <nav aria-label="Sections" className="fixed inset-x-0 bottom-0 z-30 border-t border-[#8a7d6c] bg-[#0e0d0b] lg:hidden">
       <ul className="mx-auto flex w-full max-w-[1720px] gap-1 overflow-x-auto px-1 py-1">
-        {TABS.filter((tab) => tab.href !== "/world").map((tab) => {
+        {TABS.filter((tab) => tab.href !== "/world" && tab.href !== "/directors").map((tab) => {
           const active = current(pathname, tab.href);
           return (
             <li key={tab.href} className="shrink-0 flex-1">
