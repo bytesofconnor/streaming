@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { Artwork } from "@/lib/data/types";
-import { rasterUrl, svgUrl } from "@/lib/artwork/resolve";
+import { rasterUrl, svgUrl } from "@/lib/artwork/urls";
 
 function Frame({
   artwork,
@@ -47,7 +47,7 @@ function Frame({
     return (
       <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-[#241f1a]">
         <Image src={wash} alt="" fill sizes={sizes} className="scale-110 object-cover blur-2xl" />
-        <span className="absolute inset-0 grid place-items-center px-2 text-center font-[family-name:var(--font-fraunces)] text-sm text-[#f6f1e7]">
+        <span className="absolute inset-0 grid place-items-center bg-[#0e0d0b]/80 px-2 text-center font-[family-name:var(--font-fraunces)] text-base text-[#f6f1e7]">
           {title}
         </span>
       </div>
@@ -55,7 +55,7 @@ function Frame({
   }
   return (
     <div className="grid aspect-[2/3] place-items-center rounded-xl bg-[#241f1a] px-2 text-center">
-      <span className="font-[family-name:var(--font-fraunces)] text-sm leading-tight text-[#f6f1e7]">{title}</span>
+      <span className="font-[family-name:var(--font-fraunces)] text-base leading-tight text-[#f6f1e7]">{title}</span>
     </div>
   );
 }
@@ -76,8 +76,8 @@ export function PosterArt({
 
 export function Crest({ artwork, name, fallback = "initials" }: { artwork?: Artwork | null; name: string; fallback?: "initials" | "blank" }) {
   if (!artwork) {
-    if (fallback === "blank") return <span className="inline-block h-8 w-8 shrink-0 rounded-full bg-[#2e2a24]" aria-hidden="true" />;
-    return <span className="grid h-8 w-8 place-items-center rounded-full bg-[#2e2a24] text-[9px] text-[#b4a898]">{name.slice(0, 3)}</span>;
+    if (fallback === "blank") return <span className="inline-block h-11 w-11 shrink-0 rounded-full bg-[#2e2a24]" aria-hidden="true" />;
+    return <span className="grid h-11 w-11 place-items-center rounded-full bg-[#2e2a24] text-base text-[#d7c4a3]">{name.slice(0, 2)}</span>;
   }
   const svg = svgUrl(artwork.url);
   if (svg) {

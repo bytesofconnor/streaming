@@ -16,22 +16,22 @@ export default function WorldPage() {
   const ranked = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 12);
   return (
     <div>
-      <h1 className="font-[family-name:var(--font-fraunces)] text-3xl">World</h1>
-      <p className="mt-1 text-sm text-[#b4a898]">
+      <h1 className="font-[family-name:var(--font-fraunces)] text-4xl">World</h1>
+      <p className="mt-2 text-base text-[#d7c4a3]">
         Set here and made here, from Wikidata narrative location and country of origin. Shade is how many titles we have.
       </p>
       <div className="mt-4">
         <MapExplorer geo={geo} counts={counts} />
       </div>
-      <p className="mt-2 text-xs text-[#b4a898]">
+      <p className="mt-2 text-base text-[#d7c4a3]">
         {graph.coverage.countriesWith1 || 0} countries with a title · {graph.coverage.countriesWith10 || 0} with 10 · {graph.coverage.countriesWith50 || 0} with 50
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
         {continents.map((place) => (
-          <Link key={place.id} href={`/world/${place.id}`} className="rounded-full border border-[#2e2a24] px-3 py-1 text-sm">{place.name}</Link>
+          <Link key={place.id} href={`/world/${place.id}`} className="inline-flex min-h-11 items-center rounded-full border border-[#d7c4a3] px-4 text-base">{place.name}</Link>
         ))}
         {thematic.map((place) => (
-          <Link key={place.id} href={`/world/${place.id}`} className="rounded-full border border-[#2e2a24] px-3 py-1 text-sm text-[#f0b45a]">{place.name}</Link>
+          <Link key={place.id} href={`/world/${place.id}`} className="inline-flex min-h-11 items-center rounded-full border border-[#f0b45a] px-4 text-base text-[#f0b45a]">{place.name}</Link>
         ))}
       </div>
       <ul className="mt-4 space-y-1">
@@ -39,9 +39,9 @@ export default function WorldPage() {
           const place = graph.places.find((item) => item.iso2 === iso);
           return (
             <li key={iso}>
-              <Link href={`/world/country:${iso}`} className="flex justify-between text-sm">
+              <Link href={`/world/country:${iso}`} className="flex min-h-11 items-center justify-between text-base">
                 <span>{place?.name || iso}</span>
-                <span className="text-[#b4a898]">{count}</span>
+                <span className="text-[#d7c4a3]">{count}</span>
               </Link>
             </li>
           );

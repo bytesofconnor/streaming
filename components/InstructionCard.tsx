@@ -29,7 +29,7 @@ export function InstructionCard({ result }: { result: Resolution }) {
       {result.alternatives.length > 0 ? (
         <div className="flex flex-wrap gap-2 border-t border-[#2e2a24] px-5 py-4">
           {result.alternatives.map((alt) => (
-            <Link key={alt.href + alt.label} href={alt.href} className="rounded-full border border-[#2e2a24] px-3 py-1 text-sm text-[#b4a898]">
+            <Link key={alt.href + alt.label} href={alt.href} className="inline-flex min-h-11 items-center rounded-full border border-[#d7c4a3] px-4 text-base text-[#d7c4a3]">
               {alt.label}
             </Link>
           ))}

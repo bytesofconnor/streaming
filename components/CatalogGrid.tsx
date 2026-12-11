@@ -1,36 +1,32 @@
-import { Poster } from "@/components/Poster";
-import { listOf, vsee, type TitleCard } from "@/lib/vsee";
+import { TitleCard } from "@/components/title/TitleCard";
+import { cardForCatalog } from "@/lib/title/view";
+import { listOf, vsee, type TitleCard as LiveCard } from "@/lib/vsee";
 
 export async function CatalogGrid({
   title,
   path,
   empty,
 }: {
-  title: string;
+  title?: string;
   path: string;
   empty?: string;
 }) {
-  let items: TitleCard[] = [];
+  let items: LiveCard[] = [];
   let error = "";
   try {
-    items = listOf<TitleCard>(await vsee(path));
+    items = listOf<LiveCard>(await vsee(path));
   } catch {
     error = "The catalog didn't respond. Try again in a minute.";
   }
+  const cards = items.map((item) => cardForCatalog(item)).filter((card) => card !== null);
   return (
     <div>
-      <h1 className="font-[family-name:var(--font-fraunces)] text-3xl">{title}</h1>
-      {error ? <p className="mt-4 text-sm text-[#b4a898]">{error}</p> : null}
-      {!error && items.length === 0 ? <p className="mt-4 text-sm text-[#b4a898]">{empty || "Nothing in this list."}</p> : null}
-      <div className="mt-4 grid grid-cols-3 gap-3">
-        {items.map((item) => (
-          <Poster
-            key={`${item.type}-${item.slug}`}
-            href={`/title/${item.type}/${item.slug}`}
-            title={item.title}
-            image={item.poster}
-            meta={[item.year, item.quality].filter(Boolean).join(" · ")}
-          />
+      {title ? <h1 className="font-[family-name:var(--font-fraunces)] text-3xl">{title}</h1> : null}
+      {error ? <p className="mt-4 text-base text-[#d7c4a3]">{error}</p> : null}
+      {!error && cards.length === 0 ? <p className="mt-4 text-base text-[#d7c4a3]">{empty || "Nothing in this list."}</p> : null}
+      <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        {cards.map((card) => (
+          <TitleCard key={`${card.path}-${card.id}`} card={card} layout="grid" />
         ))}
       </div>
     </div>

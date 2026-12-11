@@ -154,3 +154,61 @@ test("coverage stays at or above the DATA_AUDIT baseline", () => {
     "titles on vSeeBox",
   );
 });
+
+test("director index and catalog details are sourced and indexable", () => {
+  const people = read("data/people/people.json");
+  const details = read("data/catalog/details.json");
+  assert.equal(people.index.kind, "directors");
+  assert.equal(people.index.slugField, "slug");
+  assert.equal(people.index.nameField, "name");
+  assert.equal(people.index.idField, "wikidataId");
+  assert.equal(people.index.filmsField, "filmIds");
+  const onVsee = new Set(
+    (matches.matches as { onVsee?: boolean; filmId?: string }[])
+      .filter((row) => row.onVsee && row.filmId)
+      .map((row) => row.filmId as string),
+  );
+  const slugs = new Set<string>();
+  const directorIds = new Set<string>();
+  assert.ok(people.directors.length > 0);
+  for (const director of people.directors as {
+    id?: string;
+    slug?: string;
+    name?: string;
+    wikidataId?: string;
+    filmIds?: string[];
+    portrait?: { url?: string; license?: string; sourceField?: string } | null;
+  }[]) {
+    assert.equal(typeof director.slug, "string");
+    assert.equal(typeof director.name, "string");
+    assert.equal(director.wikidataId, director.id);
+    assert.match(director.wikidataId || "", /^Q\d+$/);
+    assert.equal(slugs.has(director.slug as string), false, `duplicate slug ${director.slug}`);
+    slugs.add(director.slug as string);
+    directorIds.add(director.id as string);
+    assert.ok((director.filmIds || []).length >= 1, `${director.name} has no films`);
+    for (const filmId of director.filmIds || []) assert.ok(onVsee.has(filmId), `${director.name} film ${filmId}`);
+    if (director.portrait) {
+      assert.match(director.portrait.url || "", /^https:\/\/upload\.wikimedia\.org\//);
+      assert.ok(director.portrait.license);
+      assert.equal(director.portrait.sourceField, "P18");
+    }
+  }
+  const roles = new Set<string>();
+  for (const credit of people.credits as { role?: string; filmId?: string; slug?: string; personId?: string }[]) {
+    assert.ok(["director", "writer", "cast"].includes(credit.role || ""));
+    roles.add(credit.role || "");
+    assert.ok(onVsee.has(credit.filmId || ""));
+    assert.equal(typeof credit.slug, "string");
+    if (credit.role === "director") assert.ok(directorIds.has(credit.personId || ""));
+  }
+  assert.ok(roles.has("director"));
+  const coda = (awards.films as Film[]).find((film) => film.imdbId === "tt10366460");
+  assert.ok(coda?.id);
+  const codaDetail = (details.titles as Record<string, { overview?: string; releaseDate?: string; scores?: { imdb?: { votes?: number }; metacritic?: { value?: number } } }>)[coda.id];
+  assert.ok(codaDetail, "CODA catalog detail");
+  assert.equal(typeof codaDetail.overview, "string");
+  assert.match(codaDetail.releaseDate || "", /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(typeof codaDetail.scores?.imdb?.votes, "number");
+  assert.equal(typeof codaDetail.scores?.metacritic?.value, "number");
+});

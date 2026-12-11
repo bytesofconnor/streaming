@@ -1,3 +1,4 @@
+import { pathForVsee } from "./title/catalog.ts";
 import type { Alternative, RemoteAction, Resolution } from "./data/types";
 import type { TitleCard, TitleDetail } from "./vsee";
 
@@ -266,7 +267,7 @@ async function titleSearch(api: Api, query: string, base: Resolution): Promise<R
   const phrase = sameName > 1 && top.year ? `${top.title} ${top.year}` : top.title;
   const alternatives = results.slice(1, 4).map((item) => ({
     label: `${item.title}${item.year ? ` (${item.year})` : ""}`,
-    href: `/title/${item.type}/${item.slug}`,
+    href: pathForVsee(item.type, item.slug),
   }));
   if (!best) {
     return {

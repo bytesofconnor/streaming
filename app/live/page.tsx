@@ -6,7 +6,7 @@ const CATS = ["sports", "movies", "news", "entertainment", "uk", "kids"];
 
 export default function LivePage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
   return (
-    <Suspense fallback={<p className="text-sm text-[#b4a898]">Loading the guide…</p>}>
+    <Suspense fallback={<p className="text-base text-[#d7c4a3]">Loading the guide…</p>}>
       <LiveBody searchParams={searchParams} />
     </Suspense>
   );
@@ -30,13 +30,13 @@ async function LiveBody({ searchParams }: { searchParams: Promise<{ category?: s
           <Link
             key={cat}
             href={`/live?category=${cat}`}
-            className={`rounded-full px-3 py-1 text-sm capitalize ${cat === selected ? "bg-[#f0b45a] text-[#1a140c]" : "border border-[#2e2a24] text-[#b4a898]"}`}
+            className={`inline-flex min-h-11 items-center rounded-full px-4 text-base capitalize ${cat === selected ? "bg-[#f0b45a] text-[#1a140c]" : "border border-[#d7c4a3] text-[#d7c4a3]"}`}
           >
             {cat}
           </Link>
         ))}
       </div>
-      {error ? <p className="mt-4 text-sm text-[#b4a898]">{error}</p> : null}
+      {error ? <p className="mt-4 text-base text-[#d7c4a3]">{error}</p> : null}
       <ul className="mt-2 space-y-2">
         {rows.map((row) => (
           <li key={row.channel.slug}>
@@ -44,7 +44,7 @@ async function LiveBody({ searchParams }: { searchParams: Promise<{ category?: s
               <span className="w-16 font-[family-name:var(--font-fraunces)] text-3xl">{row.channel.number}</span>
               <span className="min-w-0">
                 <span className="block truncate">{row.channel.name}</span>
-                <span className="block truncate text-sm text-[#b4a898]">{row.on_now?.title || "On now"}</span>
+                <span className="block truncate text-base text-[#d7c4a3]">{row.on_now?.title || "On now"}</span>
               </span>
             </Link>
           </li>

@@ -24,13 +24,13 @@ export default async function SportsPage() {
   return (
     <div>
       <h1 className="font-[family-name:var(--font-fraunces)] text-3xl">US sports</h1>
-      <p className="mt-1 text-sm text-[#b4a898]">
-        These listings have channel numbers and no scores. Soccer from England, Europe, and the Americas is on the Soccer tab.
+      <p className="mt-2 text-base text-[#d7c4a3]">
+        These listings have channel numbers and no scores. Soccer from England, Europe, and the Americas is on the <Link href="/soccer" className="underline decoration-[#f0b45a] underline-offset-4">Soccer</Link> tab.
       </p>
       {groups.map((group) => (
         <section key={group.league} className="mt-6">
-          <h2 className="text-[11px] tracking-[0.16em] text-[#f0b45a] uppercase">{group.league}</h2>
-          {group.games.length === 0 ? <p className="mt-2 text-sm text-[#b4a898]">No games listed.</p> : null}
+          <h2 className="text-base text-[#f0b45a] uppercase">{group.league}</h2>
+          {group.games.length === 0 ? <p className="mt-2 text-base text-[#d7c4a3]">No games listed.</p> : null}
           <ul className="mt-2 space-y-2">
             {group.games.slice(0, 12).map((game) => {
               const channel = game.channels?.[0];
@@ -39,7 +39,7 @@ export default async function SportsPage() {
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <p>{game.away} at {game.home}</p>
-                      <p className="text-xs text-[#b4a898]">
+                      <p className="text-base text-[#d7c4a3]">
                         {game.start
                           ? new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", weekday: "short", hour: "numeric", minute: "2-digit" }).format(new Date(game.start))
                           : ""}
