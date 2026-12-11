@@ -164,3 +164,94 @@ export type Resolution = {
   action: RemoteAction | null;
   alternatives: Alternative[];
 };
+
+/** A credited person. `source` is the Wikidata property or catalog field. */
+export type MetaPerson = {
+  qid: string | null;
+  name: string;
+  source: string;
+  billing?: number | null;
+};
+
+export type MetaName = {
+  qid: string | null;
+  name: string;
+  source: string;
+};
+
+/** A narrative location or origin, with a country rollup when a statement supports one. */
+export type MetaPlace = {
+  qid: string;
+  name: string;
+  source: string;
+  countryQid: string | null;
+  countryName: string | null;
+  countryIso2: string | null;
+  countrySource: string | null;
+  regionId: string | null;
+  regionName: string | null;
+  regionM49: string | null;
+  regionSource: string | null;
+  continentId: string | null;
+  continentName: string | null;
+  continentM49: string | null;
+  continentSource: string | null;
+};
+
+export type TitleVerification = {
+  onVsee: boolean;
+  method: string;
+  source: string;
+  imdbId: string | null;
+};
+
+/** One future Convex `titleMetadata` document. Only verified titles are stored. */
+export type TitleMetadata = {
+  id: string;
+  wikidataId: string | null;
+  imdbId: string | null;
+  type: "movie" | "show";
+  title: string;
+  year: number | null;
+  verification: TitleVerification;
+  vsee: {
+    slug: string;
+    type: "movie" | "show";
+    title: string;
+    year: number | null;
+    poster: string | null;
+    quality: string | null;
+    apps: { key: string; name: string; quality: string | null }[];
+    source: "watchonvseebox";
+  };
+  directors: MetaPerson[];
+  cast: MetaPerson[];
+  screenwriters: MetaPerson[];
+  genres: MetaName[];
+  narrativeLocations: MetaPlace[];
+  origins: MetaPlace[];
+  languages: { qid: string | null; name: string; code: string | null; source: string }[];
+  subjects: MetaName[];
+  eras: { eraId: string; source: string }[];
+  runtimeMinutes: { value: number; source: string } | null;
+  published: { value: string; source: string } | null;
+  aliases: { text: string; lang: string; source: string }[];
+  basedOn: MetaName[];
+  series: MetaName | null;
+};
+
+export type MetadataDoc = {
+  version: number;
+  generatedAt: string;
+  notes: string[];
+  titles: TitleMetadata[];
+  coverage: Record<string, { count: number; percent: number }>;
+};
+
+export type VectorDoc = {
+  version: number;
+  model: string;
+  dimensions: number;
+  notes: string[];
+  items: { filmId: string; vector: number[] }[];
+};

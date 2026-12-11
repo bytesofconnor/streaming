@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
     return [{ source: "/football", destination: "/soccer", permanent: true }];
   },
   cacheComponents: true,
+  serverExternalPackages: ["@huggingface/transformers", "onnxruntime-node"],
   images: {
     remotePatterns: IMAGE_HOSTS.map((hostname) => ({
       protocol: "https" as const,

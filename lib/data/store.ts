@@ -7,6 +7,8 @@ import type {
   FilmRecord,
   GraphDoc,
   MatchesDoc,
+  MetadataDoc,
+  VectorDoc,
   VseeMatch,
 } from "./types";
 
@@ -175,6 +177,54 @@ export function filmsAtPlace(placeId: string): { film: FilmRecord; roles: Set<st
   return graph.titles
     .filter((film) => roles.has(film.id))
     .map((film) => ({ film, roles: roles.get(film.id)! }));
+}
+
+const emptyMetadata = (): MetadataDoc => ({
+  version: 1,
+  generatedAt: "",
+  notes: [],
+  titles: [],
+  coverage: {},
+});
+
+const emptyVectors = (): VectorDoc => ({
+  version: 1,
+  model: "",
+  dimensions: 0,
+  notes: [],
+  items: [],
+});
+
+let metadataCache: MetadataDoc | null = null;
+let vectorCache: VectorDoc | null = null;
+let gazetteerCache: unknown = null;
+
+/** Verified-title metadata. This is the future `titleMetadata` table. */
+export function getMetadata(): MetadataDoc {
+  metadataCache ??= readJson("catalog/metadata.json", emptyMetadata());
+  return metadataCache;
+}
+
+/**
+ * Precomputed title vectors for the same model the query embedder uses.
+ * A later Convex table can store `{ filmId, vector }` and replace this read
+ * with `ctx.vectorSearch`.
+ */
+export function getVectors(): VectorDoc {
+  vectorCache ??= readJson("search/vectors.json", emptyVectors());
+  return vectorCache;
+}
+
+export function getGazetteer<T>(): T {
+  gazetteerCache ??= readJson("search/gazetteer.json", {
+    version: 1,
+    countries: [],
+    regions: [],
+    eras: [],
+    genres: [],
+    topics: [],
+  });
+  return gazetteerCache as T;
 }
 
 export function countByCountry(): Map<string, number> {
