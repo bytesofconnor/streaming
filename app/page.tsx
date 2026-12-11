@@ -1,20 +1,20 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { connection } from "next/server";
 import { AskBar } from "@/components/AskBar";
 import { Poster, Row } from "@/components/Poster";
-import { SoccerCard } from "@/components/SoccerCard";
+import { SoccerCard, SoccerSkeleton } from "@/components/SoccerCard";
 import { filmMatch, getAwards, getGraph, storedArtwork } from "@/lib/data/store";
-import { selectHomeSoccer } from "@/lib/soccer-match";
-import { weekOfSoccer } from "@/lib/soccer";
+import { weekOfSoccer, type SoccerHome } from "@/lib/soccer";
 import { listOf, vsee, type LiveRow, type TitleCard } from "@/lib/vsee";
+
+export const maxDuration = 10;
 
 export default function HomePage() {
   return (
     <div>
       <p className="mb-3 text-lg text-[#d7c4a3]">Search a game, a channel, or a title.</p>
       <AskBar />
-      <Suspense fallback={<p className="mt-7 text-base text-[#d7c4a3]">Loading soccer…</p>}>
+      <Suspense fallback={<SoccerSkeleton />}>
         <Tonight />
       </Suspense>
       <LiveStrip />
@@ -35,21 +35,19 @@ export default function HomePage() {
 }
 
 async function Tonight() {
-  await connection();
-  let games: Awaited<ReturnType<typeof weekOfSoccer>> = [];
+  let home: SoccerHome | null = null;
   try {
-    games = await weekOfSoccer();
+    home = (await weekOfSoccer()).home;
   } catch {
-    games = [];
+    home = null;
   }
-  const home = selectHomeSoccer(games, new Date());
   return (
     <section className="mt-7" aria-labelledby="tonight-soccer">
       <div className="mb-2 flex items-baseline justify-between gap-3">
         <h2 id="tonight-soccer" className="font-[family-name:var(--font-fraunces)] text-xl">Tonight’s soccer</h2>
         <Link href="/soccer" className="inline-flex min-h-11 items-center text-base text-[#f0b45a]">Schedule</Link>
       </div>
-      {home.kind === "tonight" ? (
+      {!home ? <p className="text-base">Scores didn’t load.</p> : home.kind === "tonight" ? (
         <ul className="space-y-2">
           {home.games.map((game) => (
             <li key={game.id}>
