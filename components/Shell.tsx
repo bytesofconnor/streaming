@@ -5,6 +5,7 @@ const TABS = [
   { href: "/live", label: "Live" },
   { href: "/soccer", label: "Soccer" },
   { href: "/awards", label: "Awards" },
+  { href: "/directors", label: "Directors" },
   { href: "/history", label: "History" },
 ];
 
@@ -24,10 +25,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
       </header>
       <main id="content" className="px-4">{children}</main>
       <nav aria-label="Sections" className="fixed inset-x-0 bottom-0 z-20 border-t border-[#2e2a24] bg-[#0e0d0b]">
-        <ul className="mx-auto flex max-w-lg justify-between px-2 py-1 text-base text-[#f6f1e7]">
+        <ul className="mx-auto flex max-w-lg gap-1 overflow-x-auto px-2 py-1 text-base text-[#f6f1e7] lg:max-w-6xl">
           {TABS.map((tab) => (
-            <li key={tab.href}>
-              <Link href={tab.href} className="flex min-h-11 min-w-11 items-center justify-center px-2">
+            <li key={tab.href} className="shrink-0">
+              <Link href={tab.href} className="flex min-h-11 items-center justify-center px-3">
                 {tab.label}
               </Link>
             </li>

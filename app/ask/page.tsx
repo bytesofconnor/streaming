@@ -6,7 +6,7 @@ import { vsee } from "@/lib/vsee";
 
 export default function AskPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   return (
-    <Suspense fallback={<p className="text-sm text-[#b4a898]">Looking that up…</p>}>
+    <Suspense fallback={<p className="text-base text-[#d7c4a3]">Looking that up…</p>}>
       <Answer searchParams={searchParams} />
     </Suspense>
   );

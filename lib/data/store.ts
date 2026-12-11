@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import type { PeopleDoc, TitleDetailsDoc } from "../people/types";
 import type {
   ArtworkSet,
   AwardsDoc,
@@ -62,6 +63,11 @@ let awardsCache: AwardsDoc | null = null;
 let graphCache: GraphDoc | null = null;
 let matchCache: Map<string, VseeMatch> | null = null;
 let commonsCache: Record<string, ArtworkSet> | null = null;
+let peopleCache: PeopleDoc | null = null;
+let detailCache: TitleDetailsDoc | null = null;
+
+const emptyPeople = (): PeopleDoc => ({ version: 1, directors: [], credits: [], films: {} });
+const emptyDetails = (): TitleDetailsDoc => ({ version: 1, titles: {} });
 
 export function getAwards(): AwardsDoc {
   awardsCache ??= readJson("awards/awards.json", emptyAwards());
@@ -86,6 +92,16 @@ export function getMatches(): Map<string, VseeMatch> {
 
 export function filmMatch(filmId: string): VseeMatch | undefined {
   return getMatches().get(filmId);
+}
+
+export function getPeople(): PeopleDoc {
+  peopleCache ??= readJson("people/people.json", emptyPeople());
+  return peopleCache;
+}
+
+export function getTitleDetails(): TitleDetailsDoc {
+  detailCache ??= readJson("catalog/details.json", emptyDetails());
+  return detailCache;
 }
 
 function getCommons(): Record<string, ArtworkSet> {

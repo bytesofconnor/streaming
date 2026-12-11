@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { fromVseePoster } from "@/lib/artwork/resolve";
+import { fromVseePoster } from "@/lib/artwork/urls";
 import type { Artwork } from "@/lib/data/types";
 import { PosterArt } from "./Artwork";
 
@@ -26,13 +26,13 @@ export function Poster({
       <div className="relative">
         <PosterArt artwork={poster} backdrop={backdrop} title={title} />
         {badge ? (
-          <span className="absolute bottom-1 left-1 right-1 rounded bg-black/75 px-1 py-0.5 text-center text-[10px] text-[#f0b45a]">
+          <span className="absolute bottom-1 left-1 right-1 rounded bg-[#0e0d0b] px-1 py-1 text-center text-base text-[#f0b45a]">
             {badge}
           </span>
         ) : null}
       </div>
-      <p className="mt-1 line-clamp-2 text-xs leading-snug">{title}</p>
-      {meta ? <p className="text-[10px] text-[#b4a898]">{meta}</p> : null}
+      <p className="mt-1 line-clamp-2 text-base leading-snug">{title}</p>
+      {meta ? <p className="text-base text-[#d7c4a3]">{meta}</p> : null}
     </Link>
   );
 }
@@ -43,7 +43,7 @@ export function Row({ title, href, children }: { title: string; href?: string; c
       <div className="mb-2 flex items-baseline justify-between">
         <h2 className="font-[family-name:var(--font-fraunces)] text-xl">{title}</h2>
         {href ? (
-          <Link href={href} className="text-xs text-[#f0b45a]">
+          <Link href={href} className="text-base text-[#f0b45a]">
             See all
           </Link>
         ) : null}
