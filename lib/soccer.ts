@@ -1,5 +1,15 @@
 import { cacheLife } from "next/cache";
 import type { Artwork, RemoteAction } from "./data/types";
+import {
+  FETCH_LEAGUES,
+  compareKickoff,
+  inChicagoWindow,
+  kickoffLabel,
+  matchChannel,
+  parseKickoff,
+  weekStamps,
+  type ChannelListing,
+} from "./soccer-match";
 import { vseeSlow, type LiveItem, type LiveRow } from "./vsee";
 
 export type SoccerSide = {
@@ -27,56 +37,31 @@ export type SoccerGame = {
   action: RemoteAction | null;
 };
 
-const WEEK = [
-  { id: "eng.1", name: "Premier League" },
-  { id: "eng.2", name: "Championship" },
-  { id: "uefa.champions", name: "Champions League" },
-  { id: "uefa.europa", name: "Europa League" },
-];
-
-const MATCHDAY = [
-  { id: "eng.fa", name: "FA Cup" },
-  { id: "eng.league_cup", name: "Carabao Cup" },
-  { id: "esp.1", name: "La Liga" },
-  { id: "ita.1", name: "Serie A" },
-  { id: "ger.1", name: "Bundesliga" },
-  { id: "fra.1", name: "Ligue 1" },
-  { id: "usa.1", name: "MLS" },
-];
-
 const GUIDE = [
   "sky-sports-football",
   "sky-sports-main-events",
   "sky-sports-premier-league-fhd",
   "sky-sports-mix",
+  "sky-sports-arena",
+  "sky-sports-action",
   "tnt-bt-sports-1",
   "tnt-bt-sports-2",
   "tnt-bt-sports-3",
   "tnt-bt-sports-4",
-  "tnt-sport-uhd-4k",
+  "tnt-sports-ultimate-uhd-4k",
   "espn",
   "espn2",
+  "espn-deportes",
   "fox-sports-1",
   "fox-soccer-plus",
   "cbs-sports-network",
   "bein-sports",
+  "bein-sports-laliga",
   "tudn",
   "usa-network-east",
-];
-
-const BROADCASTER: { test: RegExp; slug: string }[] = [
-  { test: /espn\s*2/i, slug: "espn2" },
-  { test: /espn\+/i, slug: "" },
-  { test: /\bespn\b/i, slug: "espn" },
-  { test: /fs1|fox sports 1/i, slug: "fox-sports-1" },
-  { test: /fox soccer/i, slug: "fox-soccer-plus" },
-  { test: /cbs sports|cbssn/i, slug: "cbs-sports-network" },
-  { test: /bein/i, slug: "bein-sports" },
-  { test: /tudn/i, slug: "tudn" },
-  { test: /usa network/i, slug: "usa-network-east" },
-  { test: /sky sports premier/i, slug: "sky-sports-premier-league-fhd" },
-  { test: /sky sports football|sky sports main/i, slug: "sky-sports-football" },
-  { test: /tnt|bt sport/i, slug: "tnt-bt-sports-1" },
+  "telemundo-east",
+  "universo-east",
+  "nbc-5-chicago-wmaq",
 ];
 
 async function espn(path: string) {
@@ -90,82 +75,26 @@ async function espn(path: string) {
   return res.json();
 }
 
-function chicagoStamp(offsetDays: number) {
-  const when = new Date(Date.now() + offsetDays * 86400000);
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "America/Chicago",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(when);
-  return parts.replaceAll("-", "");
-}
-
-function tokens(name: string) {
-  return name
-    .toLowerCase()
-    .replace(/&/g, " and ")
-    .split(/[^a-z0-9]+/)
-    .filter((part) => part.length > 3 && !["city", "club", "football", "real", "united"].includes(part) || part === "united");
-}
-
-function listingHits(title: string, home: string, away: string) {
-  const text = title.toLowerCase();
-  const hit = (name: string) => {
-    const parts = tokens(name);
-    if (parts.length === 0) return text.includes(name.toLowerCase());
-    return parts.every((part) => text.includes(part));
-  };
-  return hit(home) && hit(away);
-}
-
-function within(start: string | undefined, kickoff: string) {
-  if (!start) return true;
-  const a = new Date(start).getTime();
-  const b = new Date(kickoff).getTime();
-  if (Number.isNaN(a) || Number.isNaN(b)) return true;
-  return Math.abs(a - b) <= 4 * 60 * 60 * 1000;
-}
-
-type GuideChannel = {
-  number: number;
-  name: string;
-  slug: string;
-  items: LiveItem[];
-};
-
-async function loadGuide(): Promise<GuideChannel[]> {
-  const out: GuideChannel[] = [];
-  for (const slug of GUIDE) {
-    try {
-      const payload = await vseeSlow<{
-        channel?: { number: number; name: string; slug: string };
-        on_now?: LiveItem | null;
-        next?: LiveItem | null;
-        schedule?: LiveItem[];
-      }>(`live/channels/${slug}?hours=72`);
-      const channel = payload.channel;
-      if (!channel?.number) continue;
-      const items = [
-        ...(payload.on_now ? [payload.on_now] : []),
-        ...(payload.next ? [payload.next] : []),
-        ...(payload.schedule || []),
-      ];
-      out.push({ number: channel.number, name: channel.name, slug: channel.slug || slug, items });
-    } catch {
-      // A missing guide channel should not blank the football page.
+async function pool<T>(items: T[], limit: number, task: (item: T) => Promise<void>) {
+  let cursor = 0;
+  const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (true) {
+      const index = cursor;
+      cursor += 1;
+      if (index >= items.length) return;
+      await task(items[index]);
     }
-  }
-  return out;
+  });
+  await Promise.all(workers);
 }
 
 function largestLogo(logos: { href?: string; width?: number; height?: number; rel?: string[] }[] | undefined, role: Artwork["role"], field: string): Artwork | null {
   const usable = (logos || []).filter((logo) => logo.href);
   if (usable.length === 0) return null;
   const preferred = usable.filter((logo) => logo.rel?.includes("full") || logo.rel?.includes("default"));
-  const pool = preferred.length ? preferred : usable;
-  pool.sort((a, b) => (b.width || 0) - (a.width || 0) || (b.height || 0) - (a.height || 0));
-  const best = pool[0];
+  const candidates = preferred.length ? preferred : usable;
+  candidates.sort((a, b) => (b.width || 0) - (a.width || 0) || (b.height || 0) - (a.height || 0));
+  const best = candidates[0];
   return {
     role,
     url: best.href || "",
@@ -190,6 +119,8 @@ function parseEvent(leagueId: string, league: string, event: Record<string, unkn
   const comps = (event.competitions as Record<string, unknown>[] | undefined) || [];
   const comp = comps[0];
   if (!comp) return null;
+  const start = parseKickoff(event.date) || parseKickoff(comp.date);
+  if (!start) return null;
   const status = (comp.status as { type?: { state?: string; shortDetail?: string } })?.type;
   const competitors = (comp.competitors as Record<string, unknown>[]) || [];
   const side = (row: Record<string, unknown>, home: boolean): SoccerSide => {
@@ -212,127 +143,114 @@ function parseEvent(leagueId: string, league: string, event: Record<string, unkn
   ].filter(Boolean);
   const home = side(homeRow, true);
   const away = side(awayRow, false);
-  const pinned = /southampton/i.test(home.name) || /southampton/i.test(away.name);
+  const state = status?.state === "in" || status?.state === "post" ? status.state : "pre";
   return {
-    id: String(event.id || `${leagueId}-${event.date}`),
+    id: String(event.id || `${leagueId}-${start}`),
     leagueId,
     league,
-    start: String(event.date || ""),
-    state: (status?.state as SoccerGame["state"]) || "pre",
+    start,
+    state,
     detail: status?.shortDetail || "",
     home,
     away,
     broadcasters: [...new Set(broadcasts)],
     leagueArt,
-    pinned,
+    pinned: /southampton/i.test(home.name) || /southampton/i.test(away.name),
     channel: null,
     note: "",
     action: null,
   };
 }
 
-function attach(game: SoccerGame, guide: GuideChannel[]) {
-  for (const channel of guide) {
-    const hit = channel.items.find((item) => item.title && listingHits(item.title, game.home.name, game.away.name) && within(item.start, game.start));
-    if (hit) {
-      game.channel = channel;
-      game.note = hit.title || "";
-      game.action = {
-        kind: "tune",
-        app: "heatlive",
-        appName: "Heat Live",
-        channelNumber: channel.number,
-        channelName: channel.name,
-        channelSlug: channel.slug,
-        steps: ["Open Heat Live", `Punch in ${channel.number}`, `You're on ${channel.name}`],
-      };
-      return;
+async function loadGuide(): Promise<ChannelListing[]> {
+  const listings: ChannelListing[] = [];
+  const seen = new Set<string>();
+  await pool(GUIDE, 3, async (slug) => {
+    try {
+      const payload = await vseeSlow<{
+        channel?: { number?: number; name?: string; slug?: string };
+        schedule?: LiveItem[];
+      }>(`live/channels/${slug}?hours=72`);
+      const channel = payload.channel;
+      if (!channel?.number || !channel.name) return;
+      for (const item of payload.schedule || []) {
+        if (!item.title) continue;
+        const key = `${channel.slug || slug}|${item.start || ""}|${item.title}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        listings.push({
+          number: channel.number,
+          name: channel.name,
+          slug: channel.slug || slug,
+          title: item.title,
+          start: item.start,
+        });
+      }
+    } catch {
+      // A missing guide channel should not blank the soccer page.
     }
-  }
-  const names = game.broadcasters.join(" ");
-  if (/peacock/i.test(names)) {
-    game.note = "ESPN lists Peacock. That isn't a Heat Live channel. Sky Sports and TNT Sports are the linear places to look.";
-  }
-  const mapped = BROADCASTER.find((row) => row.test.test(names));
-  if (mapped?.slug) {
-    const channel = guide.find((row) => row.slug === mapped.slug);
-    if (channel) {
-      game.channel = channel;
-      game.note = game.note || `US broadcaster ${game.broadcasters[0] || channel.name}. The guide didn't name both clubs, so confirm the listing.`;
-      game.action = {
-        kind: "tune",
-        app: "heatlive",
-        appName: "Heat Live",
-        channelNumber: channel.number,
-        channelName: channel.name,
-        channelSlug: channel.slug,
-        steps: ["Open Heat Live", `Punch in ${channel.number}`, `You're on ${channel.name}`],
-      };
-    }
-  } else if (!game.note && /nbc/i.test(names)) {
-    game.note = "NBC doesn't have one national Heat Live number. Check Sky Sports or TNT Sports for the Championship and Premier League.";
-  }
+  });
+  return listings;
+}
+
+function attach(game: SoccerGame, listings: ChannelListing[]) {
+  const pick = matchChannel(
+    {
+      home: game.home.name,
+      away: game.away.name,
+      kickoff: game.start,
+      broadcasters: game.broadcasters,
+    },
+    listings,
+  );
+  if (!pick) return;
+  game.channel = { number: pick.number, name: pick.name, slug: pick.slug };
+  game.note = pick.title;
+  game.action = {
+    kind: "tune",
+    app: "heatlive",
+    appName: "Heat Live",
+    channelNumber: pick.number,
+    channelName: pick.name,
+    channelSlug: pick.slug,
+    steps: ["Open Heat Live", `Punch in ${pick.number}`, `You're on ${pick.name}`],
+  };
 }
 
 export async function weekOfSoccer(): Promise<SoccerGame[]> {
   "use cache";
   cacheLife("hours");
+  const now = new Date();
   const games: SoccerGame[] = [];
   const seen = new Set<string>();
   const take = (leagueId: string, league: string, payload: { events?: Record<string, unknown>[]; leagues?: { logos?: { href?: string; width?: number; height?: number; rel?: string[] }[] }[] }) => {
     const leagueArt = largestLogo(payload.leagues?.[0]?.logos, "logo", "leagues.logos");
     for (const event of payload.events || []) {
       const game = parseEvent(leagueId, league, event, leagueArt);
-      if (!game || seen.has(game.id)) continue;
+      if (!game || seen.has(game.id) || !inChicagoWindow(game.start, now)) continue;
       seen.add(game.id);
       games.push(game);
     }
   };
-  for (const league of WEEK) {
-    for (let day = 0; day < 7; day++) {
-      try {
-        take(league.id, league.name, await espn(`${league.id}/scoreboard?dates=${chicagoStamp(day)}`));
-      } catch {
-        // One empty or blocked league day is skipped.
-      }
-    }
-  }
-  for (const league of MATCHDAY) {
+  const stamps = weekStamps(now);
+  const jobs = FETCH_LEAGUES.flatMap((league) => stamps.map((stamp) => ({ league, stamp })));
+  await pool(jobs, 4, async ({ league, stamp }) => {
     try {
-      take(league.id, league.name, await espn(`${league.id}/scoreboard`));
+      take(league.id, league.name, await espn(`${league.id}/scoreboard?dates=${stamp}`));
     } catch {
-      // Matchday scoreboard is optional.
+      // One empty or blocked league day is skipped.
     }
-  }
-  let guide: GuideChannel[] = [];
-  try {
-    guide = await loadGuide();
-  } catch {
-    guide = [];
-  }
-  for (const game of games) attach(game, guide);
-  const order = [...WEEK, ...MATCHDAY].map((league) => league.name);
-  games.sort((a, b) => {
-    if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
-    const league = order.indexOf(a.league) - order.indexOf(b.league);
-    if (league !== 0) return league;
-    return a.start.localeCompare(b.start);
   });
+  let listings: ChannelListing[] = [];
+  try {
+    listings = await loadGuide();
+  } catch {
+    listings = [];
+  }
+  for (const game of games) attach(game, listings);
+  games.sort(compareKickoff);
   return games;
 }
 
-export function kickoffLabel(iso: string) {
-  if (!iso) return "";
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/Chicago",
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-  }).format(date);
-}
-
+export { kickoffLabel };
 export type { LiveRow };

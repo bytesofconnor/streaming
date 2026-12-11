@@ -7,8 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/resolve.test.mts",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/resolve.test.mts tests/soccer.test.mts",
     "test:data": "node --experimental-strip-types --test tests/data.test.mts",
     "test:a11y": "playwright test"
   },
@@ -33,6 +33,6 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.5",
-    "typescript": "^7"
+    "typescript": "5.9.3"
   }
 }

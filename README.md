@@ -51,9 +51,9 @@ npm run build && npm run test:a11y
 
 ## What’s on the home screen
 
-The mic sits on the home screen. Under it: this week’s football, what’s live, new arrivals, awards, history, and the world map. Movies, shows, and US sports are linked from home.
+The mic sits on the home screen. Under it: tonight’s soccer, what’s live, new arrivals, awards, history, and the world map. Movies, shows, and US sports are linked from home.
 
-Football scores and crests come from the public ESPN site API, because the vSeeBox sports feed only has NFL, NBA, NHL, MLB, college football, college basketball, and MLS, and those games have no scores. Channel numbers come from the vSeeBox guide. Peacock is called out as a streaming service, not a Heat Live channel.
+Soccer scores and crests come from the public ESPN site API, because the vSeeBox sports feed only has NFL, NBA, NHL, MLB, college football, college basketball, and MLS, and those games have no scores. A Heat Live channel is shown only when that guide names both clubs at the kickoff. Peacock, Paramount+, and ESPN+ are streaming services, not Heat Live numbers. `/football` redirects to `/soccer`.
 
 ## Data
 
@@ -88,7 +88,7 @@ npm run test:data
 Only real images are shown.
 
 1. The `poster` field from watchonvseebox, when the title payload includes one. If that URL is already on the TMDB image CDN (`image.tmdb.org` or `www.themoviedb.org/t/p/`), the app asks for the `original` rendition of that same file. Other catalog CDNs are used at the URL the API returned. The title payload has no backdrop field.
-2. ESPN team logos and league logos for football crests. The largest logo in the payload is the one used.
+2. ESPN team logos and league logos for soccer crests. The largest logo in the payload is the one used.
 3. Wikidata P3383 (film poster), P18 (image), and P154 (logo), and only when the Commons file’s license is public domain, CC0, CC BY, or CC BY-SA. `scripts/build_commons_art.py` writes `data/artwork/commons.json` and keeps the widest file for each role.
 4. TMDB posters, backdrops, and logos, only if `TMDB_API_KEY` is set. The app does not sign up for a key. Without it, that adapter returns nothing.
 
