@@ -412,3 +412,29 @@ Verified titles: 806. Of those, 135 were added in this build after a Wikidata P3
 
 A city or region in P840 is kept, and it is also stored as a country when P17, a P131 chain, or a single P1366 successor names one. Several successors are not collapsed into one modern country. UN M49 region and continent codes come from the place tree, not from a guess about the story.
 <!-- search-metadata-end -->
+
+## Ratings and new releases, 2026-12-10
+
+Before this pass the site stored no ratings. IMDb, Rotten Tomatoes, and Metacritic coverage of the dataset was 0.
+
+The denominator is the unique films in the awards file and the history graph, counted once: 4,910 titles. A film with no IMDb id counts as missing. Extra catalog ids stored beside the dataset are not in the denominator.
+
+| | Titles | Share |
+| --- | ---: | ---: |
+| IMDb rating | 4,553 | 92.7% |
+| Rotten Tomatoes | 2,038 | 41.5% |
+| Metacritic | 1,296 | 26.4% |
+
+IMDb `averageRating` and `numVotes` are copied from `title.ratings.tsv.gz` and joined on the IMDb id. The file was captured on 2026-12-10. Rotten Tomatoes and Metacritic are Wikidata P444 values with qualifier P447 (Q105584 and Q150248). The latest P585 point-in-time is kept. Two different values on that date are both dropped. A score written as 7.9/10 is not turned into a percent. OMDb was not called.
+
+CODA (`tt10366460`, Q104686893) is IMDb 8.0 with 235,620 votes from the IMDb dataset, Rotten Tomatoes 94% reviewed 2022-11-29, and Metacritic 72 reviewed 2025-08-30. Both critic scores come from Wikidata.
+
+New releases are titles the vSeeBox catalog returned whose publication date falls in the 12 months ending on the Chicago day of the crawl, 2025-12-10 through 2026-12-10.
+
+| | Titles |
+| --- | ---: |
+| On vSeeBox with a date in that window | 4,458 |
+| Date from Wikidata P577 | 766 |
+| Date from the vSeeBox `release_date` field | 3,692 |
+
+A United States P291 statement wins when Wikidata has one. Otherwise the earliest month or day is kept. Year-only Wikidata values are ignored. When Wikidata has a month or day outside the window, the catalog date is not used as a fallback. The catalog `year` field is not a date. The vSeeBox `/new` feed is recently added, so it is not this list. The page drops a stored title once its date leaves the rolling 12-month window. 115 title lookups answered HTTP 502 on the first pass; the retry recovered 3 titles that belonged in the window.

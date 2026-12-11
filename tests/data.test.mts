@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { inReleaseWindow } from "../lib/releases/select.ts";
 
 type Film = {
   id?: string;
@@ -348,4 +349,93 @@ test("oscar contenders keep a source and a capture date on every signal", () => 
   assert.equal(doc.coverage.onVseeWithPoster, withPoster);
   const omitted = new Set((doc.omissions as { id: string; reason: string }[]).map((row) => row.id));
   for (const id of ["afi", "tiff-official", "sag"]) assert.ok(omitted.has(id), id);
+});
+
+test("sourced ratings cover the awards and history films, and CODA is not estimated", () => {
+  const ratings = read("data/ratings/ratings.json");
+  const films = new Map<string, Film>();
+  for (const film of [...(awards.films as Film[]), ...(graph.titles as Film[])]) {
+    films.set(film.id as string, film);
+  }
+  assert.equal(ratings.coverage.datasetTitles, films.size);
+  let withImdb = 0;
+  let withRt = 0;
+  let withMc = 0;
+  for (const film of films.values()) {
+    const record = ratings.byImdb[film.imdbId || ""];
+    if (!record) continue;
+    if (record.imdb) withImdb += 1;
+    if (record.rottenTomatoes) withRt += 1;
+    if (record.metacritic) withMc += 1;
+  }
+  assert.equal(ratings.coverage.datasetWithImdbRating, withImdb);
+  assert.equal(ratings.coverage.datasetWithRottenTomatoes, withRt);
+  assert.equal(ratings.coverage.datasetWithMetacritic, withMc);
+  assert.ok(withImdb > 0);
+  assert.ok(withRt > 0);
+
+  const coda = ratings.byImdb.tt10366460;
+  assert.equal(coda.wikidataId, "Q104686893");
+  assert.equal(coda.imdb.source, "imdb-dataset");
+  assert.equal(coda.imdb.value, 8);
+  assert.equal(Number.isInteger(coda.imdb.votes), true);
+  assert.ok(coda.imdb.votes > 0);
+  assert.match(coda.imdb.capturedAt, /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(coda.rottenTomatoes.value, 94);
+  assert.equal(coda.rottenTomatoes.source, "wikidata");
+  assert.equal(coda.rottenTomatoes.reviewedAt, "2022-11-29");
+  assert.equal(coda.metacritic.value, 72);
+  assert.equal(coda.metacritic.source, "wikidata");
+  assert.equal(coda.metacritic.reviewedAt, "2025-08-30");
+  assert.notEqual(coda.rottenTomatoes.value, coda.imdb.value);
+
+  for (const record of Object.values(ratings.byImdb) as {
+    imdb?: { value: number; source: string };
+    rottenTomatoes?: { value: number };
+    metacritic?: { value: number };
+  }[]) {
+    if (record.imdb) {
+      assert.equal(record.imdb.source, "imdb-dataset");
+      assert.ok(record.imdb.value >= 0 && record.imdb.value <= 10);
+    }
+    if (record.rottenTomatoes) {
+      assert.equal(Number.isInteger(record.rottenTomatoes.value), true);
+      assert.ok(record.rottenTomatoes.value >= 0 && record.rottenTomatoes.value <= 100);
+    }
+    if (record.metacritic) {
+      assert.equal(Number.isInteger(record.metacritic.value), true);
+      assert.ok(record.metacritic.value >= 0 && record.metacritic.value <= 100);
+    }
+  }
+});
+
+test("new releases are on-box titles with a month or day, not a guessed year", () => {
+  const releases = read("data/releases/new-releases.json");
+  assert.ok(Array.isArray(releases.titles));
+  assert.ok(releases.titles.length > 100);
+  const seen = new Set<string>();
+  for (const title of releases.titles as {
+    type: string;
+    slug: string;
+    title: string;
+    releaseDate: string;
+    precision: "day" | "month";
+    source: string;
+    capturedAt: string;
+    poster: string | null;
+  }[]) {
+    assert.ok(title.type === "movie" || title.type === "show");
+    assert.equal(typeof title.title, "string");
+    assert.ok(title.slug);
+    const key = `${title.type}:${title.slug}`;
+    assert.equal(seen.has(key), false, `duplicate ${key}`);
+    seen.add(key);
+    assert.ok(title.source === "wikidata-p577" || title.source === "vseebox-catalog");
+    assert.ok(title.precision === "day" || title.precision === "month");
+    assert.match(title.capturedAt, /^\d{4}-\d{2}-\d{2}$/);
+    assert.equal(inReleaseWindow(title.releaseDate, title.precision, title.capturedAt), true, title.title);
+    if (title.precision === "day") assert.match(title.releaseDate, /^\d{4}-\d{2}-\d{2}$/);
+    if (title.precision === "month") assert.match(title.releaseDate, /^\d{4}-\d{2}$/);
+    if (title.poster) assert.ok(title.poster.startsWith("https://"));
+  }
 });

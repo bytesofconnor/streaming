@@ -23,6 +23,7 @@ const PATHS = [
   "/film/coda-2021",
   "/film/the-hand-of-god-2021",
   "/show/the-boys-2019",
+  "/new",
   personPath(),
 ];
 
@@ -46,6 +47,8 @@ for (const path of PATHS) {
     test.setTimeout(60_000);
     await page.goto(path, { waitUntil: "domcontentloaded" });
     await expect(page.locator("main#content")).toBeVisible();
+    await expect(page.locator("body")).not.toContainText("Not on vSeeBox");
+    await expect(page.locator("body")).not.toContainText("Not checked");
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();
