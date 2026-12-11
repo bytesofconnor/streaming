@@ -3,6 +3,15 @@ import { Crest } from "@/components/Artwork";
 import { kickoffLabel } from "@/lib/soccer-match";
 import type { SoccerGame } from "@/lib/soccer";
 
+export function SoccerSkeleton() {
+  return (
+    <div className="mt-7" aria-busy="true" aria-live="polite">
+      <p className="text-base text-[#d7c4a3]">Loading soccer…</p>
+      <div className="mt-3 h-28 animate-pulse rounded-2xl border border-[#2e2a24] bg-[#191714]" aria-hidden="true" />
+    </div>
+  );
+}
+
 export function SoccerCard({ game, linked = false, compact = false }: { game: SoccerGame; linked?: boolean; compact?: boolean }) {
   const body = (
     <>

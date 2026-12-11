@@ -3,21 +3,19 @@ import type { Artwork, RemoteAction } from "./data/types";
 import {
   FETCH_LEAGUES,
   compareKickoff,
-  guideAhead,
   howToWatch,
   inChicagoWindow,
+  selectHomeSoccer,
   isStableCarrier,
   kickoffLabel,
   matchCarrierFeed,
   matchChannel,
   parseKickoff,
-  recognizeServices,
-  searchToken,
   weekStamps,
   type ChannelListing,
   type ChannelPick,
 } from "./soccer-match";
-import { vseeSlow, type LiveItem, type LiveRow } from "./vsee";
+import type { LiveItem, LiveRow } from "./vsee";
 
 export type SoccerSide = {
   name: string;
@@ -85,14 +83,19 @@ const GUIDE = [
   "nbc-5-chicago-wmaq",
 ];
 
-async function espn(path: string) {
-  "use cache";
-  cacheLife("hours");
-  const res = await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/" + path, {
+const FILL_MS = 8000;
+const CALL_MS = 2500;
+
+function callSignal(parent: AbortSignal): AbortSignal {
+  return AbortSignal.any([parent, AbortSignal.timeout(CALL_MS)]);
+}
+
+async function getJson(url: string, parent: AbortSignal): Promise<unknown> {
+  const res = await fetch(url, {
     headers: { accept: "application/json" },
-    signal: AbortSignal.timeout(8000),
+    signal: callSignal(parent),
   });
-  if (!res.ok) throw new Error(`${res.status} ${path}`);
+  if (!res.ok) throw new Error(`${res.status} ${url}`);
   return res.json();
 }
 
@@ -184,14 +187,16 @@ function parseEvent(leagueId: string, league: string, event: Record<string, unkn
   };
 }
 
-async function discoverSlugs(): Promise<string[]> {
+async function discoverSlugs(parent: AbortSignal): Promise<string[]> {
   const slugs: string[] = [];
-  const seen = new Set(GUIDE);
-  for (const query of FIND_QUERIES) {
+  const seen = new Set<string>(GUIDE);
+  await pool(FIND_QUERIES, 5, async (query) => {
+    if (parent.aborted) return;
     try {
-      const payload = await vseeSlow<{ results?: { channel?: { slug?: string; name?: string } }[] }>(
-        `live/now?q=${encodeURIComponent(query)}&per_page=50`,
-      );
+      const payload = await getJson(
+        `https://watchonvseebox.com/api/v1/live/now?q=${encodeURIComponent(query)}&per_page=50`,
+        parent,
+      ) as { results?: { channel?: { slug?: string; name?: string } }[] };
       for (const row of payload.results || []) {
         const slug = row.channel?.slug || "";
         const name = row.channel?.name || "";
@@ -202,20 +207,24 @@ async function discoverSlugs(): Promise<string[]> {
     } catch {
       // A search miss leaves the known guide in place.
     }
-  }
+  });
   return slugs;
 }
 
-async function loadGuide(): Promise<ChannelListing[]> {
+async function loadGuide(parent: AbortSignal): Promise<ChannelListing[]> {
   const listings: ChannelListing[] = [];
   const seen = new Set<string>();
-  const slugs = [...GUIDE, ...(await discoverSlugs())];
-  await pool(slugs, 3, async (slug) => {
+  const slugs = [...GUIDE, ...(await discoverSlugs(parent))];
+  await pool(slugs, 6, async (slug) => {
+    if (parent.aborted) return;
     try {
-      const payload = await vseeSlow<{
+      const payload = await getJson(
+        `https://watchonvseebox.com/api/v1/live/channels/${slug}?hours=72`,
+        parent,
+      ) as {
         channel?: { number?: number; name?: string; slug?: string };
         schedule?: LiveItem[];
-      }>(`live/channels/${slug}?hours=72`);
+      };
       const channel = payload.channel;
       if (!channel?.number || !channel.name) return;
       for (const item of payload.schedule || []) {
@@ -264,43 +273,21 @@ function attach(game: SoccerGame, listings: ChannelListing[]) {
   game.watch = howToWatch(game.broadcasters, game.channel, game.pinned);
 }
 
-async function searchSlot(game: SoccerGame, now: Date): Promise<ChannelListing[]> {
-  const token = searchToken(game.home.name, game.away.name);
-  const ahead = guideAhead(now, game.start);
-  if (!token || ahead === null) return [];
-  if (!game.pinned && recognizeServices(game.broadcasters).length === 0) return [];
-  try {
-    const payload = await vseeSlow<{
-      results?: {
-        channel?: { number?: number; name?: string; slug?: string };
-        schedule?: (LiveItem & { match?: boolean })[];
-      }[];
-    }>(`live/now?q=${encodeURIComponent(token)}&hours=6&ahead=${ahead}&per_page=20`);
-    const listings: ChannelListing[] = [];
-    for (const row of payload.results || []) {
-      const channel = row.channel;
-      if (!channel?.number || !channel.name || !channel.slug) continue;
-      for (const item of row.schedule || []) {
-        if (!item.match || !item.title) continue;
-        listings.push({
-          number: channel.number,
-          name: channel.name,
-          slug: channel.slug,
-          title: item.title,
-          start: item.start,
-        });
-      }
-    }
-    return listings;
-  } catch {
-    return [];
-  }
-}
+export type SoccerHome =
+  | { kind: "tonight"; date: string; games: SoccerGame[] }
+  | { kind: "none"; date: string; next: SoccerGame | null };
 
-export async function weekOfSoccer(): Promise<SoccerGame[]> {
+export type SoccerWeek = {
+  games: SoccerGame[];
+  asOf: string;
+  home: SoccerHome;
+};
+
+export async function weekOfSoccer(): Promise<SoccerWeek> {
   "use cache";
-  cacheLife("hours");
+  cacheLife({ stale: 300, revalidate: 900, expire: 3600 });
   const now = new Date();
+  const parent = AbortSignal.timeout(FILL_MS);
   const games: SoccerGame[] = [];
   const seen = new Set<string>();
   const take = (leagueId: string, league: string, payload: { events?: Record<string, unknown>[]; leagues?: { logos?: { href?: string; width?: number; height?: number; rel?: string[] }[] }[] }) => {
@@ -314,28 +301,25 @@ export async function weekOfSoccer(): Promise<SoccerGame[]> {
   };
   const stamps = weekStamps(now);
   const jobs = FETCH_LEAGUES.flatMap((league) => stamps.map((stamp) => ({ league, stamp })));
-  await pool(jobs, 4, async ({ league, stamp }) => {
+  let scoreboards = 0;
+  const guideTask = loadGuide(parent).catch(() => [] as ChannelListing[]);
+  await pool(jobs, 8, async ({ league, stamp }) => {
+    if (parent.aborted) return;
     try {
-      take(league.id, league.name, await espn(`${league.id}/scoreboard?dates=${stamp}`));
+      take(league.id, league.name, await getJson(
+        `https://site.api.espn.com/apis/site/v2/sports/soccer/${league.id}/scoreboard?dates=${stamp}`,
+        parent,
+      ) as { events?: Record<string, unknown>[]; leagues?: { logos?: { href?: string; width?: number; height?: number; rel?: string[] }[] }[] });
+      scoreboards += 1;
     } catch {
       // One empty or blocked league day is skipped.
     }
   });
-  let listings: ChannelListing[] = [];
-  try {
-    listings = await loadGuide();
-  } catch {
-    listings = [];
-  }
+  const listings = await guideTask;
   for (const game of games) attach(game, listings);
-  const open = games.filter((game) => !game.channel && (game.pinned || recognizeServices(game.broadcasters).length > 0) && game.state !== "post");
-  await pool(open, 3, async (game) => {
-    const extra = await searchSlot(game, now);
-    if (extra.length === 0 || game.channel) return;
-    attach(game, extra);
-  });
   games.sort(compareKickoff);
-  return games;
+  if (games.length === 0 && scoreboards === 0) throw new Error("Scores didn't load");
+  return { games, asOf: now.toISOString(), home: selectHomeSoccer(games, now) };
 }
 
 export { kickoffLabel };
