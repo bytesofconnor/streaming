@@ -1,0 +1,1004 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-11T04:00:22Z",
+  "notes": [
+    "Reviewed by hand from the English Wikipedia snapshots of titles the sourced file left empty.",
+    "Each quote is copied from that snapshot. method is ai-assisted and confidence is high.",
+    "A sourced made-in or set-in value wins. filmed-in is never used as either.",
+    "Language, cast nationality, and the title string were not used."
+  ],
+  "labels": [
+    {
+      "titleId": "Q1052531",
+      "field": "setIn",
+      "iso2": "JP",
+      "countryQid": "Q17",
+      "countryName": "Japan",
+      "placeName": null,
+      "evidenceQuote": "The film takes place in feudal Japan and follows Kibagami Jubei, a mercenary swordsman who battles the Eight Devils of Kimon, a team of ninjas with supernatural powers who are intent on overthrowing the Tokugawa shogunate.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ninja_Scroll",
+      "revisionId": 1380003635,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q105470889",
+      "field": "setIn",
+      "iso2": "CN",
+      "countryQid": "Q148",
+      "countryName": "People's Republic of China",
+      "placeName": null,
+      "evidenceQuote": "Set in southern China in the 1990s, the film follows detective Zhong Cheng as he tracks the \"Eagle Gang\", a sophisticated, well-trained, and ruthless group of robbers led by gangster Zhang Sun (codename \"Falcon\"), over the course of years.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Caught_in_Time",
+      "revisionId": 1389444933,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q106365617",
+      "field": "setIn",
+      "iso2": "JP",
+      "countryQid": "Q17",
+      "countryName": "Japan",
+      "placeName": null,
+      "evidenceQuote": "Based upon the novel Tales of the Heike: Inu-Oh by , the film is set in 14th century Japan and centers on the friendship between Inu-Oh, a dancer born with unique physical characteristics, and Tomona, a blind musician.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Inu-Oh",
+      "revisionId": 1387640035,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q106577763",
+      "field": "setIn",
+      "iso2": "FR",
+      "countryQid": "Q142",
+      "countryName": "France",
+      "placeName": null,
+      "evidenceQuote": "Set in 1928, this film follows the Crawley family on a journey to the south of France to uncover the mystery of the Dowager Countess's newly inherited villa.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Downton_Abbey%3A_A_New_Era",
+      "revisionId": 1384623335,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q107027721",
+      "field": "setIn",
+      "iso2": "US",
+      "countryQid": "Q30",
+      "countryName": "United States",
+      "placeName": null,
+      "evidenceQuote": "Set in the late 1980s, the film stars Taylor Russell and Timothée Chalamet as two young cannibals who develop feelings for each other during a road trip across the United States.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bones_and_All",
+      "revisionId": 1390168449,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q107304169",
+      "field": "setIn",
+      "iso2": "GB",
+      "countryQid": "Q145",
+      "countryName": "United Kingdom",
+      "placeName": "London",
+      "evidenceQuote": "Set in 1953 London, it stars Bill Nighy as a bureaucrat in the public works department who learns he has a fatal illness.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Living_%282022_film%29",
+      "revisionId": 1386898567,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q108911761",
+      "field": "setIn",
+      "iso2": "AR",
+      "countryQid": "Q414",
+      "countryName": "Argentina",
+      "placeName": "Buenos Aires",
+      "evidenceQuote": "Shot in black-and-white, the film is set in 1987 Buenos Aires and unfolds over the final broadcast of the journalistic late-night show 60 Minutos Antes de la Medianoche (\"60 Minutes Before Midnight\").",
+      "sourceUrl": "https://en.wikipedia.org/wiki/History_of_the_Occult",
+      "revisionId": 1376531469,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q111209750",
+      "field": "setIn",
+      "iso2": "FR",
+      "countryQid": "Q142",
+      "countryName": "France",
+      "placeName": null,
+      "evidenceQuote": "It is a parody of the Star Wars franchise and Hollywood blockbusters in general, set in Dumont's home region of northern France.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Empire_%28film%29",
+      "revisionId": 1374019083,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q113135527",
+      "field": "setIn",
+      "iso2": "GB",
+      "countryQid": "Q145",
+      "countryName": "United Kingdom",
+      "placeName": "Northamptonshire",
+      "evidenceQuote": "Set in Oxford and Northamptonshire, it focuses on a student at the University of Oxford who becomes fixated with a popular, aristocratic fellow student, who later invites him to spend the summer at his eccentric family's estate.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Saltburn_%28film%29",
+      "revisionId": 1390037499,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q114239338",
+      "field": "setIn",
+      "iso2": "US",
+      "countryQid": "Q30",
+      "countryName": "United States",
+      "placeName": null,
+      "evidenceQuote": "Billy the Kid is an American Western drama television series created by Michael Hirst set in the 19th-century American Old West.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Billy_the_Kid_%28TV_series%29",
+      "revisionId": 1387193789,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q115675219",
+      "field": "setIn",
+      "iso2": "GB",
+      "countryQid": "Q145",
+      "countryName": "United Kingdom",
+      "placeName": "London",
+      "evidenceQuote": "Set in the South London areas of Peckham and Brixton, the film is titled after the real-life Rye Lane Market.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Rye_Lane",
+      "revisionId": 1383730473,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q115687604",
+      "field": "setIn",
+      "iso2": "IR",
+      "countryQid": "Q794",
+      "countryName": "Iran",
+      "placeName": null,
+      "evidenceQuote": "In an extended flashback set in Iran, Shireen gets married at a young age to Ali Reza.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Persian_Version",
+      "revisionId": 1380336939,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q1213081",
+      "field": "setIn",
+      "iso2": "IT",
+      "countryQid": "Q38",
+      "countryName": "Italy",
+      "placeName": "Rome",
+      "evidenceQuote": "Demetrius and the Gladiator takes place in Rome during the reign of the Emperor Caligula in the early 1st century CE.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Demetrius_and_the_Gladiators",
+      "revisionId": 1389071968,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q123762993",
+      "field": "setIn",
+      "iso2": "US",
+      "countryQid": "Q30",
+      "countryName": "United States",
+      "placeName": null,
+      "evidenceQuote": "Set in the 19th century, the plot follows the adventures of two orphaned Irish siblings (Tom and Mary) who emigrate to the United States to reunite with their uncle Niall in New York City.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Buffalo_Kids",
+      "revisionId": 1385802844,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q124026270",
+      "field": "setIn",
+      "iso2": "CA",
+      "countryQid": "Q16",
+      "countryName": "Canada",
+      "placeName": null,
+      "evidenceQuote": "The film, shot in Yukon, is set in Dawson City in Canada (called in the movie \"Jack City\").",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Kina_%26_Yuk",
+      "revisionId": 1349708947,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q124093308",
+      "field": "setIn",
+      "iso2": "ES",
+      "countryQid": "Q29",
+      "countryName": "Spain",
+      "placeName": "Barcelona",
+      "evidenceQuote": "Primarily set in Barcelona, the plot follows the life of CNT secretary general and imposter Enric Marco, who built himself a fake past as a Nazi concentration camp survivor, gaining public recognition and sympathy.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Marco%2C_the_Invented_Truth",
+      "revisionId": 1380211149,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q124334509",
+      "field": "setIn",
+      "iso2": "NP",
+      "countryQid": "Q837",
+      "countryName": "Nepal",
+      "placeName": null,
+      "evidenceQuote": "Set in Nepal’s Upper Dolpo, the film follows Pema, a pregnant woman from a Tibetan-speaking Buddhist Himalayan community, as she searches for her missing husband.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Shambhala_%282024_film%29",
+      "revisionId": 1381676840,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q124537378",
+      "field": "setIn",
+      "iso2": "GB",
+      "countryQid": "Q145",
+      "countryName": "United Kingdom",
+      "placeName": "London",
+      "evidenceQuote": "Set in London, its plot follows the plight of a depressed and nay-saying woman (Jean-Baptiste) and the relationship with her jovial sister Chantelle (Austin).",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hard_Truths",
+      "revisionId": 1377222170,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q126000372",
+      "field": "setIn",
+      "iso2": "IN",
+      "countryQid": "Q668",
+      "countryName": "India",
+      "placeName": null,
+      "evidenceQuote": "Set in rural north India, it stars Shahana Goswami as a widow who inherits her late husband's job of police constable and is involved in the investigation of the murder and rape of a Dalit teenager.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Santosh_%282024_film%29",
+      "revisionId": 1388157056,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q126720842",
+      "field": "setIn",
+      "iso2": "NG",
+      "countryQid": "Q1033",
+      "countryName": "Nigeria",
+      "placeName": null,
+      "evidenceQuote": "Set in 1980s Nigeria during an era of military coups, A Green Fever follows Kunmi Braithwaite, an architect traveling with his sick daughter, Ireti.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/A_Green_Fever",
+      "revisionId": 1369634549,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q126734387",
+      "field": "setIn",
+      "iso2": "IN",
+      "countryQid": "Q668",
+      "countryName": "India",
+      "placeName": null,
+      "evidenceQuote": "Set in India–Pakistan war of 1971, the film features the operations of the Indian Armed Forces.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Border_2",
+      "revisionId": 1385457610,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q126734387",
+      "field": "setIn",
+      "iso2": "PK",
+      "countryQid": "Q843",
+      "countryName": "Pakistan",
+      "placeName": null,
+      "evidenceQuote": "Set in India–Pakistan war of 1971, the film features the operations of the Indian Armed Forces.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Border_2",
+      "revisionId": 1385457610,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q126889457",
+      "field": "setIn",
+      "iso2": "US",
+      "countryQid": "Q30",
+      "countryName": "United States",
+      "placeName": "Indian Territory",
+      "evidenceQuote": "Set in 1895, Indian Territory.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Cottonmouth_%28film%29",
+      "revisionId": 1369113109,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q127602909",
+      "field": "setIn",
+      "iso2": "FR",
+      "countryQid": "Q142",
+      "countryName": "France",
+      "placeName": "Paris",
+      "evidenceQuote": "The film is set in a dystopian future, in 2045, in Paris, where people have been segregated into neighborhoods by social class, and police are directed by an artificial intelligence system.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dog_51",
+      "revisionId": 1372958579,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q130485111",
+      "field": "setIn",
+      "iso2": "IL",
+      "countryQid": "Q801",
+      "countryName": "Israel",
+      "placeName": null,
+      "evidenceQuote": "Set in 1000 BC in Israel, the first season chronicles David as a young shepherd anointed by the prophet Samuel to be the next king following Saul's mental deterioration.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/House_of_David_%28TV_series%29",
+      "revisionId": 1390337813,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q132146980",
+      "field": "setIn",
+      "iso2": "IE",
+      "countryQid": "Q27",
+      "countryName": "Ireland",
+      "placeName": null,
+      "evidenceQuote": "Set in Knocknaheeny in Cork, Ireland, the film centres on two estranged brothers who attempt to reconnect with each other.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Christy_%282025_Irish_film%29",
+      "revisionId": 1373985093,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q135241825",
+      "field": "setIn",
+      "iso2": "RO",
+      "countryQid": "Q218",
+      "countryName": "Romania",
+      "placeName": "Transylvania",
+      "evidenceQuote": "Set in contemporary Transylvania, it explores the legend of Dracula through Romanian lenses.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dracula_%282025_Romanian_film%29",
+      "revisionId": 1381675645,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q135472084",
+      "field": "setIn",
+      "iso2": "VN",
+      "countryQid": "Q881",
+      "countryName": "Vietnam",
+      "placeName": null,
+      "evidenceQuote": "Starring Ryan Kwanten, Tricia Helfer, Nick Wechsler and Jeremy Piven, the film is set in a Vietnam jungle valley during 1968 and follows a reconnaissance unit who carries out a rescue mission for a US Army Special Forces platoon and are attacked by de-extinct dinosaurs.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Primitive_War",
+      "revisionId": 1388224496,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q136825883",
+      "field": "setIn",
+      "iso2": "IN",
+      "countryQid": "Q668",
+      "countryName": "India",
+      "placeName": "Karnataka",
+      "evidenceQuote": "The third and most emotionally grounded story takes place in coastal Karnataka over a century ago, portraying Purathan as chennayya Raja , a skilled Kambala jockey and Adhunika as Mangala, a naive village girl.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gatha_Vaibhava",
+      "revisionId": 1389897436,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q137829298",
+      "field": "setIn",
+      "iso2": "MX",
+      "countryQid": "Q96",
+      "countryName": "Mexico",
+      "placeName": "Mexico City",
+      "evidenceQuote": "Set in contemporary Mexico City, the film follows the journey of an 9-year-old boy and a middle-aged woman in the wake of the hospitalization of the boy's mother.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Flies_%282026_film%29",
+      "revisionId": 1381871213,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q15054029",
+      "field": "setIn",
+      "iso2": "TH",
+      "countryQid": "Q869",
+      "countryName": "Thailand",
+      "placeName": null,
+      "evidenceQuote": "Adapted from the novel Khu Kam by Thommayanti, the story is a love triangle, set in World War II-era Thailand, and depicts the star-crossed romance between an Imperial Japanese Navy officer and a Thai woman who is involved with the Free Thai resistance.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sunset_at_Chaophraya_%282013_film%29",
+      "revisionId": 1380829102,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q15985067",
+      "field": "setIn",
+      "iso2": "US",
+      "countryQid": "Q30",
+      "countryName": "United States",
+      "placeName": "Texas",
+      "evidenceQuote": "Set in a small town in Texas, this film follows several teens and their parents as they struggle in today's technology-obsessed world.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Men%2C_Women_%26_Children_%28film%29",
+      "revisionId": 1386808522,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q17150866",
+      "field": "setIn",
+      "iso2": "KR",
+      "countryQid": "Q884",
+      "countryName": "South Korea",
+      "placeName": null,
+      "evidenceQuote": "The film, set in 1950s Korea, was co-written and directed by Ha Jung-woo, who also starred in the film alongside Ha Ji-won.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Chronicle_of_a_Blood_Merchant_%28film%29",
+      "revisionId": 1386067405,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q1755424",
+      "field": "setIn",
+      "iso2": "IT",
+      "countryQid": "Q38",
+      "countryName": "Italy",
+      "placeName": null,
+      "evidenceQuote": "Set in Italy and Russia in the years before the First World War, it tells the story of a married Italian man who falls in love with a married Russian woman.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dark_Eyes_%281987_film%29",
+      "revisionId": 1362114459,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q1755424",
+      "field": "setIn",
+      "iso2": "RU",
+      "countryQid": "Q159",
+      "countryName": "Russia",
+      "placeName": null,
+      "evidenceQuote": "Set in Italy and Russia in the years before the First World War, it tells the story of a married Italian man who falls in love with a married Russian woman.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dark_Eyes_%281987_film%29",
+      "revisionId": 1362114459,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q1813228",
+      "field": "setIn",
+      "iso2": "JP",
+      "countryQid": "Q17",
+      "countryName": "Japan",
+      "placeName": null,
+      "evidenceQuote": "Set in Japan during an unspecified year of the Edo period, Ogami Ittō, the disgraced former Kogi Kaishakunin (executioner) to the shōgun, wanders the countryside, pushing a baby cart with his 3-year-old son Daigoro inside.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Lone_Wolf_and_Cub%3A_Sword_of_Vengeance",
+      "revisionId": 1379533125,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q18740755",
+      "field": "setIn",
+      "iso2": "CA",
+      "countryQid": "Q16",
+      "countryName": "Canada",
+      "placeName": "Nova Scotia",
+      "evidenceQuote": "The story is set in 1952 in the fictional community of Grey Rocks, Nova Scotia, where 12-year-old Jim faces bullying at school.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Pirate%27s_Passage",
+      "revisionId": 1369154336,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q18786471",
+      "field": "setIn",
+      "iso2": "JP",
+      "countryQid": "Q17",
+      "countryName": "Japan",
+      "placeName": null,
+      "evidenceQuote": "Set in feudal Japan, the film revolves around Kubo (Parkinson), a young boy who wields a magical musical instrument and whose left eye was stolen during infancy.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Kubo_and_the_Two_Strings",
+      "revisionId": 1383651260,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q1969879",
+      "field": "setIn",
+      "iso2": "US",
+      "countryQid": "Q30",
+      "countryName": "United States",
+      "placeName": "California",
+      "evidenceQuote": "The film is set in California near the end of the American Civil War.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Rocky_Mountain_%28film%29",
+      "revisionId": 1387053801,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q28646110",
+      "field": "setIn",
+      "iso2": "US",
+      "countryQid": "Q30",
+      "countryName": "United States",
+      "placeName": null,
+      "evidenceQuote": "The action takes place in the United States in the days of the Third World War.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bullets_of_Justice",
+      "revisionId": 1374636501,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q326731",
+      "field": "setIn",
+      "iso2": "GB",
+      "countryQid": "Q145",
+      "countryName": "United Kingdom",
+      "placeName": null,
+      "evidenceQuote": "The Tudors is an historical drama television series set primarily in 16th-century England, created and written by Michael Hirst and produced for the American premium cable television channel Showtime.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Tudors",
+      "revisionId": 1390631610,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q48903804",
+      "field": "setIn",
+      "iso2": "CN",
+      "countryQid": "Q148",
+      "countryName": "People's Republic of China",
+      "placeName": null,
+      "evidenceQuote": "The film is set in Imperial China in the 2nd century; specifically towards the end of the Han dynasty.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dynasty_Warriors_%28film%29",
+      "revisionId": 1383603392,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q489554",
+      "field": "setIn",
+      "iso2": "VN",
+      "countryQid": "Q881",
+      "countryName": "Vietnam",
+      "placeName": null,
+      "evidenceQuote": "Set in Vietnam in 1972, during the Vietnam War, it stars Kam Woo-sung and Son Byong-ho as members of the South Korean Army in Vietnam.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/R-Point",
+      "revisionId": 1390466956,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q4982971",
+      "field": "setIn",
+      "iso2": "US",
+      "countryQid": "Q30",
+      "countryName": "United States",
+      "placeName": "Kansas",
+      "evidenceQuote": "Set in the late 1860s in the Kansas Territory shortly after the American Civil War, a former soldier named Buck leads wagon trains of African Americans from Louisiana west to the unsettled territories of Kansas.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Buck_and_the_Preacher",
+      "revisionId": 1373986021,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q537407",
+      "field": "setIn",
+      "iso2": "CN",
+      "countryQid": "Q148",
+      "countryName": "People's Republic of China",
+      "placeName": null,
+      "evidenceQuote": "The film's plot takes place in China during an unspecified Imperial dynasty, where Fa Mulan, daughter of aged warrior Fa Zhou, impersonates a man to take her father's place during a general conscription to counter a Hun (Xiongnu) invasion.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mulan_%281998_film%29",
+      "revisionId": 1389862151,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q5504219",
+      "field": "setIn",
+      "iso2": "EG",
+      "countryQid": "Q79",
+      "countryName": "Egypt",
+      "placeName": null,
+      "evidenceQuote": "There are three seasons or \"series\", each comprising 13 episodes: Season 1 is set in Alexandria, Egypt; Season 2 in Jerusalem and Season 3 in Rome.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Friends_and_Heroes",
+      "revisionId": 1372478089,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q5504219",
+      "field": "setIn",
+      "iso2": "IT",
+      "countryQid": "Q38",
+      "countryName": "Italy",
+      "placeName": "Rome",
+      "evidenceQuote": "There are three seasons or \"series\", each comprising 13 episodes: Season 1 is set in Alexandria, Egypt; Season 2 in Jerusalem and Season 3 in Rome.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Friends_and_Heroes",
+      "revisionId": 1372478089,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q5979497",
+      "field": "setIn",
+      "iso2": "US",
+      "countryQid": "Q30",
+      "countryName": "United States",
+      "placeName": null,
+      "evidenceQuote": "I Want You is a 1951 American drama film directed by Mark Robson that is set in America during the Korean War.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/I_Want_You_%281951_film%29",
+      "revisionId": 1378853861,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q60840436",
+      "field": "setIn",
+      "iso2": "IT",
+      "countryQid": "Q38",
+      "countryName": "Italy",
+      "placeName": "Rome",
+      "evidenceQuote": "Set in the 8th century BC, it is about the shepherd brothers Romulus and Remus and the founding of Rome.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_First_King%3A_Birth_of_an_Empire",
+      "revisionId": 1368966991,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q636239",
+      "field": "setIn",
+      "iso2": "US",
+      "countryQid": "Q30",
+      "countryName": "United States",
+      "placeName": null,
+      "evidenceQuote": "BloodRayne 2: Deliverance (also known as BloodRayne 2 or BloodRayne: Deliverance) is a 2007 direct-to-DVD Western horror action film set in 1880s America and directed by Uwe Boll.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/BloodRayne_2%3A_Deliverance",
+      "revisionId": 1390714164,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q65130074",
+      "field": "setIn",
+      "iso2": "US",
+      "countryQid": "Q30",
+      "countryName": "United States",
+      "placeName": null,
+      "evidenceQuote": "Set in the mid-1800s on the American frontier, the film follows a woman who encounters a demonic entity while attempting to build a homestead with her husband and another married couple on an isolated patch of land.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Wind_%282018_film%29",
+      "revisionId": 1388564687,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q665146",
+      "field": "setIn",
+      "iso2": "CN",
+      "countryQid": "Q148",
+      "countryName": "People's Republic of China",
+      "placeName": null,
+      "evidenceQuote": "The film is set in Republican China during the 1920s.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Raise_the_Red_Lantern",
+      "revisionId": 1390200231,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q6872458",
+      "field": "setIn",
+      "iso2": "DK",
+      "countryQid": "Q35",
+      "countryName": "Denmark",
+      "placeName": null,
+      "evidenceQuote": "Set in Denmark during September 27 – October 3, 1943, Miracle at Midnight is a dramatization of the true story of the Danish rescue of Jews from deportation to Nazi concentration camps.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Miracle_at_Midnight",
+      "revisionId": 1350255141,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q703857",
+      "field": "setIn",
+      "iso2": "CN",
+      "countryQid": "Q148",
+      "countryName": "People's Republic of China",
+      "placeName": null,
+      "evidenceQuote": "The film is set in the late Eastern Han dynasty and early Three Kingdoms period of China.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Three_Kingdoms%3A_Resurrection_of_the_Dragon",
+      "revisionId": 1387056045,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q7180678",
+      "field": "setIn",
+      "iso2": "US",
+      "countryQid": "Q30",
+      "countryName": "United States",
+      "placeName": "Kentucky",
+      "evidenceQuote": "The film takes place in southeastern Kentucky during the American Civil War and focuses on an uneasy encounter involving a small squadron of Union Army soldiers who take up residence at the farm of a woman whose husband is fighting in the Confederate States Army.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Pharaoh%27s_Army",
+      "revisionId": 1340358222,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q7749911",
+      "field": "setIn",
+      "iso2": "US",
+      "countryQid": "Q30",
+      "countryName": "United States",
+      "placeName": "Louisiana",
+      "evidenceQuote": "Set in southern Louisiana, it is loosely based on the 1887 sugar strike in four parishes and violence that erupted in the Thibodaux massacre.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Man_Who_Came_Back_%282008_film%29",
+      "revisionId": 1352047453,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q85323337",
+      "field": "setIn",
+      "iso2": "US",
+      "countryQid": "Q30",
+      "countryName": "United States",
+      "placeName": "Montana",
+      "evidenceQuote": "Set in Montana in 1925 and filmed mostly in rural areas in New Zealand’s Otago Region, the film is an international co-production between New Zealand, Australia, the United Kingdom, the United States, and Canada.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Power_of_the_Dog_%28film%29",
+      "revisionId": 1390590351,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q902680",
+      "field": "setIn",
+      "iso2": "CN",
+      "countryQid": "Q148",
+      "countryName": "People's Republic of China",
+      "placeName": null,
+      "evidenceQuote": "The film is set in China in the late 210s – the years preceding the end of the Han dynasty.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/The_Assassins_%28film%29",
+      "revisionId": 1355661958,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q910896",
+      "field": "setIn",
+      "iso2": "CN",
+      "countryQid": "Q148",
+      "countryName": "People's Republic of China",
+      "placeName": null,
+      "evidenceQuote": "Set in late 19th-century and early 20th-century China, the film follows a retired general whose peaceful life is interrupted when his vengeful sworn brother returns from war armed with a deadly skill.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/True_Legend",
+      "revisionId": 1388800839,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q919025",
+      "field": "setIn",
+      "iso2": "GB",
+      "countryQid": "Q145",
+      "countryName": "United Kingdom",
+      "placeName": null,
+      "evidenceQuote": "The film is set in early 19th-century England, eight years after Anne was persuaded by others to reject Wentworth's proposal of marriage.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Persuasion_%281995_film%29",
+      "revisionId": 1387230295,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q934036",
+      "field": "setIn",
+      "iso2": "UA",
+      "countryQid": "Q212",
+      "countryName": "Ukraine",
+      "placeName": null,
+      "evidenceQuote": "The film takes place in 1905, in the fictional village of Anatevka, a typical shtetl somewhere in Ukraine, part of the Pale of Settlement in Imperial Russia.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Fiddler_on_the_Roof_%28film%29",
+      "revisionId": 1389471472,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q97182477",
+      "field": "setIn",
+      "iso2": "US",
+      "countryQid": "Q30",
+      "countryName": "United States",
+      "placeName": "California",
+      "evidenceQuote": "The film is based on Rivers' 1991 novel of the same name, which was based on the Biblical story of Hosea, and is set in the American Old West during the California Gold Rush.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Redeeming_Love_%282022_film%29",
+      "revisionId": 1374485657,
+      "method": "ai-assisted",
+      "confidence": "high"
+    },
+    {
+      "titleId": "Q55188",
+      "field": "madeIn",
+      "iso2": "UA",
+      "countryQid": "Q212",
+      "countryName": "Ukraine",
+      "placeName": null,
+      "evidenceQuote": "Earth (, ) is a 1930 Soviet Ukrainian silent film by Alexander Dovzhenko.",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Earth_%281930_film%29",
+      "revisionId": 1387594491,
+      "method": "ai-assisted",
+      "confidence": "high"
+    }
+  ],
+  "dropped": [],
+  "sample": {
+    "seed": 20261211,
+    "checked": 25,
+    "correct": 25,
+    "precision": 1,
+    "method": "random.Random(20261211).sample of the kept labels, then read again against the snapshot quote",
+    "labels": [
+      {
+        "titleId": "Q15054029",
+        "field": "setIn",
+        "iso2": "TH"
+      },
+      {
+        "titleId": "Q114239338",
+        "field": "setIn",
+        "iso2": "US"
+      },
+      {
+        "titleId": "Q108911761",
+        "field": "setIn",
+        "iso2": "AR"
+      },
+      {
+        "titleId": "Q126000372",
+        "field": "setIn",
+        "iso2": "IN"
+      },
+      {
+        "titleId": "Q919025",
+        "field": "setIn",
+        "iso2": "GB"
+      },
+      {
+        "titleId": "Q5504219",
+        "field": "setIn",
+        "iso2": "IT"
+      },
+      {
+        "titleId": "Q132146980",
+        "field": "setIn",
+        "iso2": "IE"
+      },
+      {
+        "titleId": "Q326731",
+        "field": "setIn",
+        "iso2": "GB"
+      },
+      {
+        "titleId": "Q135241825",
+        "field": "setIn",
+        "iso2": "RO"
+      },
+      {
+        "titleId": "Q113135527",
+        "field": "setIn",
+        "iso2": "GB"
+      },
+      {
+        "titleId": "Q6872458",
+        "field": "setIn",
+        "iso2": "DK"
+      },
+      {
+        "titleId": "Q48903804",
+        "field": "setIn",
+        "iso2": "CN"
+      },
+      {
+        "titleId": "Q123762993",
+        "field": "setIn",
+        "iso2": "US"
+      },
+      {
+        "titleId": "Q135472084",
+        "field": "setIn",
+        "iso2": "VN"
+      },
+      {
+        "titleId": "Q1969879",
+        "field": "setIn",
+        "iso2": "US"
+      },
+      {
+        "titleId": "Q65130074",
+        "field": "setIn",
+        "iso2": "US"
+      },
+      {
+        "titleId": "Q55188",
+        "field": "madeIn",
+        "iso2": "UA"
+      },
+      {
+        "titleId": "Q5979497",
+        "field": "setIn",
+        "iso2": "US"
+      },
+      {
+        "titleId": "Q126734387",
+        "field": "setIn",
+        "iso2": "PK"
+      },
+      {
+        "titleId": "Q97182477",
+        "field": "setIn",
+        "iso2": "US"
+      },
+      {
+        "titleId": "Q15985067",
+        "field": "setIn",
+        "iso2": "US"
+      },
+      {
+        "titleId": "Q126889457",
+        "field": "setIn",
+        "iso2": "US"
+      },
+      {
+        "titleId": "Q4982971",
+        "field": "setIn",
+        "iso2": "US"
+      },
+      {
+        "titleId": "Q107027721",
+        "field": "setIn",
+        "iso2": "US"
+      },
+      {
+        "titleId": "Q126720842",
+        "field": "setIn",
+        "iso2": "NG"
+      }
+    ]
+  },
+  "rejected": [
+    {
+      "title": "The Odyssey",
+      "reason": "Filmed in Malta, Turkey, and England. The story takes place around the Mediterranean, not in those filming countries."
+    },
+    {
+      "title": "Five Weeks in a Balloon",
+      "reason": "Set in Africa, which is not a country. California is where it was filmed."
+    },
+    {
+      "title": "24: Redemption",
+      "reason": "Inauguration Day in the United States is the clock time. The story uses a Sangala time zone."
+    },
+    {
+      "title": "Sisu: Road to Revenge",
+      "reason": "The sentence says the previous film was set in Lapland and that this one was filmed in Estonia."
+    },
+    {
+      "title": "Nimona",
+      "reason": "Eugene is the actor Eugene Lee Yang, not a place. The kingdom is fictional."
+    },
+    {
+      "title": "Tai Chi II",
+      "reason": "Set in the Qing dynasty. That state has more than one successor, so it is not Taiwan and not a modern country."
+    },
+    {
+      "title": "Nate and Hayes",
+      "reason": "United States is a release title. The story is set in the South Pacific."
+    },
+    {
+      "title": "The Creator",
+      "reason": "Los Angeles is where an earlier detonation happened. The sentence sets the film in 2070, not in that city."
+    },
+    {
+      "title": "Come and See",
+      "reason": "The infobox country is the Soviet Union, which has more than one successor. Left unknown."
+    }
+  ]
+}

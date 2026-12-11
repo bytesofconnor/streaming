@@ -80,6 +80,9 @@ svg path:focus-visible {
   font-size: 1.75rem;
   line-height: 1.2;
   font-weight: 560;
+  font-optical-sizing: none;
+  font-variation-settings: "SOFT" 0, "WONK" 0, "opsz" 72, "wght" 560;
+  background: none;
 }
 
 .lede {
@@ -115,6 +118,18 @@ svg path:focus-visible {
   background: var(--amber);
   color: var(--ink);
   font-weight: 600;
+}
+
+.country-sheet {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 280ms ease, opacity 280ms ease;
+}
+
+.country-sheet-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
 }
 
 @media (min-width: 1024px) {

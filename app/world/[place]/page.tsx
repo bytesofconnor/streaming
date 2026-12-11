@@ -7,10 +7,41 @@ import { RatingBadges } from "@/components/RatingBadges";
 import { DirectorFilter } from "@/components/people/DirectorFilter";
 import { posterSource } from "@/lib/artwork/display";
 import { onVseeMatch } from "@/lib/awards/present";
+import { CountryTitleList, type WorldTitle } from "@/components/WorldBrowser";
+import { getAiLabels, getSourcedCountries, mergeCountries, type MergedTitle } from "@/lib/countries";
 import { filmMatch, filmsAtPlace, getGraph, ratingForImdb, storedArtwork } from "@/lib/data/store";
 import { ratingSortValue } from "@/lib/ratings/format";
 import { directorBySlug, directorChoices } from "@/lib/people/directory";
-import { verifiedById } from "@/lib/title/catalog";
+import { pathForVsee, verifiedById } from "@/lib/title/catalog";
+
+function countryTitles(iso: string): { name: string; titles: WorldTitle[] } | null {
+  const merged = mergeCountries(getSourcedCountries().titles, getAiLabels().labels || []);
+  const name = merged.flatMap((title) => [...title.madeIn, ...title.setIn, ...title.filmedIn]).find((tag) => tag.iso2 === iso)?.name;
+  if (!name) return null;
+  const titles = merged
+    .filter((title) => title.madeIn.some((tag) => tag.iso2 === iso) || title.setIn.some((tag) => tag.iso2 === iso))
+    .map((title) => toWorld(title, iso))
+    .sort((a, b) => a.title.localeCompare(b.title) || (b.year || 0) - (a.year || 0));
+  return { name, titles };
+}
+
+function toWorld(title: MergedTitle, iso: string): WorldTitle {
+  const verified = verifiedById(title.id);
+  return {
+    id: title.id,
+    type: title.type,
+    title: title.title,
+    year: title.year,
+    path: verified?.path || pathForVsee(title.type === "show" ? "show" : "movie", title.slug),
+    poster: title.poster,
+    madeIn: title.madeIn.some((tag) => tag.iso2 === iso) ? [iso] : [],
+    setIn: title.setIn.some((tag) => tag.iso2 === iso) ? [iso] : [],
+    filmedIn: title.filmedIn.some((tag) => tag.iso2 === iso) ? [iso] : [],
+    historicalMade: [],
+    madeFromText: title.madeFromText,
+    setFromText: title.setFromText,
+  };
+}
 
 export default function PlacePage({
   params,
@@ -36,6 +67,18 @@ async function PlaceBody({
   const { place: placeId } = await params;
   const { director: directorSlug } = await searchParams;
   const decoded = decodeURIComponent(placeId);
+  if (decoded.startsWith("country:")) {
+    const country = countryTitles(decoded.slice("country:".length));
+    if (!country) return <p className="text-lg">That place isn’t in the map data.</p>;
+    return (
+      <div>
+        <Breadcrumbs items={[{ href: "/", label: "Home" }, { href: "/world", label: "World" }, { label: country.name }]} />
+        <h1 className="page-title">{country.name}</h1>
+        <p className="lede">{country.titles.length} {country.titles.length === 1 ? "title" : "titles"} on vSeeBox</p>
+        <CountryTitleList titles={country.titles} />
+      </div>
+    );
+  }
   const graph = getGraph();
   const place = graph.places.find((item) => item.id === decoded);
   if (!place) return <p className="text-lg">That place isn’t in the map data.</p>;

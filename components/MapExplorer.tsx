@@ -9,6 +9,8 @@ import { ATLAS_NAME, NUMERIC_ISO } from "@/lib/iso";
 type Props = {
   geo: FeatureCollection;
   counts: Record<string, number>;
+  selected?: string | null;
+  onSelect?: (iso: string) => void;
 };
 
 function isoOf(feature: Feature<Geometry>) {
@@ -25,7 +27,7 @@ function fill(count: number) {
   return "#f0b45a";
 }
 
-export function MapExplorer({ geo, counts }: Props) {
+export function MapExplorer({ geo, counts, selected, onSelect }: Props) {
   const router = useRouter();
   const width = 360;
   const height = 190;
@@ -38,27 +40,31 @@ export function MapExplorer({ geo, counts }: Props) {
   }, [geo]);
 
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} className="w-full rounded-2xl bg-[#120f0c]">
-      {geo.features.map((feature) => {
+    <svg viewBox={`0 0 ${width} ${height}`} className="w-full rounded-2xl bg-[#120f0c]" role="group" aria-label="World map">
+      {geo.features.map((feature, index) => {
         const iso = isoOf(feature);
         const count = iso ? counts[iso] || 0 : 0;
         const d = path(feature) || undefined;
         const name = String((feature.properties as { name?: string } | null)?.name || "");
         const label = count ? `${name}, ${count} titles` : name;
+        const active = Boolean(iso && selected === iso);
         function open() {
-          if (iso) router.push(`/world/country:${iso}`);
+          if (!iso) return;
+          if (onSelect) onSelect(iso);
+          else router.push(`/world/country:${iso}`);
         }
         return (
           <path
-            key={String(feature.id)}
+            key={`${feature.id ?? "x"}-${index}`}
             d={d}
             fill={fill(count)}
-            stroke="#0e0d0b"
-            strokeWidth={0.4}
-            role={iso ? "link" : "presentation"}
+            stroke={active ? "#f0b45a" : "#0e0d0b"}
+            strokeWidth={active ? 1.4 : 0.4}
+            role={iso ? "button" : "presentation"}
             tabIndex={iso ? 0 : undefined}
             aria-label={iso ? label : undefined}
-            className={iso ? "cursor-pointer" : undefined}
+            aria-pressed={iso ? active : undefined}
+            className={iso ? "cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#f0b45a]" : undefined}
             onClick={open}
             onKeyDown={(event) => {
               if (event.key === "Enter" || event.key === " ") {
