@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { PosterArt } from "@/components/Artwork";
-import { filmMatch, getAwards, storedArtwork } from "@/lib/data/store";
+import { fromVseePoster } from "@/lib/artwork/resolve";
+import { filmMatch, getAwards } from "@/lib/data/store";
 
 const REGIONS = [
   { id: "hollywood", label: "Hollywood" },
@@ -55,11 +55,11 @@ async function AwardsBody({
     <div>
       <h1 className="font-[family-name:var(--font-fraunces)] text-3xl">Awards</h1>
       <p className="mt-1 text-sm text-[#b4a898]">
-        {doc.coverage.films || 0} films, {doc.coverage.winners || 0} wins, sourced from ceremony pages. Gaps stay empty.
+        {doc.coverage.films || 0} verified films, {doc.coverage.winners || 0} wins. Only winners and nominees on vSeeBox are listed.
       </p>
       <div className="mt-3 flex gap-2 overflow-x-auto pb-2">
-        {REGIONS.map((region) => {
-          const body = doc.bodies.find((item) => item.region === region.id);
+        {REGIONS.filter((region) => doc.bodies.some((body) => body.region === region.id && doc.entries.some((entry) => entry.bodyId === body.id))).map((region) => {
+          const body = doc.bodies.find((item) => item.region === region.id && doc.entries.some((entry) => entry.bodyId === item.id));
           return (
             <Link key={region.id} href={body ? `/awards?body=${body.id}` : "/awards"} className="shrink-0 rounded-full border border-[#2e2a24] px-3 py-1 text-sm">
               {region.label}
@@ -71,7 +71,7 @@ async function AwardsBody({
         <Link href="/awards?cross=cannes-oscars" className="shrink-0 rounded-full border border-[#2e2a24] px-3 py-1 text-sm">Cannes and Oscars</Link>
       </div>
       <div className="mt-2 flex gap-2 overflow-x-auto">
-        {doc.bodies.map((body) => (
+        {doc.bodies.filter((body) => doc.entries.some((entry) => entry.bodyId === body.id)).map((body) => (
           <Link key={body.id} href={`/awards?body=${body.id}`} className={`shrink-0 rounded-full px-3 py-1 text-xs ${params.body === body.id ? "bg-[#f0b45a] text-[#1a140c]" : "text-[#b4a898]"}`}>
             {body.name}
           </Link>
@@ -81,23 +81,23 @@ async function AwardsBody({
         {shown.map((entry) => {
           const film = films.get(entry.filmId);
           const match = filmMatch(entry.filmId);
-          const art = storedArtwork(entry.filmId);
+          const poster = fromVseePoster(match?.poster);
+          if (!match?.onVsee || !match.slug || !match.type || !poster) return null;
           const body = bodies.get(entry.bodyId);
-          const href = match?.onVsee && match.slug && match.type ? `/title/${match.type}/${match.slug}` : "/awards";
+          const where = [match.apps?.[0]?.name, match.quality].filter(Boolean).join(" · ");
           return (
             <li key={entry.id}>
-              <Link href={href} className="flex gap-3 rounded-2xl border border-[#2e2a24] bg-[#191714] p-2">
-                <span className="w-11 shrink-0">
-                  <PosterArt artwork={art.poster} backdrop={art.backdrop} title={film?.title || "Film"} sizes="44px" />
+              <Link href={`/title/${match.type}/${match.slug}`} className="flex gap-3 rounded-2xl border border-[#2e2a24] bg-[#191714] p-2">
+                <span className="grid aspect-[2/3] w-11 shrink-0 place-items-center overflow-hidden rounded-lg bg-[#241f1a]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={poster.url} alt="" className="h-full w-full object-contain" />
                 </span>
                 <span className="min-w-0">
                   <span className="block truncate">{film?.title || "Untitled"}</span>
                   <span className="block text-xs text-[#b4a898]">
                     {body?.name} · {entry.year} · {entry.category} · {entry.result}
                   </span>
-                  <span className="block text-xs text-[#f0b45a]">
-                    {!match?.checked ? "Not checked against vSeeBox" : match.onVsee ? `${match.apps?.[0]?.name || "On vSeeBox"} ${match.quality || ""}` : "Not on vSeeBox"}
-                  </span>
+                  {where ? <span className="block text-xs text-[#f0b45a]">{where}</span> : null}
                 </span>
               </Link>
             </li>

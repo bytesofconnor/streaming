@@ -4,21 +4,22 @@ import type { FeatureCollection, Geometry } from "geojson";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import world from "world-atlas/countries-110m.json";
 import { MapExplorer } from "@/components/MapExplorer";
-import { countByCountry, getGraph } from "@/lib/data/store";
+import { countByCountry, filmsAtPlace, getGraph } from "@/lib/data/store";
 
 export default function WorldPage() {
   const graph = getGraph();
   const counts = Object.fromEntries(countByCountry());
   const topo = world as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>;
   const geo = feature(topo, topo.objects.countries) as unknown as FeatureCollection<Geometry>;
-  const continents = graph.places.filter((place) => place.level === "continent");
-  const thematic = graph.places.filter((place) => place.level === "thematic");
+  const withTitles = (placeId: string) => filmsAtPlace(placeId).length;
+  const continents = graph.places.filter((place) => place.level === "continent" && withTitles(place.id) > 0);
+  const thematic = graph.places.filter((place) => place.level === "thematic" && withTitles(place.id) > 0);
   const ranked = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 12);
   return (
     <div>
       <h1 className="font-[family-name:var(--font-fraunces)] text-3xl">World</h1>
       <p className="mt-1 text-sm text-[#b4a898]">
-        Set here and made here, from Wikidata narrative location and country of origin. Shade is how many titles we have.
+        Set here and made here. Shade is how many verified vSeeBox titles we have.
       </p>
       <div className="mt-4">
         <MapExplorer geo={geo} counts={counts} />
@@ -28,10 +29,10 @@ export default function WorldPage() {
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
         {continents.map((place) => (
-          <Link key={place.id} href={`/world/${place.id}`} className="rounded-full border border-[#2e2a24] px-3 py-1 text-sm">{place.name}</Link>
+          <Link key={place.id} href={`/world/${place.id}`} className="rounded-full border border-[#2e2a24] px-3 py-1 text-sm">{place.name} · {withTitles(place.id)}</Link>
         ))}
         {thematic.map((place) => (
-          <Link key={place.id} href={`/world/${place.id}`} className="rounded-full border border-[#2e2a24] px-3 py-1 text-sm text-[#f0b45a]">{place.name}</Link>
+          <Link key={place.id} href={`/world/${place.id}`} className="rounded-full border border-[#2e2a24] px-3 py-1 text-sm text-[#f0b45a]">{place.name} · {withTitles(place.id)}</Link>
         ))}
       </div>
       <ul className="mt-4 space-y-1">

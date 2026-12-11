@@ -21,6 +21,7 @@ export function Poster({
   badge?: string;
 }) {
   const poster = artwork || fromVseePoster(image);
+  if (!poster) return null;
   return (
     <Link href={href} className="w-28 shrink-0">
       <div className="relative">

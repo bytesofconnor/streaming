@@ -4,6 +4,85 @@ Generated 2026-12-10 from the JSON in this repo and from live checks the same da
 
 There is no preview deploy yet.
 
+## Verified on vSeeBox only
+
+Generated 2026-12-11. A title is published only when it matches one vSeeBox catalog row by IMDb id, TMDB id, or the exact title and the same year, and that row has an https poster. Wikipedia disambiguators such as “(film)” and “(2004 film)” are removed. Items that are not a film, television series, or miniseries, including list and category pages, are dropped. An era, country, region, or award body with nothing left is omitted. The machine-readable copy is `data/audit/verified-pass.json`. “Before” is the previous unique-title count, including titles that had not been checked against vSeeBox. “After” is unique titles that passed this filter. A zero in After means the era is not on the site. The After column counts titles tagged directly to that era. A parent page also lists its sub-eras, so the World War II page shows 207 verified titles: 124 tagged to the war itself, plus Holocaust, Pacific, and the European theater, without counting a title twice.
+
+| | Before | After |
+| --- | ---: | ---: |
+| History titles | 4,194 | 2,527 |
+| Era tags | 3,004 | 2,700 |
+| Geo tags | 11,098 | 5,313 |
+| Award films | 746 | 407 |
+| Award entries | 1,849 | 1,306 |
+| Winner rows | 518 | 354 |
+| Catalog rows | 1,145 (671 on vSeeBox) | 2,907, every one on vSeeBox |
+
+| Era | Before | After |
+| --- | ---: | ---: |
+| Prehistoric | 28 | 20 |
+| Ancient World | 1 | 14 |
+| Ancient Egypt | 35 | 8 |
+| Ancient Greece | 60 | 27 |
+| Ancient Rome | 99 | 24 |
+| Biblical era | 1 | 5 |
+| Medieval Europe | 101 | 132 |
+| Vikings | 0 | 27 |
+| Feudal Japan and Samurai | 34 | 19 |
+| Imperial China | 1 | 19 |
+| The Crusades | 3 | 11 |
+| Renaissance and Tudor | 32 | 9 |
+| Age of Exploration and Pirates | 0 | 3 |
+| American Revolution | 5 | 24 |
+| Napoleonic | 100 | 28 |
+| Victorian and Industrial | 0 | 89 |
+| Wild West | 0 | 4 |
+| American Civil War | 101 | 75 |
+| 20th century | 576 | 506 |
+| World War I | 14 | 53 |
+| Roaring 20s and Depression | 190 | 149 |
+| World War II | 116 | 124 |
+| Holocaust | 63 | 42 |
+| WW2 Pacific | 100 | 86 |
+| WW2 European theater | 0 | 1 |
+| Korean War | 92 | 26 |
+| Cold War | 102 | 150 |
+| Civil Rights era | 29 | 21 |
+| Vietnam War | 100 | 103 |
+| Space Race | 3 | 13 |
+| The 70s and 80s | 176 | 97 |
+| Gulf War, Iraq, and Afghanistan | 79 | 59 |
+| 9/11 and the War on Terror | 103 | 28 |
+| Technology | 52 | 30 |
+| Early Silicon Valley | 0 | 0, not published |
+| Personal computer and the 90s internet | 0 | 0, not published |
+| Dot-com era | 1 | 0, not published |
+| Social media and smartphones | 100 | 73 |
+| AI era | 103 | 74 |
+| Future | 75 | 48 |
+| Near future | 17 | 15 |
+| Far future | 94 | 56 |
+| Space colonization | 2 | 1 |
+| Post-apocalyptic | 60 | 44 |
+| Distant or cosmic future | 3 | 2 |
+
+Early Silicon Valley stays empty: a title needs narrative location Silicon Valley and a narrative period contained in 1970–1989, and none of the matches had both. The personal-computer era stays empty for the same kind of reason inside 1975–1999. The one dot-com title is not on vSeeBox. Genre categories (Viking films, Samurai films, pirate films, Biblical films, Western films) are not used.
+
+Ten new tags, drawn with seed 20261211, were checked again against the source. All ten still had the statement or the category:
+
+| Title | Year | Era | Source |
+| --- | ---: | --- | --- |
+| Young Sherlock Holmes | 1985 | Victorian and Industrial | Wikipedia category “Films set in the Victorian era” |
+| The Big Parade | 1925 | World War I | Wikidata P921 is World War I (Q361) |
+| Alexander | 2004 | Ancient World | Wikipedia category “Films set in ancient Persia” |
+| Northmen: A Viking Saga | 2014 | Vikings | Wikipedia category “Films set in the Viking Age” |
+| The Color Purple | 2023 | Roaring 20s and Depression | Wikipedia category “Films set in the 1920s” |
+| Mulan | 1998 | Imperial China | Wikipedia category “Films set in the Han dynasty” |
+| Victor Frankenstein | 2015 | Victorian and Industrial | Wikipedia category “Films set in the Victorian era” |
+| The Sword in the Stone | 1963 | Medieval Europe | Wikidata P2408 is the Middle Ages (Q12554) |
+| The Thing from Another World | 1951 | Cold War | Wikipedia category “Cold War films” |
+| Meteor | 1979 | Cold War | Wikipedia category “Cold War films” |
+
 ## Wikidata and festival pass
 
 These are the counts after filling thin eras from Wikidata, dropping the pirate-genre mapping, and adding festival winners that an official page or a press report named. The sections further down are the earlier snapshot.

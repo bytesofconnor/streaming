@@ -46,18 +46,11 @@ function Frame({
   if (wash) {
     return (
       <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-[#241f1a]">
-        <Image src={wash} alt="" fill sizes={sizes} className="scale-110 object-cover blur-2xl" />
-        <span className="absolute inset-0 grid place-items-center px-2 text-center font-[family-name:var(--font-fraunces)] text-sm text-[#f6f1e7]">
-          {title}
-        </span>
+        <Image src={wash} alt="" fill sizes={sizes} className="h-full w-full object-cover" />
       </div>
     );
   }
-  return (
-    <div className="grid aspect-[2/3] place-items-center rounded-xl bg-[#241f1a] px-2 text-center">
-      <span className="font-[family-name:var(--font-fraunces)] text-sm leading-tight text-[#f6f1e7]">{title}</span>
-    </div>
-  );
+  return null;
 }
 
 export function PosterArt({

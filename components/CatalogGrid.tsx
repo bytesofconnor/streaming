@@ -23,7 +23,7 @@ export async function CatalogGrid({
       {error ? <p className="mt-4 text-sm text-[#b4a898]">{error}</p> : null}
       {!error && items.length === 0 ? <p className="mt-4 text-sm text-[#b4a898]">{empty || "Nothing in this list."}</p> : null}
       <div className="mt-4 grid grid-cols-3 gap-3">
-        {items.map((item) => (
+        {items.filter((item) => item.poster).map((item) => (
           <Poster
             key={`${item.type}-${item.slug}`}
             href={`/title/${item.type}/${item.slug}`}

@@ -214,4 +214,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    # The publisher is the only writer. It keeps a row only when the catalog
+    # match has an IMDb id, a TMDB id, or an exact title and year.
+    from publish_verified import main as publish_main
+    publish_main()

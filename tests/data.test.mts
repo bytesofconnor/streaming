@@ -117,13 +117,77 @@ test("catalog matches point at a film in the dataset", () => {
     ...(graph.titles as Film[]).map((film) => film.id as string),
   ]);
   const seen = new Set<string>();
-  for (const row of matches.matches as { filmId?: string; checked?: boolean; onVsee?: boolean }[]) {
+  for (const row of matches.matches as { filmId?: string; checked?: boolean; onVsee?: boolean; matchKey?: string }[]) {
     assert.equal(typeof row.filmId, "string");
     assert.equal(seen.has(row.filmId as string), false);
     seen.add(row.filmId as string);
-    assert.equal(typeof row.checked, "boolean");
-    assert.equal(typeof row.onVsee, "boolean");
+    assert.equal(row.checked, true);
+    assert.equal(row.onVsee, true);
+    assert.match(row.matchKey || "", /^(imdb:tt\d+|tmdb:\d+|title:.+\|\d{1,4})$/);
+    assert.match((row as { poster?: string }).poster || "", /^https:\/\//, `${row.filmId} has no catalog poster`);
     assert.ok(ids.has(row.filmId as string), `dangling match ${row.filmId}`);
+  }
+});
+
+test("every published title has a vSeeBox match and no era or country is empty", () => {
+  const byId = new Map((matches.matches as { filmId: string; onVsee: boolean; matchKey: string }[]).map((row) => [row.filmId, row]));
+  const published = [...(graph.titles as Film[]), ...(awards.films as Film[])];
+  const junk = /^(list of|lists of|timeline of|index of|outline of|portrayal of)\b/i;
+  for (const film of published) {
+    assert.equal(junk.test(film.title || ""), false, `${film.title} is not a film or series`);
+    assert.equal(/\([^)]*\b(?:film|tv series|television series|miniseries)\b[^)]*\)/i.test(film.title || ""), false, `${film.title} still has a disambiguator`);
+    assert.equal(/^Q\d+$/.test(film.title || ""), false, `${film.title} is a bare Wikidata id`);
+    assert.equal(/ in film$/i.test(film.title || ""), false, `${film.title} is a topic page`);
+    const row = byId.get(film.id as string);
+    assert.ok(row, `${film.title} has no vSeeBox match`);
+    assert.equal(row?.onVsee, true);
+    assert.match(row?.matchKey || "", /^(imdb:tt\d+|tmdb:\d+|title:.+\|\d{1,4})$/);
+  }
+  for (const entry of awards.entries as Entry[]) {
+    assert.ok(entry.result === "winner" || entry.result === "nominee", `${entry.id} is not a winner or nominee`);
+  }
+  const eras = graph.eras as { id: string; parentId: string | null }[];
+  const eraTags = graph.eraTags as { eraId: string; titleId: string }[];
+  const children = new Map<string, string[]>();
+  for (const era of eras) {
+    if (!era.parentId) continue;
+    const list = children.get(era.parentId) || [];
+    list.push(era.id);
+    children.set(era.parentId, list);
+  }
+  const rollup = (id: string): Set<string> => {
+    const ids = new Set<string>([id]);
+    for (const child of children.get(id) || []) {
+      for (const nested of rollup(child)) ids.add(nested);
+    }
+    return ids;
+  };
+  for (const era of eras) {
+    const ids = rollup(era.id);
+    const titles = new Set(eraTags.filter((tag) => ids.has(tag.eraId)).map((tag) => tag.titleId));
+    assert.ok(titles.size > 0, `era ${era.id} is empty`);
+  }
+  const geo = graph.geoTags as { placeId: string; titleId: string }[];
+  const places = graph.places as { id: string; level: string; parentId: string | null }[];
+  const placeChildren = new Map<string, string[]>();
+  for (const place of places) {
+    if (!place.parentId) continue;
+    const list = placeChildren.get(place.parentId) || [];
+    list.push(place.id);
+    placeChildren.set(place.parentId, list);
+  }
+  const placeRollup = (id: string): Set<string> => {
+    const ids = new Set<string>([id]);
+    for (const child of placeChildren.get(id) || []) {
+      for (const nested of placeRollup(child)) ids.add(nested);
+    }
+    return ids;
+  };
+  for (const place of places) {
+    if (place.level !== "country" && place.level !== "region" && place.level !== "continent") continue;
+    const ids = placeRollup(place.id);
+    const titles = new Set(geo.filter((tag) => ids.has(tag.placeId)).map((tag) => tag.titleId));
+    assert.ok(titles.size > 0, `${place.level} ${place.id} is empty`);
   }
 });
 
@@ -140,7 +204,7 @@ test("coverage stays at or above the DATA_AUDIT baseline", () => {
   atLeast(graph.coverage.countriesWith10, baseline.graph.countriesWith10, "countries with 10 titles");
   atLeast(graph.coverage.countriesWith50, baseline.graph.countriesWith50, "countries with 50 titles");
   for (const [era, floor] of Object.entries(baseline.graph.perEra as Record<string, number>)) {
-    const count = (graph.eraTags as { eraId: string }[]).filter((tag) => tag.eraId === era).length;
+    const count = new Set((graph.eraTags as { eraId: string; titleId: string }[]).filter((tag) => tag.eraId === era).map((tag) => tag.titleId)).size;
     atLeast(count, floor, `era ${era}`);
   }
   const pirates = (graph.eraTags as { eraId: string; source: string }[]).filter(

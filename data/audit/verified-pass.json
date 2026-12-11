@@ -1,0 +1,415 @@
+{
+  "beforeTitles": 4194,
+  "beforeEraTags": 3004,
+  "afterTitles": 2527,
+  "afterEraTags": 2700,
+  "afterGeoTags": 5313,
+  "afterEras": 42,
+  "afterCountries": 95,
+  "awardFilms": 407,
+  "awardEntries": 1306,
+  "awardWinners": 354,
+  "matches": 2907,
+  "rejectedNotWork": [],
+  "rejectedNotWorkCount": 0,
+  "newTagsSurviving": 995,
+  "perEra": [
+    {
+      "id": "twentieth",
+      "name": "20th century",
+      "before": 576,
+      "after": 506,
+      "published": true
+    },
+    {
+      "id": "war-on-terror",
+      "name": "9/11 and the War on Terror",
+      "before": 103,
+      "after": 28,
+      "published": true
+    },
+    {
+      "id": "ai-era",
+      "name": "AI era",
+      "before": 103,
+      "after": 74,
+      "published": true
+    },
+    {
+      "id": "exploration",
+      "name": "Age of Exploration and Pirates",
+      "before": 0,
+      "after": 3,
+      "published": true
+    },
+    {
+      "id": "civil-war",
+      "name": "American Civil War",
+      "before": 101,
+      "after": 75,
+      "published": true
+    },
+    {
+      "id": "american-revolution",
+      "name": "American Revolution",
+      "before": 5,
+      "after": 24,
+      "published": true
+    },
+    {
+      "id": "ancient-egypt",
+      "name": "Ancient Egypt",
+      "before": 35,
+      "after": 8,
+      "published": true
+    },
+    {
+      "id": "ancient-greece",
+      "name": "Ancient Greece",
+      "before": 60,
+      "after": 27,
+      "published": true
+    },
+    {
+      "id": "ancient-rome",
+      "name": "Ancient Rome",
+      "before": 99,
+      "after": 24,
+      "published": true
+    },
+    {
+      "id": "ancient-world",
+      "name": "Ancient World",
+      "before": 1,
+      "after": 14,
+      "published": true
+    },
+    {
+      "id": "biblical",
+      "name": "Biblical era",
+      "before": 1,
+      "after": 5,
+      "published": true
+    },
+    {
+      "id": "civil-rights",
+      "name": "Civil Rights era",
+      "before": 29,
+      "after": 21,
+      "published": true
+    },
+    {
+      "id": "cold-war",
+      "name": "Cold War",
+      "before": 102,
+      "after": 150,
+      "published": true
+    },
+    {
+      "id": "distant-future",
+      "name": "Distant or cosmic future",
+      "before": 3,
+      "after": 2,
+      "published": true
+    },
+    {
+      "id": "far-future",
+      "name": "Far future",
+      "before": 94,
+      "after": 56,
+      "published": true
+    },
+    {
+      "id": "feudal-japan",
+      "name": "Feudal Japan and Samurai",
+      "before": 34,
+      "after": 19,
+      "published": true
+    },
+    {
+      "id": "future",
+      "name": "Future",
+      "before": 75,
+      "after": 48,
+      "published": true
+    },
+    {
+      "id": "gulf-wars",
+      "name": "Gulf War, Iraq, and Afghanistan",
+      "before": 79,
+      "after": 59,
+      "published": true
+    },
+    {
+      "id": "holocaust",
+      "name": "Holocaust",
+      "before": 63,
+      "after": 42,
+      "published": true
+    },
+    {
+      "id": "imperial-china",
+      "name": "Imperial China",
+      "before": 1,
+      "after": 19,
+      "published": true
+    },
+    {
+      "id": "korean-war",
+      "name": "Korean War",
+      "before": 92,
+      "after": 26,
+      "published": true
+    },
+    {
+      "id": "medieval",
+      "name": "Medieval Europe",
+      "before": 101,
+      "after": 132,
+      "published": true
+    },
+    {
+      "id": "napoleonic",
+      "name": "Napoleonic",
+      "before": 100,
+      "after": 28,
+      "published": true
+    },
+    {
+      "id": "near-future",
+      "name": "Near future",
+      "before": 17,
+      "after": 15,
+      "published": true
+    },
+    {
+      "id": "post-apocalyptic",
+      "name": "Post-apocalyptic",
+      "before": 60,
+      "after": 44,
+      "published": true
+    },
+    {
+      "id": "prehistoric",
+      "name": "Prehistoric",
+      "before": 28,
+      "after": 20,
+      "published": true
+    },
+    {
+      "id": "renaissance",
+      "name": "Renaissance and Tudor",
+      "before": 32,
+      "after": 9,
+      "published": true
+    },
+    {
+      "id": "roaring-20s",
+      "name": "Roaring 20s and Depression",
+      "before": 190,
+      "after": 149,
+      "published": true
+    },
+    {
+      "id": "social-media",
+      "name": "Social media and smartphones",
+      "before": 100,
+      "after": 73,
+      "published": true
+    },
+    {
+      "id": "space-race",
+      "name": "Space Race",
+      "before": 3,
+      "after": 13,
+      "published": true
+    },
+    {
+      "id": "space-colonization",
+      "name": "Space colonization",
+      "before": 2,
+      "after": 1,
+      "published": true
+    },
+    {
+      "id": "technology",
+      "name": "Technology",
+      "before": 52,
+      "after": 30,
+      "published": true
+    },
+    {
+      "id": "seventies-eighties",
+      "name": "The 70s and 80s",
+      "before": 176,
+      "after": 97,
+      "published": true
+    },
+    {
+      "id": "crusades",
+      "name": "The Crusades",
+      "before": 3,
+      "after": 11,
+      "published": true
+    },
+    {
+      "id": "victorian",
+      "name": "Victorian and Industrial",
+      "before": 0,
+      "after": 89,
+      "published": true
+    },
+    {
+      "id": "vietnam",
+      "name": "Vietnam War",
+      "before": 100,
+      "after": 103,
+      "published": true
+    },
+    {
+      "id": "vikings",
+      "name": "Vikings",
+      "before": 0,
+      "after": 27,
+      "published": true
+    },
+    {
+      "id": "ww2-europe",
+      "name": "WW2 European theater",
+      "before": 0,
+      "after": 1,
+      "published": true
+    },
+    {
+      "id": "ww2-pacific",
+      "name": "WW2 Pacific",
+      "before": 100,
+      "after": 86,
+      "published": true
+    },
+    {
+      "id": "wild-west",
+      "name": "Wild West",
+      "before": 0,
+      "after": 4,
+      "published": true
+    },
+    {
+      "id": "ww1",
+      "name": "World War I",
+      "before": 14,
+      "after": 53,
+      "published": true
+    },
+    {
+      "id": "ww2",
+      "name": "World War II",
+      "before": 116,
+      "after": 124,
+      "published": true
+    },
+    {
+      "id": "dot-com",
+      "name": "dot-com",
+      "before": 1,
+      "after": 0,
+      "published": false
+    }
+  ],
+  "spotcheck": [
+    {
+      "title": "Young Sherlock Holmes",
+      "year": 1985,
+      "eraId": "victorian",
+      "source": "wikipedia-category:Films set in the Victorian era",
+      "wikidataId": "Q636906",
+      "ok": true,
+      "detail": "Young Sherlock Holmes"
+    },
+    {
+      "title": "The Big Parade",
+      "year": 1925,
+      "eraId": "ww1",
+      "source": "wikidata:P921:Q361",
+      "wikidataId": "Q1218520",
+      "ok": true,
+      "detail": "P921 includes Q361"
+    },
+    {
+      "title": "Alexander",
+      "year": 2004,
+      "eraId": "ancient-world",
+      "source": "wikipedia-category:Films set in ancient Persia",
+      "wikidataId": "Q162277",
+      "ok": true,
+      "detail": "Alexander (2004 film)"
+    },
+    {
+      "title": "Northmen: A Viking Saga",
+      "year": 2014,
+      "eraId": "vikings",
+      "source": "wikipedia-category:Films set in the Viking Age",
+      "wikidataId": "Q17142919",
+      "ok": true,
+      "detail": "Northmen: A Viking Saga"
+    },
+    {
+      "title": "The Color Purple",
+      "year": 2023,
+      "eraId": "roaring-20s",
+      "source": "wikipedia-category:Films set in the 1920s",
+      "wikidataId": "Q111270010",
+      "ok": true,
+      "detail": "The Color Purple (2023 film)"
+    },
+    {
+      "title": "Mulan",
+      "year": 1998,
+      "eraId": "imperial-china",
+      "source": "wikipedia-category:Films set in the Han dynasty",
+      "wikidataId": "Q537407",
+      "ok": true,
+      "detail": "Mulan (1998 film)"
+    },
+    {
+      "title": "Victor Frankenstein",
+      "year": 2015,
+      "eraId": "victorian",
+      "source": "wikipedia-category:Films set in the Victorian era",
+      "wikidataId": "Q16637004",
+      "ok": true,
+      "detail": "Victor Frankenstein (film)"
+    },
+    {
+      "title": "The Sword in the Stone",
+      "year": 1963,
+      "eraId": "medieval",
+      "source": "wikidata:P2408:Q12554",
+      "wikidataId": "Q204662",
+      "ok": true,
+      "detail": "P2408 includes Q12554"
+    },
+    {
+      "title": "The Thing from Another World",
+      "year": 1951,
+      "eraId": "cold-war",
+      "source": "wikipedia-category:Cold War films",
+      "wikidataId": "Q1138425",
+      "ok": true,
+      "detail": "The Thing from Another World"
+    },
+    {
+      "title": "Meteor",
+      "year": 1979,
+      "eraId": "cold-war",
+      "source": "wikipedia-category:Cold War films",
+      "wikidataId": "Q1529877",
+      "ok": true,
+      "detail": "Meteor (film)"
+    }
+  ],
+  "matchKeys": {
+    "imdb": 2906,
+    "title": 1
+  }
+}

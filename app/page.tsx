@@ -4,7 +4,8 @@ import { connection } from "next/server";
 import { AskBar } from "@/components/AskBar";
 import { Poster, Row } from "@/components/Poster";
 import { SoccerCard } from "@/components/SoccerCard";
-import { filmMatch, getAwards, getGraph, storedArtwork } from "@/lib/data/store";
+import { fromVseePoster } from "@/lib/artwork/resolve";
+import { filmMatch, filmsByEra, getAwards, getGraph } from "@/lib/data/store";
 import { selectHomeSoccer } from "@/lib/soccer-match";
 import { weekOfSoccer } from "@/lib/soccer";
 import { listOf, vsee, type LiveRow, type TitleCard } from "@/lib/vsee";
@@ -101,7 +102,7 @@ async function NewStrip() {
   }
   return (
     <Row title="New arrivals" href="/new">
-      {items.slice(0, 12).map((item) => (
+      {items.filter((item) => item.poster).slice(0, 12).map((item) => (
         <Poster key={item.slug} href={`/title/${item.type}/${item.slug}`} title={item.title} image={item.poster} meta={item.quality || ""} />
       ))}
     </Row>
@@ -111,23 +112,22 @@ async function NewStrip() {
 function AwardStrip() {
   const awards = getAwards();
   const films = new Map(awards.films.map((film) => [film.id, film]));
-  const winners = awards.entries.filter((entry) => entry.result === "winner").slice(0, 12);
+  const winners = awards.entries.filter((entry) => entry.result === "winner" && fromVseePoster(filmMatch(entry.filmId)?.poster)).slice(0, 12);
   if (winners.length === 0) return null;
   return (
     <Row title="Awards" href="/awards">
       {winners.map((entry) => {
         const film = films.get(entry.filmId);
         const match = filmMatch(entry.filmId);
-        const art = storedArtwork(entry.filmId);
+        if (!match?.type || !match.slug) return null;
         return (
           <Poster
             key={entry.id}
-            href="/awards"
+            href={`/title/${match.type}/${match.slug}`}
             title={film?.title || "Film"}
-            artwork={art.poster}
-            backdrop={art.backdrop}
+            image={match?.poster}
             meta={String(entry.year)}
-            badge={match?.checked ? (match.onVsee ? match.quality || "On vSeeBox" : "Not on vSeeBox") : undefined}
+            badge={match?.quality || undefined}
           />
         );
       })}
@@ -136,7 +136,7 @@ function AwardStrip() {
 }
 
 function HistoryStrip() {
-  const eras = getGraph().eras.filter((era) => !era.parentId).slice(0, 8);
+  const eras = getGraph().eras.filter((era) => !era.parentId && filmsByEra(era.id).length > 0).slice(0, 8);
   if (eras.length === 0) {
     return (
       <Link href="/history" className="mt-7 block text-sm text-[#f0b45a]">Browse history</Link>
@@ -147,6 +147,7 @@ function HistoryStrip() {
       {eras.map((era) => (
         <Link key={era.id} href={`/history/${era.id}`} className="w-36 shrink-0 rounded-2xl border border-[#2e2a24] bg-[#191714] p-3">
           <p className="font-[family-name:var(--font-fraunces)] text-lg leading-tight">{era.name}</p>
+          <p className="text-base text-[#d7c4a3]">{filmsByEra(era.id).length} verified</p>
         </Link>
       ))}
     </Row>

@@ -63,7 +63,7 @@ Awards, history, and the map are generated JSON, shaped like the Convex tables a
 
 - `data/awards/awards.json` — films (Wikidata QID when we have one), award entries, omissions
 - `data/graph/graph.json` — eras, places, era tags, geo tags, each tag with its source
-- `data/catalog/matches.json` — vSeeBox matches. A “Not on vSeeBox” badge is only shown after a search missed.
+- `data/catalog/matches.json` — vSeeBox matches. Every published title has one, with a match key (`imdb:`, `tmdb:`, or exact `title:|year`). Misses are not stored.
 
 Refresh them from the repo root:
 
@@ -72,16 +72,16 @@ python3 scripts/build_awards.py
 python3 scripts/build_graph.py
 python3 scripts/fill_history.py
 python3 scripts/add_verified_awards.py
-python3 scripts/match_vsee.py
+python3 scripts/publish_verified.py
 python3 scripts/build_commons_art.py
 npm run test:data
 ```
 
-`fill_history.py` adds era tags from Wikidata P2408, P921, and P840, and it does not treat pirate films as the Age of Exploration. `add_verified_awards.py` merges winners that were checked against an official page or a press report. `npm run test:data` is the gate for the generated files.
+`fill_history.py` adds era tags from Wikidata P2408 and P921, from a subject's time period or part-of link, and from Wikipedia categories that say a work is set in or about that period. It does not treat a genre category as an era. `publish_verified.py` is the filter the site reads: a title is kept only when it matches a vSeeBox catalog row, and only when Wikidata says it is a film, television series, or miniseries. Empty eras and countries are dropped. `add_verified_awards.py` merges winners that were checked against an official page or a press report. `npm run test:data` fails if a published title has no match or if a published era or country is empty.
 
 `build_awards.py` reads English Wikipedia ceremony pages and a few official or press pages that were checked by hand. If a year can’t be verified, it is listed under omissions and left blank. `build_graph.py` uses Wikipedia categories and Wikidata (P2408, P840, P921, P136, P495, P17, P131, P1366). A future sub-era is applied only when a category or a Wikidata year says so. Historical states become modern countries only when Wikidata says one replaced the other.
 
-`match_vsee.py` searches the catalog by IMDb id, then by title and year. It sleeps between calls. It checks award films first, then a capped history sample. When a match has a `poster`, that URL is stored with `source: "watchonvseebox"`. The title API has no backdrop field.
+`publish_verified.py` matches the catalog by IMDb id, TMDB id, or the exact title and the same year. A year that is merely close does not count. The list API only serves pages 1–1000, so the movie index is that slice of the default sort and a title search covers anything past it. A row with no catalog poster is dropped, and Wikipedia disambiguators such as “(film)” are removed from titles. When a match has a `poster`, that URL is stored with `source: "watchonvseebox"`. The title API has no backdrop field.
 
 ## Artwork
 
