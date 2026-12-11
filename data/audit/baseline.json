@@ -1,11 +1,11 @@
 {
   "note": "Floors enforced by tests/data.test.mts. A pull request that lowers one of these numbers has to change this file and show the DATA_AUDIT.md diff.",
   "awards": {
-    "films": 407,
-    "entries": 1306,
-    "winners": 354,
-    "withImdb": 407,
-    "withQid": 407
+    "films": 3446,
+    "entries": 7287,
+    "winners": 1654,
+    "withImdb": 3070,
+    "withQid": 3096
   },
   "graph": {
     "titles": 2928,
@@ -61,8 +61,8 @@
     "pirateExplorationTags": 68
   },
   "matches": {
-    "rows": 3306,
-    "onVsee": 3306
+    "rows": 4983,
+    "onVsee": 4983
   },
   "countries": {
     "titles": 3444,

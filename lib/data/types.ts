@@ -20,6 +20,8 @@ export type AwardEntry = {
   result: "winner" | "nominee" | "competition";
   source: string;
   verification: string;
+  /** on-vseebox after a catalog hit. not-on-vseebox after a search missed. unchecked until a search runs. */
+  availability: "on-vseebox" | "not-on-vseebox" | "unchecked";
 };
 
 export type AwardBody = {

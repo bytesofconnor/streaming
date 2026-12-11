@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
@@ -11,21 +12,73 @@ function personPath(): string {
   return `/person/${director.slug}`;
 }
 
-const PATHS = [
-  "/",
-  "/soccer",
-  "/history",
-  "/awards",
-  "/awards/oscars-2027",
-  "/world",
-  "/live",
-  "/directors",
-  "/film/coda-2021",
-  "/film/the-hand-of-god-2021",
-  "/show/the-boys-2019",
-  "/new",
-  personPath(),
-];
+function readJson(rel: string) {
+  return JSON.parse(readFileSync(rel, "utf8"));
+}
+
+function appRoutes(dir = "app", prefix = ""): string[] {
+  const routes: string[] = [];
+  for (const name of readdirSync(dir)) {
+    const full = path.join(dir, name);
+    if (statSync(full).isDirectory()) {
+      const segment = name.startsWith("(") && name.endsWith(")") ? "" : `/${name}`;
+      routes.push(...appRoutes(full, `${prefix}${segment}`));
+      continue;
+    }
+    if (name === "page.tsx") routes.push(prefix || "/");
+  }
+  return routes;
+}
+
+function samplePaths(): string[] {
+  const graph = readJson("data/graph/graph.json") as {
+    eras: { id: string }[];
+    eraTags: { eraId: string }[];
+    places: { id: string; level: string }[];
+    geoTags: { placeId: string }[];
+  };
+  const era = graph.eras.find((item) => graph.eraTags.some((tag) => tag.eraId === item.id));
+  const place = graph.places.find((item) => item.level === "country" && graph.geoTags.some((tag) => tag.placeId === item.id));
+  const match = (readJson("data/catalog/matches.json") as { matches: { onVsee?: boolean; type?: string; slug?: string }[] }).matches.find(
+    (row) => row.onVsee && (row.type === "movie" || row.type === "show") && row.slug,
+  );
+  if (!era || !place || !match?.type || !match.slug) throw new Error("the catalog has no era, country, or title to scan");
+  return [
+    "/",
+    "/soccer",
+    "/history",
+    `/history/${era.id}`,
+    "/awards",
+    "/awards/oscars-2027",
+    "/world",
+    `/world/${encodeURIComponent(place.id)}`,
+    "/live",
+    "/directors",
+    "/movies",
+    "/shows",
+    "/sports",
+    "/ask",
+    "/new",
+    "/film/coda-2021",
+    "/film/the-hand-of-god-2021",
+    "/show/the-boys-2019",
+    `/title/${match.type}/${match.slug}`,
+    personPath(),
+  ];
+}
+
+const PATHS = samplePaths();
+
+test("the accessibility scan visits every route", () => {
+  for (const route of appRoutes()) {
+    const pattern = new RegExp(`^${route.replace(/\[[^\]]+\]/g, "[^/]+")}$`);
+    assertCovered(route, PATHS.some((sample) => pattern.test(sample)));
+  }
+});
+
+function assertCovered(route: string, covered: boolean) {
+  if (!covered) throw new Error(`${route} is not in the accessibility scan`);
+}
 
 test("home and soccer leave the skeleton with matches or an explicit state", async ({ page }) => {
   test.setTimeout(45_000);

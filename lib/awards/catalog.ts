@@ -10,7 +10,9 @@ export function onBoxAwards(): ListedAward[] {
   const doc = getAwards();
   const films = new Map(doc.films.map((film) => [film.id, film]));
   const regions = new Map(doc.bodies.map((body) => [body.id, body.region]));
-  const verified = doc.entries.filter((entry) => onVseeMatch(filmMatch(entry.filmId))) as PresentEntry[];
+  const verified = doc.entries.filter(
+    (entry) => entry.availability === "on-vseebox" && onVseeMatch(filmMatch(entry.filmId)),
+  ) as PresentEntry[];
   const cannesWins = new Set(verified.filter((entry) => entry.bodyId === "cannes" && entry.result === "winner").map((entry) => entry.filmId));
   const oscarNoms = new Set(verified.filter((entry) => entry.bodyId === "oscars" && entry.result === "nominee").map((entry) => entry.filmId));
   const both = new Set([...cannesWins].filter((id) => oscarNoms.has(id)));

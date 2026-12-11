@@ -174,7 +174,7 @@ Captured 2026-12-11. Refresh with `npm run refresh:synopses`.
 
 ## Wikidata and festival pass
 
-These are the counts after filling thin eras from Wikidata, dropping the pirate-genre mapping, and adding festival winners that an official page or a press report named. The sections further down are the earlier snapshot.
+These are the counts after filling thin eras from Wikidata, dropping the pirate-genre mapping, and adding festival winners that an official page or a press report named. The award rows in this table are that pass. The 2011–2026 section below replaces them: 3,446 films and 7,287 entries.
 
 | | Before | After |
 | --- | ---: | ---: |
@@ -250,134 +250,377 @@ Channel numbers exist. `/live/now` returns `channel.number`. The first row in th
 
 `/meta` said the catalog was updated 2026-12-10 15:12 and the live guide 2026-12-10 15:15. The sports feed still has no soccer leagues and no scores. Title payloads have a `poster` field and no backdrop field.
 
-## Awards, 2022–2026
+## Awards, 2011–2026
 
-These counts are from before the festival pass above.
+Counted on 2026-12-11 from `data/awards/awards.json` after every entry was stamped with `availability`. A title is on vSeeBox only when `availability` is `on-vseebox`, which means a watchonvseebox search hit. `not-on-vseebox` means the search ran and missed. The awards pages and the home awards row list on-vseebox titles only. The full lineup stays in the file.
 
-730 films, 1,819 entries (488 winners, 1,123 nominees, 208 competition rows). 625 films have a Wikidata id. 621 have an IMDb id.
+The previous file covered 2022–2026, so every 2011–2021 before-count is 0. “On-box titles” is unique films that year, not prize rows. A film that wins two prizes counts once.
 
-Every winner film was searched on vSeeBox. “On vSeeBox” is a match by IMDb id, or by normalized title and year within one year. The percent is unique films that year, not prize rows. A shared prize (two Grand Prix winners) raises the found count above the slot count.
+| | Before | After |
+| --- | ---: | ---: |
+| Films | 746 | 3446 |
+| Entries | 1849 | 7287 |
+| Winner rows | 518 | 1654 |
+| Nominee rows | 1123 | 3524 |
+| Competition rows | 208 | 2109 |
+| Films with an IMDb id | 623 | 3070 |
+| Films with a Wikidata id | 627 | 3096 |
+| Unique on-box titles | 545 | 2197 |
+| On-box entry rows | 1556 | 5512 |
 
-Expected slots, when the ceremony has a stable set:
+Two later years are lower because a previous title-only catalog hit did not survive a resolved film. Galway 2025 *Christy* and Mar del Plata 2023 *Motherland* stay in the lineup as `not-on-vseebox`, and the awards pages do not list them. The 2022 Sundance lineup name Sirens matched a show, so that row is `not-on-vseebox` as well. Other year-to-year film-id dips are the same movie resolved from two unresolved ids onto one Wikidata id.
 
-| Body | Slots | What that means |
-| --- | ---: | --- |
-| Oscars | 11 | Picture, directing, four acting, two screenplays, international, animated, documentary |
-| Globes | 12 | Two main pictures, animated, non-English, director, screenplay, four lead acting, two supporting. Documentary is not collected. |
-| BAFTA | 11 | Film, director, four acting, two screenplays, not-in-English, animated, documentary |
-| Cannes | 8 | Palme, Grand Prix, Jury Prize, director, actor, actress, screenplay, Caméra d’Or. Ties add extra rows. |
-| Venice | 6 | Golden Lion, Grand Jury, Silver Lion, both Volpi Cups, screenplay |
-| Sundance | 12 | Jury, audience, and directing across four programs |
-| Berlin | 7 | Golden Bear, two jury prizes, director, leading, supporting, screenplay |
-| Asian Film Awards, Golden Horse, Ariel | 5 | The five film prizes named in the brief |
-| Tokyo, Platino | 4 | |
-| Guadalajara, Morelia | 2 | |
-| Mar del Plata | 1 | Golden Ástor |
+### On-box titles, winners, nominees, and competition
 
-Busan, FENAVID, Galway, and Dublin do not have a fixed slot count. Their pages name a varying number of films.
-
-### Winners found, and how many of those films are on vSeeBox
-
-| Festival | Year | Found | Expected | Films | On vSeeBox | % of films |
+| Body | Year | Winners | Nominees | Competition | On-box before | On-box after |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Oscars | 2022 | 11 | 11 | 8 | 8 | 100 |
-| Oscars | 2023 | 11 | 11 | 6 | 6 | 100 |
-| Oscars | 2024 | 11 | 11 | 8 | 8 | 100 |
-| Oscars | 2025 | 11 | 11 | 8 | 8 | 100 |
-| Oscars | 2026 | 11 | 11 | 7 | 7 | 100 |
-| Globes | 2022 | 11 | 12 | 7 | 7 | 100 |
-| Globes | 2023 | 12 | 12 | 8 | 8 | 100 |
-| Globes | 2024 | 12 | 12 | 6 | 6 | 100 |
-| Globes | 2025 | 12 | 12 | 8 | 8 | 100 |
-| Globes | 2026 | 12 | 12 | 7 | 7 | 100 |
-| BAFTA | 2022 | 11 | 11 | 9 | 9 | 100 |
-| BAFTA | 2023 | 11 | 11 | 6 | 6 | 100 |
-| BAFTA | 2024 | 11 | 11 | 8 | 8 | 100 |
-| BAFTA | 2025 | 11 | 11 | 7 | 6 | 85.7 |
-| BAFTA | 2026 | 11 | 11 | 7 | 7 | 100 |
-| Cannes | 2022 | 10 | 8 | 10 | 10 | 100 |
-| Cannes | 2023 | 8 | 8 | 8 | 8 | 100 |
-| Cannes | 2024 | 8 | 8 | 7 | 7 | 100 |
-| Cannes | 2025 | 9 | 8 | 9 | 8 | 88.9 |
-| Cannes | 2026 | 9 | 8 | 9 | 2 | 22.2 |
-| Venice | 2022 | 6 | 6 | 5 | 4 | 80 |
-| Venice | 2023 | 6 | 6 | 6 | 6 | 100 |
-| Venice | 2024 | 6 | 6 | 6 | 6 | 100 |
-| Venice | 2025 | 6 | 6 | 6 | 5 | 83.3 |
-| Venice | 2026 | 6 | 6 | 5 | 2 | 40 |
-| Sundance | 2022 | 12 | 12 | 12 | 10 | 83.3 |
-| Sundance | 2023 | 12 | 12 | 12 | 9 | 75 |
-| Sundance | 2024 | 12 | 12 | 10 | 8 | 80 |
-| Sundance | 2025 | 8 | 12 | 8 | 8 | 100 |
-| Sundance | 2026 | 12 | 12 | 10 | 2 | 20 |
-| Berlin | 2022 | 7 | 7 | 6 | 4 | 66.7 |
-| Berlin | 2023 | 7 | 7 | 7 | 6 | 85.7 |
-| Berlin | 2024 | 7 | 7 | 7 | 7 | 100 |
-| Berlin | 2025 | 7 | 7 | 7 | 6 | 85.7 |
-| Berlin | 2026 | 7 | 7 | 6 | 4 | 66.7 |
-| Asian Film Awards | 2022 | 0 | 5 | 0 | 0 | — |
-| Asian Film Awards | 2023 | 0 | 5 | 0 | 0 | — |
-| Asian Film Awards | 2024 | 5 | 5 | 5 | 4 | 80 |
-| Asian Film Awards | 2025 | 5 | 5 | 5 | 4 | 80 |
-| Asian Film Awards | 2026 | 0 | 5 | 0 | 0 | — |
-| Golden Horse | 2022 | 5 | 5 | 4 | 1 | 25 |
-| Golden Horse | 2023 | 5 | 5 | 5 | 2 | 40 |
-| Golden Horse | 2024 | 5 | 5 | 4 | 4 | 100 |
-| Golden Horse | 2025 | 5 | 5 | 4 | 1 | 25 |
-| Golden Horse | 2026 | 5 | 5 | 3 | 1 | 33.3 |
-| Busan | 2022 | 5 | — | 5 | 0 | 0 |
-| Busan | 2023 | 6 | — | 6 | 2 | 33.3 |
-| Busan | 2024 | 4 | — | 4 | 1 | 25 |
-| Busan | 2025 | 1 | — | 1 | 0 | 0 |
-| Busan | 2026 | 2 | — | 2 | 0 | 0 |
-| Tokyo | 2022 | 1 | 4 | 1 | 0 | 0 |
-| Tokyo | 2023 | 4 | 4 | 4 | 2 | 50 |
-| Tokyo | 2024 | 4 | 4 | 2 | 2 | 100 |
-| Tokyo | 2025 | 1 | 4 | 1 | 1 | 100 |
-| Tokyo | 2026 | 1 | 4 | 1 | 0 | 0 |
-| Ariel | 2022 | 0 | 5 | 0 | 0 | — |
-| Ariel | 2023 | 5 | 5 | 4 | 3 | 75 |
-| Ariel | 2024 | 5 | 5 | 3 | 1 | 33.3 |
-| Ariel | 2025 | 5 | 5 | 3 | 3 | 100 |
-| Ariel | 2026 | 6 | 5 | 4 | 2 | 50 |
-| Guadalajara | 2022 | 0 | 2 | 0 | 0 | — |
-| Guadalajara | 2023 | 2 | 2 | 2 | 1 | 50 |
-| Guadalajara | 2024 | 1 | 2 | 1 | 0 | 0 |
-| Guadalajara | 2025 | 1 | 2 | 1 | 1 | 100 |
-| Guadalajara | 2026 | 1 | 2 | 1 | 0 | 0 |
-| Morelia | 2022 | 0 | 2 | 0 | 0 | — |
-| Morelia | 2023 | 0 | 2 | 0 | 0 | — |
-| Morelia | 2024 | 2 | 2 | 2 | 1 | 50 |
-| Morelia | 2025 | 2 | 2 | 2 | 0 | 0 |
-| Morelia | 2026 | 1 | 2 | 1 | 0 | 0 |
-| Platino | 2022 | 4 | 4 | 2 | 2 | 100 |
-| Platino | 2023 | 4 | 4 | 3 | 2 | 66.7 |
-| Platino | 2024 | 4 | 4 | 2 | 2 | 100 |
-| Platino | 2025 | 4 | 4 | 2 | 2 | 100 |
-| Platino | 2026 | 4 | 4 | 2 | 2 | 100 |
-| Mar del Plata | 2022 | 1 | 1 | 1 | 1 | 100 |
-| Mar del Plata | 2023 | 1 | 1 | 1 | 1 | 100 |
-| Mar del Plata | 2024 | 1 | 1 | 1 | 1 | 100 |
-| Mar del Plata | 2025 | 1 | 1 | 1 | 1 | 100 |
-| Mar del Plata | 2026 | 0 | 1 | 0 | 0 | — |
-| FENAVID | 2026 | 6 | — | 5 | 0 | 0 |
-| IFTA | 2022 | 1 | 5 | 1 | 0 | 0 |
-| IFTA | 2023 | 5 | 5 | 5 | 4 | 80 |
-| IFTA | 2024 | 5 | 5 | 3 | 3 | 100 |
-| IFTA | 2025 | 5 | 5 | 3 | 3 | 100 |
-| IFTA | 2026 | 5 | 5 | 3 | 3 | 100 |
-| Galway | 2022 | 1 | — | 1 | 1 | 100 |
-| Galway | 2023 | 1 | — | 1 | 1 | 100 |
-| Galway | 2024 | 2 | — | 2 | 2 | 100 |
-| Galway | 2025 | 1 | — | 1 | 1 | 100 |
-| Dublin | 2023 | 1 | — | 1 | 1 | 100 |
-| Dublin | 2025 | 2 | — | 2 | 1 | 50 |
+| Academy Awards | 2011 | 11 | 46 | 0 | 0 | 24 |
+| Academy Awards | 2012 | 11 | 47 | 0 | 0 | 31 |
+| Academy Awards | 2013 | 11 | 49 | 0 | 0 | 27 |
+| Academy Awards | 2014 | 11 | 48 | 0 | 0 | 24 |
+| Academy Awards | 2015 | 11 | 47 | 0 | 0 | 30 |
+| Academy Awards | 2016 | 11 | 47 | 0 | 0 | 33 |
+| Academy Awards | 2017 | 11 | 48 | 0 | 0 | 30 |
+| Academy Awards | 2018 | 11 | 47 | 0 | 0 | 30 |
+| Academy Awards | 2019 | 11 | 47 | 0 | 0 | 28 |
+| Academy Awards | 2020 | 11 | 47 | 0 | 0 | 29 |
+| Academy Awards | 2021 | 11 | 46 | 0 | 0 | 29 |
+| Academy Awards | 2022 | 11 | 48 | 0 | 28 | 28 |
+| Academy Awards | 2023 | 11 | 47 | 0 | 32 | 32 |
+| Academy Awards | 2024 | 11 | 49 | 0 | 27 | 27 |
+| Academy Awards | 2025 | 11 | 49 | 0 | 25 | 25 |
+| Academy Awards | 2026 | 11 | 47 | 0 | 27 | 27 |
+| Golden Globe Awards | 2011 | 12 | 46 | 0 | 0 | 30 |
+| Golden Globe Awards | 2012 | 12 | 47 | 0 | 0 | 33 |
+| Golden Globe Awards | 2013 | 12 | 47 | 0 | 0 | 32 |
+| Golden Globe Awards | 2014 | 12 | 46 | 0 | 0 | 28 |
+| Golden Globe Awards | 2015 | 12 | 48 | 0 | 0 | 32 |
+| Golden Globe Awards | 2016 | 12 | 46 | 0 | 0 | 37 |
+| Golden Globe Awards | 2017 | 12 | 48 | 0 | 0 | 32 |
+| Golden Globe Awards | 2018 | 12 | 48 | 0 | 0 | 31 |
+| Golden Globe Awards | 2019 | 12 | 47 | 0 | 0 | 31 |
+| Golden Globe Awards | 2020 | 12 | 47 | 0 | 0 | 32 |
+| Golden Globe Awards | 2021 | 12 | 48 | 0 | 0 | 34 |
+| Golden Globe Awards | 2022 | 12 | 47 | 0 | 26 | 30 |
+| Golden Globe Awards | 2023 | 12 | 47 | 0 | 34 | 34 |
+| Golden Globe Awards | 2024 | 12 | 59 | 0 | 31 | 31 |
+| Golden Globe Awards | 2025 | 12 | 59 | 0 | 38 | 38 |
+| Golden Globe Awards | 2026 | 12 | 58 | 0 | 33 | 33 |
+| BAFTA Film Awards | 2011 | 9 | 33 | 0 | 0 | 18 |
+| BAFTA Film Awards | 2012 | 10 | 35 | 0 | 0 | 25 |
+| BAFTA Film Awards | 2013 | 10 | 38 | 0 | 0 | 25 |
+| BAFTA Film Awards | 2014 | 10 | 38 | 0 | 0 | 23 |
+| BAFTA Film Awards | 2015 | 10 | 37 | 0 | 0 | 27 |
+| BAFTA Film Awards | 2016 | 10 | 38 | 0 | 0 | 28 |
+| BAFTA Film Awards | 2017 | 10 | 39 | 0 | 0 | 28 |
+| BAFTA Film Awards | 2018 | 10 | 37 | 0 | 0 | 28 |
+| BAFTA Film Awards | 2019 | 10 | 37 | 0 | 0 | 26 |
+| BAFTA Film Awards | 2020 | 10 | 38 | 0 | 0 | 28 |
+| BAFTA Film Awards | 2021 | 11 | 47 | 0 | 0 | 33 |
+| BAFTA Film Awards | 2022 | 11 | 47 | 0 | 33 | 33 |
+| BAFTA Film Awards | 2023 | 11 | 47 | 0 | 31 | 31 |
+| BAFTA Film Awards | 2024 | 11 | 48 | 0 | 25 | 25 |
+| BAFTA Film Awards | 2025 | 11 | 47 | 0 | 29 | 29 |
+| BAFTA Film Awards | 2026 | 11 | 46 | 0 | 25 | 25 |
+| Cannes Film Festival | 2011 | 9 | 0 | 41 | 0 | 24 |
+| Cannes Film Festival | 2012 | 8 | 0 | 42 | 0 | 25 |
+| Cannes Film Festival | 2013 | 8 | 0 | 38 | 0 | 26 |
+| Cannes Film Festival | 2014 | 9 | 0 | 38 | 0 | 25 |
+| Cannes Film Festival | 2015 | 9 | 0 | 38 | 0 | 22 |
+| Cannes Film Festival | 2016 | 9 | 0 | 39 | 0 | 30 |
+| Cannes Film Festival | 2017 | 9 | 0 | 37 | 0 | 25 |
+| Cannes Film Festival | 2018 | 9 | 0 | 39 | 0 | 23 |
+| Cannes Film Festival | 2019 | 9 | 0 | 39 | 0 | 26 |
+| Cannes Film Festival | 2020 | 0 | 0 | 0 | 0 | 0 |
+| Cannes Film Festival | 2021 | 10 | 0 | 44 | 0 | 32 |
+| Cannes Film Festival | 2022 | 10 | 0 | 41 | 10 | 37 |
+| Cannes Film Festival | 2023 | 8 | 0 | 41 | 19 | 34 |
+| Cannes Film Festival | 2024 | 8 | 0 | 40 | 23 | 39 |
+| Cannes Film Festival | 2025 | 9 | 0 | 42 | 21 | 38 |
+| Cannes Film Festival | 2026 | 9 | 0 | 41 | 9 | 13 |
+| Venice Film Festival | 2011 | 6 | 0 | 23 | 0 | 15 |
+| Venice Film Festival | 2012 | 6 | 0 | 18 | 0 | 9 |
+| Venice Film Festival | 2013 | 7 | 0 | 20 | 0 | 11 |
+| Venice Film Festival | 2014 | 7 | 0 | 20 | 0 | 9 |
+| Venice Film Festival | 2015 | 7 | 0 | 21 | 0 | 15 |
+| Venice Film Festival | 2016 | 8 | 0 | 20 | 0 | 12 |
+| Venice Film Festival | 2017 | 7 | 0 | 21 | 0 | 16 |
+| Venice Film Festival | 2018 | 7 | 0 | 21 | 0 | 19 |
+| Venice Film Festival | 2019 | 7 | 0 | 21 | 0 | 14 |
+| Venice Film Festival | 2020 | 7 | 0 | 18 | 0 | 11 |
+| Venice Film Festival | 2021 | 7 | 0 | 21 | 0 | 18 |
+| Venice Film Festival | 2022 | 7 | 0 | 23 | 16 | 16 |
+| Venice Film Festival | 2023 | 7 | 0 | 23 | 6 | 20 |
+| Venice Film Festival | 2024 | 7 | 0 | 21 | 6 | 19 |
+| Venice Film Festival | 2025 | 7 | 0 | 21 | 5 | 19 |
+| Venice Film Festival | 2026 | 7 | 0 | 21 | 2 | 3 |
+| Sundance Film Festival | 2011 | 12 | 0 | 58 | 0 | 29 |
+| Sundance Film Festival | 2012 | 12 | 0 | 0 | 0 | 7 |
+| Sundance Film Festival | 2013 | 12 | 0 | 0 | 0 | 4 |
+| Sundance Film Festival | 2014 | 12 | 0 | 56 | 0 | 34 |
+| Sundance Film Festival | 2015 | 12 | 0 | 56 | 0 | 44 |
+| Sundance Film Festival | 2016 | 12 | 0 | 55 | 0 | 36 |
+| Sundance Film Festival | 2017 | 12 | 0 | 56 | 0 | 38 |
+| Sundance Film Festival | 2018 | 12 | 0 | 56 | 0 | 43 |
+| Sundance Film Festival | 2019 | 4 | 0 | 56 | 0 | 43 |
+| Sundance Film Festival | 2020 | 12 | 0 | 56 | 0 | 42 |
+| Sundance Film Festival | 2021 | 12 | 0 | 39 | 0 | 31 |
+| Sundance Film Festival | 2022 | 12 | 0 | 40 | 10 | 30 |
+| Sundance Film Festival | 2023 | 12 | 0 | 48 | 9 | 34 |
+| Sundance Film Festival | 2024 | 12 | 0 | 40 | 8 | 33 |
+| Sundance Film Festival | 2025 | 12 | 0 | 40 | 8 | 29 |
+| Sundance Film Festival | 2026 | 12 | 0 | 40 | 2 | 17 |
+| Berlin International Film Festival | 2011 | 7 | 0 | 16 | 0 | 5 |
+| Berlin International Film Festival | 2012 | 7 | 0 | 18 | 0 | 7 |
+| Berlin International Film Festival | 2013 | 7 | 0 | 19 | 0 | 9 |
+| Berlin International Film Festival | 2014 | 7 | 0 | 20 | 0 | 8 |
+| Berlin International Film Festival | 2015 | 8 | 0 | 19 | 0 | 12 |
+| Berlin International Film Festival | 2016 | 6 | 0 | 18 | 0 | 8 |
+| Berlin International Film Festival | 2017 | 7 | 0 | 18 | 0 | 9 |
+| Berlin International Film Festival | 2018 | 7 | 0 | 19 | 0 | 14 |
+| Berlin International Film Festival | 2019 | 7 | 0 | 16 | 0 | 11 |
+| Berlin International Film Festival | 2020 | 6 | 0 | 18 | 0 | 9 |
+| Berlin International Film Festival | 2021 | 7 | 0 | 15 | 0 | 8 |
+| Berlin International Film Festival | 2022 | 7 | 0 | 18 | 12 | 11 |
+| Berlin International Film Festival | 2023 | 7 | 0 | 19 | 16 | 16 |
+| Berlin International Film Festival | 2024 | 7 | 0 | 20 | 17 | 17 |
+| Berlin International Film Festival | 2025 | 7 | 0 | 19 | 16 | 16 |
+| Berlin International Film Festival | 2026 | 7 | 0 | 22 | 11 | 11 |
+| Asian Film Awards | 2011 | 5 | 22 | 0 | 0 | 8 |
+| Asian Film Awards | 2012 | 5 | 22 | 0 | 0 | 7 |
+| Asian Film Awards | 2013 | 5 | 20 | 0 | 0 | 8 |
+| Asian Film Awards | 2014 | 5 | 21 | 0 | 0 | 7 |
+| Asian Film Awards | 2015 | 5 | 24 | 0 | 0 | 9 |
+| Asian Film Awards | 2016 | 5 | 21 | 0 | 0 | 12 |
+| Asian Film Awards | 2017 | 5 | 20 | 0 | 0 | 10 |
+| Asian Film Awards | 2018 | 5 | 21 | 0 | 0 | 11 |
+| Asian Film Awards | 2019 | 5 | 20 | 0 | 0 | 8 |
+| Asian Film Awards | 2020 | 7 | 22 | 0 | 0 | 8 |
+| Asian Film Awards | 2021 | 5 | 19 | 0 | 0 | 6 |
+| Asian Film Awards | 2022 | 0 | 0 | 0 | 0 | 0 |
+| Asian Film Awards | 2023 | 5 | 21 | 0 | 3 | 11 |
+| Asian Film Awards | 2024 | 5 | 20 | 0 | 10 | 10 |
+| Asian Film Awards | 2025 | 5 | 20 | 0 | 11 | 11 |
+| Asian Film Awards | 2026 | 0 | 0 | 0 | 0 | 0 |
+| Golden Horse Awards | 2011 | 4 | 13 | 0 | 0 | 4 |
+| Golden Horse Awards | 2012 | 4 | 16 | 0 | 0 | 2 |
+| Golden Horse Awards | 2013 | 5 | 20 | 0 | 0 | 7 |
+| Golden Horse Awards | 2014 | 5 | 20 | 0 | 0 | 6 |
+| Golden Horse Awards | 2015 | 5 | 20 | 0 | 0 | 8 |
+| Golden Horse Awards | 2016 | 5 | 19 | 0 | 0 | 6 |
+| Golden Horse Awards | 2017 | 5 | 20 | 0 | 0 | 5 |
+| Golden Horse Awards | 2018 | 5 | 20 | 0 | 0 | 9 |
+| Golden Horse Awards | 2019 | 5 | 18 | 0 | 0 | 2 |
+| Golden Horse Awards | 2020 | 5 | 20 | 0 | 0 | 2 |
+| Golden Horse Awards | 2021 | 5 | 18 | 0 | 0 | 3 |
+| Golden Horse Awards | 2022 | 5 | 20 | 0 | 4 | 4 |
+| Golden Horse Awards | 2023 | 5 | 19 | 0 | 6 | 6 |
+| Golden Horse Awards | 2024 | 5 | 20 | 0 | 8 | 8 |
+| Golden Horse Awards | 2025 | 5 | 20 | 0 | 4 | 4 |
+| Golden Horse Awards | 2026 | 5 | 20 | 0 | 3 | 3 |
+| Busan International Film Festival | 2011 | 2 | 0 | 13 | 0 | 0 |
+| Busan International Film Festival | 2012 | 2 | 0 | 10 | 0 | 0 |
+| Busan International Film Festival | 2013 | 2 | 0 | 12 | 0 | 2 |
+| Busan International Film Festival | 2014 | 1 | 0 | 12 | 0 | 1 |
+| Busan International Film Festival | 2015 | 2 | 0 | 8 | 0 | 0 |
+| Busan International Film Festival | 2016 | 2 | 0 | 11 | 0 | 3 |
+| Busan International Film Festival | 2017 | 4 | 0 | 10 | 0 | 3 |
+| Busan International Film Festival | 2018 | 4 | 0 | 10 | 0 | 5 |
+| Busan International Film Festival | 2019 | 4 | 0 | 14 | 0 | 2 |
+| Busan International Film Festival | 2020 | 4 | 0 | 10 | 0 | 0 |
+| Busan International Film Festival | 2021 | 5 | 0 | 11 | 0 | 3 |
+| Busan International Film Festival | 2022 | 5 | 0 | 18 | 0 | 3 |
+| Busan International Film Festival | 2023 | 6 | 0 | 10 | 2 | 4 |
+| Busan International Film Festival | 2024 | 4 | 0 | 10 | 1 | 1 |
+| Busan International Film Festival | 2025 | 2 | 0 | 14 | 0 | 5 |
+| Busan International Film Festival | 2026 | 2 | 0 | 13 | 0 | 0 |
+| Tokyo International Film Festival | 2011 | 4 | 0 | 0 | 0 | 3 |
+| Tokyo International Film Festival | 2012 | 4 | 0 | 0 | 0 | 0 |
+| Tokyo International Film Festival | 2013 | 4 | 0 | 0 | 0 | 1 |
+| Tokyo International Film Festival | 2014 | 4 | 0 | 0 | 0 | 2 |
+| Tokyo International Film Festival | 2015 | 4 | 0 | 0 | 0 | 1 |
+| Tokyo International Film Festival | 2016 | 4 | 0 | 0 | 0 | 1 |
+| Tokyo International Film Festival | 2017 | 4 | 0 | 0 | 0 | 2 |
+| Tokyo International Film Festival | 2018 | 4 | 0 | 0 | 0 | 1 |
+| Tokyo International Film Festival | 2019 | 4 | 0 | 0 | 0 | 1 |
+| Tokyo International Film Festival | 2020 | 0 | 0 | 0 | 0 | 0 |
+| Tokyo International Film Festival | 2021 | 4 | 0 | 0 | 0 | 0 |
+| Tokyo International Film Festival | 2022 | 4 | 0 | 0 | 0 | 1 |
+| Tokyo International Film Festival | 2023 | 4 | 0 | 0 | 2 | 2 |
+| Tokyo International Film Festival | 2024 | 4 | 0 | 0 | 2 | 2 |
+| Tokyo International Film Festival | 2025 | 5 | 0 | 0 | 1 | 2 |
+| Tokyo International Film Festival | 2026 | 4 | 0 | 0 | 0 | 0 |
+| Ariel Awards | 2011 | 0 | 0 | 0 | 0 | 0 |
+| Ariel Awards | 2012 | 0 | 0 | 0 | 0 | 0 |
+| Ariel Awards | 2013 | 5 | 14 | 0 | 0 | 1 |
+| Ariel Awards | 2014 | 5 | 20 | 0 | 0 | 3 |
+| Ariel Awards | 2015 | 5 | 20 | 0 | 0 | 4 |
+| Ariel Awards | 2016 | 5 | 19 | 0 | 0 | 3 |
+| Ariel Awards | 2017 | 5 | 17 | 0 | 0 | 5 |
+| Ariel Awards | 2018 | 5 | 19 | 0 | 0 | 3 |
+| Ariel Awards | 2019 | 5 | 16 | 0 | 0 | 5 |
+| Ariel Awards | 2020 | 5 | 16 | 0 | 0 | 4 |
+| Ariel Awards | 2021 | 5 | 21 | 0 | 0 | 5 |
+| Ariel Awards | 2022 | 5 | 12 | 0 | 0 | 3 |
+| Ariel Awards | 2023 | 5 | 20 | 0 | 5 | 5 |
+| Ariel Awards | 2024 | 5 | 19 | 0 | 10 | 10 |
+| Ariel Awards | 2025 | 5 | 20 | 0 | 6 | 6 |
+| Ariel Awards | 2026 | 6 | 19 | 0 | 3 | 3 |
+| FICG Guadalajara | 2011 | 2 | 0 | 0 | 0 | 0 |
+| FICG Guadalajara | 2012 | 2 | 0 | 0 | 0 | 0 |
+| FICG Guadalajara | 2013 | 2 | 0 | 0 | 0 | 0 |
+| FICG Guadalajara | 2014 | 2 | 0 | 0 | 0 | 0 |
+| FICG Guadalajara | 2015 | 2 | 0 | 0 | 0 | 2 |
+| FICG Guadalajara | 2016 | 2 | 0 | 0 | 0 | 1 |
+| FICG Guadalajara | 2017 | 2 | 0 | 0 | 0 | 0 |
+| FICG Guadalajara | 2018 | 2 | 0 | 0 | 0 | 0 |
+| FICG Guadalajara | 2019 | 2 | 0 | 0 | 0 | 1 |
+| FICG Guadalajara | 2020 | 2 | 0 | 0 | 0 | 0 |
+| FICG Guadalajara | 2021 | 2 | 0 | 0 | 0 | 0 |
+| FICG Guadalajara | 2022 | 2 | 0 | 0 | 1 | 1 |
+| FICG Guadalajara | 2023 | 2 | 0 | 0 | 1 | 1 |
+| FICG Guadalajara | 2024 | 2 | 0 | 0 | 0 | 1 |
+| FICG Guadalajara | 2025 | 1 | 0 | 0 | 1 | 1 |
+| FICG Guadalajara | 2026 | 1 | 0 | 0 | 0 | 0 |
+| Morelia International Film Festival | 2011 | 1 | 0 | 0 | 0 | 0 |
+| Morelia International Film Festival | 2012 | 1 | 0 | 0 | 0 | 0 |
+| Morelia International Film Festival | 2013 | 1 | 0 | 0 | 0 | 0 |
+| Morelia International Film Festival | 2014 | 1 | 0 | 0 | 0 | 1 |
+| Morelia International Film Festival | 2015 | 1 | 0 | 0 | 0 | 0 |
+| Morelia International Film Festival | 2016 | 1 | 0 | 0 | 0 | 0 |
+| Morelia International Film Festival | 2017 | 1 | 0 | 0 | 0 | 0 |
+| Morelia International Film Festival | 2018 | 1 | 0 | 0 | 0 | 1 |
+| Morelia International Film Festival | 2019 | 1 | 0 | 0 | 0 | 1 |
+| Morelia International Film Festival | 2020 | 1 | 0 | 0 | 0 | 1 |
+| Morelia International Film Festival | 2021 | 1 | 0 | 0 | 0 | 0 |
+| Morelia International Film Festival | 2022 | 2 | 0 | 0 | 0 | 1 |
+| Morelia International Film Festival | 2023 | 2 | 0 | 0 | 2 | 2 |
+| Morelia International Film Festival | 2024 | 2 | 0 | 0 | 1 | 1 |
+| Morelia International Film Festival | 2025 | 2 | 0 | 0 | 0 | 0 |
+| Morelia International Film Festival | 2026 | 1 | 0 | 0 | 0 | 0 |
+| Platino Awards | 2011 | 0 | 0 | 0 | 0 | 0 |
+| Platino Awards | 2012 | 0 | 0 | 0 | 0 | 0 |
+| Platino Awards | 2013 | 0 | 0 | 0 | 0 | 0 |
+| Platino Awards | 2014 | 4 | 18 | 0 | 0 | 7 |
+| Platino Awards | 2015 | 4 | 17 | 0 | 0 | 5 |
+| Platino Awards | 2016 | 4 | 15 | 0 | 0 | 8 |
+| Platino Awards | 2017 | 4 | 16 | 0 | 0 | 8 |
+| Platino Awards | 2018 | 4 | 16 | 0 | 0 | 6 |
+| Platino Awards | 2019 | 4 | 11 | 0 | 0 | 8 |
+| Platino Awards | 2020 | 4 | 12 | 0 | 0 | 7 |
+| Platino Awards | 2021 | 4 | 12 | 0 | 0 | 5 |
+| Platino Awards | 2022 | 4 | 12 | 0 | 8 | 8 |
+| Platino Awards | 2023 | 4 | 12 | 0 | 8 | 8 |
+| Platino Awards | 2024 | 4 | 14 | 0 | 9 | 9 |
+| Platino Awards | 2025 | 4 | 13 | 0 | 9 | 9 |
+| Platino Awards | 2026 | 4 | 12 | 0 | 7 | 7 |
+| Mar del Plata Film Festival | 2011 | 1 | 0 | 0 | 0 | 0 |
+| Mar del Plata Film Festival | 2012 | 1 | 0 | 0 | 0 | 1 |
+| Mar del Plata Film Festival | 2013 | 1 | 0 | 0 | 0 | 1 |
+| Mar del Plata Film Festival | 2014 | 1 | 0 | 0 | 0 | 0 |
+| Mar del Plata Film Festival | 2015 | 1 | 0 | 0 | 0 | 1 |
+| Mar del Plata Film Festival | 2016 | 1 | 0 | 0 | 0 | 0 |
+| Mar del Plata Film Festival | 2017 | 1 | 0 | 0 | 0 | 0 |
+| Mar del Plata Film Festival | 2018 | 1 | 0 | 0 | 0 | 0 |
+| Mar del Plata Film Festival | 2019 | 1 | 0 | 0 | 0 | 1 |
+| Mar del Plata Film Festival | 2020 | 1 | 0 | 0 | 0 | 0 |
+| Mar del Plata Film Festival | 2021 | 1 | 0 | 0 | 0 | 1 |
+| Mar del Plata Film Festival | 2022 | 1 | 0 | 0 | 1 | 1 |
+| Mar del Plata Film Festival | 2023 | 1 | 0 | 0 | 1 | 0 |
+| Mar del Plata Film Festival | 2024 | 1 | 0 | 0 | 1 | 1 |
+| Mar del Plata Film Festival | 2025 | 1 | 0 | 0 | 1 | 1 |
+| Mar del Plata Film Festival | 2026 | 1 | 0 | 0 | 0 | 0 |
+| FENAVID | 2011 | 0 | 0 | 0 | 0 | 0 |
+| FENAVID | 2012 | 0 | 0 | 0 | 0 | 0 |
+| FENAVID | 2013 | 0 | 0 | 0 | 0 | 0 |
+| FENAVID | 2014 | 0 | 0 | 0 | 0 | 0 |
+| FENAVID | 2015 | 0 | 0 | 0 | 0 | 0 |
+| FENAVID | 2016 | 0 | 0 | 0 | 0 | 0 |
+| FENAVID | 2017 | 0 | 0 | 0 | 0 | 0 |
+| FENAVID | 2018 | 0 | 0 | 0 | 0 | 0 |
+| FENAVID | 2019 | 0 | 0 | 0 | 0 | 0 |
+| FENAVID | 2020 | 0 | 0 | 0 | 0 | 0 |
+| FENAVID | 2021 | 0 | 0 | 0 | 0 | 0 |
+| FENAVID | 2022 | 1 | 0 | 0 | 0 | 0 |
+| FENAVID | 2023 | 6 | 0 | 0 | 0 | 0 |
+| FENAVID | 2024 | 4 | 0 | 0 | 0 | 0 |
+| FENAVID | 2025 | 2 | 0 | 0 | 0 | 0 |
+| FENAVID | 2026 | 6 | 0 | 0 | 0 | 0 |
+| IFTA Film & Drama Awards | 2011 | 4 | 13 | 0 | 0 | 6 |
+| IFTA Film & Drama Awards | 2012 | 5 | 15 | 0 | 0 | 6 |
+| IFTA Film & Drama Awards | 2013 | 5 | 16 | 0 | 0 | 5 |
+| IFTA Film & Drama Awards | 2014 | 5 | 16 | 0 | 0 | 3 |
+| IFTA Film & Drama Awards | 2015 | 5 | 17 | 0 | 0 | 8 |
+| IFTA Film & Drama Awards | 2016 | 5 | 21 | 0 | 0 | 9 |
+| IFTA Film & Drama Awards | 2017 | 3 | 12 | 0 | 0 | 7 |
+| IFTA Film & Drama Awards | 2018 | 5 | 19 | 0 | 0 | 11 |
+| IFTA Film & Drama Awards | 2019 | 0 | 0 | 0 | 0 | 0 |
+| IFTA Film & Drama Awards | 2020 | 6 | 29 | 0 | 0 | 15 |
+| IFTA Film & Drama Awards | 2021 | 5 | 20 | 0 | 0 | 10 |
+| IFTA Film & Drama Awards | 2022 | 5 | 22 | 0 | 5 | 11 |
+| IFTA Film & Drama Awards | 2023 | 5 | 25 | 0 | 13 | 12 |
+| IFTA Film & Drama Awards | 2024 | 5 | 25 | 0 | 12 | 12 |
+| IFTA Film & Drama Awards | 2025 | 5 | 23 | 0 | 11 | 11 |
+| IFTA Film & Drama Awards | 2026 | 5 | 24 | 0 | 12 | 12 |
+| Galway Film Fleadh | 2011 | 1 | 0 | 0 | 0 | 1 |
+| Galway Film Fleadh | 2012 | 1 | 0 | 0 | 0 | 0 |
+| Galway Film Fleadh | 2013 | 1 | 0 | 0 | 0 | 0 |
+| Galway Film Fleadh | 2014 | 2 | 0 | 0 | 0 | 1 |
+| Galway Film Fleadh | 2015 | 1 | 0 | 0 | 0 | 1 |
+| Galway Film Fleadh | 2016 | 2 | 0 | 0 | 0 | 2 |
+| Galway Film Fleadh | 2017 | 1 | 0 | 0 | 0 | 1 |
+| Galway Film Fleadh | 2018 | 1 | 0 | 0 | 0 | 1 |
+| Galway Film Fleadh | 2019 | 1 | 0 | 0 | 0 | 1 |
+| Galway Film Fleadh | 2020 | 1 | 0 | 0 | 0 | 1 |
+| Galway Film Fleadh | 2021 | 1 | 0 | 0 | 0 | 1 |
+| Galway Film Fleadh | 2022 | 1 | 0 | 0 | 1 | 1 |
+| Galway Film Fleadh | 2023 | 1 | 0 | 0 | 1 | 1 |
+| Galway Film Fleadh | 2024 | 2 | 0 | 0 | 2 | 1 |
+| Galway Film Fleadh | 2025 | 1 | 0 | 0 | 1 | 0 |
+| Galway Film Fleadh | 2026 | 0 | 0 | 0 | 0 | 0 |
+| Dublin International Film Festival | 2011 | 2 | 0 | 0 | 0 | 0 |
+| Dublin International Film Festival | 2012 | 2 | 0 | 0 | 0 | 1 |
+| Dublin International Film Festival | 2013 | 2 | 0 | 0 | 0 | 1 |
+| Dublin International Film Festival | 2014 | 2 | 0 | 0 | 0 | 0 |
+| Dublin International Film Festival | 2015 | 2 | 0 | 0 | 0 | 2 |
+| Dublin International Film Festival | 2016 | 1 | 0 | 0 | 0 | 1 |
+| Dublin International Film Festival | 2017 | 1 | 0 | 0 | 0 | 1 |
+| Dublin International Film Festival | 2018 | 1 | 0 | 0 | 0 | 0 |
+| Dublin International Film Festival | 2019 | 2 | 0 | 0 | 0 | 2 |
+| Dublin International Film Festival | 2020 | 2 | 0 | 0 | 0 | 2 |
+| Dublin International Film Festival | 2021 | 1 | 0 | 0 | 0 | 1 |
+| Dublin International Film Festival | 2022 | 0 | 0 | 0 | 0 | 0 |
+| Dublin International Film Festival | 2023 | 1 | 0 | 0 | 1 | 1 |
+| Dublin International Film Festival | 2024 | 0 | 0 | 0 | 0 | 0 |
+| Dublin International Film Festival | 2025 | 2 | 0 | 0 | 1 | 1 |
+| Dublin International Film Festival | 2026 | 0 | 0 | 0 | 0 | 0 |
 
-Adding the per-year film counts (a film that wins in two years is counted twice) gives 391 winner films, 303 of them on vSeeBox, 77.5%.
+### Year range
 
-Cannes 2022 is 10 rather than 8 because *Close* and *Stars at Noon* shared the Grand Prix, and *EO* and *The Eight Mountains* shared the Jury Prize. Ariel 2026 stored two Best Director lines (*On the Road* and *La reserva*). That second line was not confirmed as a tie.
+| Body | Years in the file |
+| --- | --- |
+| Academy Awards | 2011–2026 |
+| Golden Globe Awards | 2011–2026 |
+| BAFTA Film Awards | 2011–2026. 2011 has 9 winners: the parsed table has no Best Director and no Best Documentary. |
+| Cannes Film Festival | 2011–2026 except 2020, which was not held as a competition. Lineups are In Competition and Un Certain Regard. |
+| Venice Film Festival | 2011–2026, main competition lineup plus the prize list. |
+| Sundance Film Festival | 2011–2026 awards. The four competition sections are present except 2012 and 2013, where neither the year page nor a films-list page includes them. 2019 names four Grand Jury winners in prose and does not list the other eight slots. |
+| Berlin International Film Festival | 2011–2026, including the main competition lineup. |
+| Asian Film Awards | 2011–2021 and 2023–2025. No 2022 ceremony. 2026 competitive prizes were suspended, and the 19th page is missing. |
+| Golden Horse Awards | 2011–2026. 2011 and 2012 have four winners: the 48th page has no screenplay prize. |
+| Busan International Film Festival | 2011–2026. New Currents and Kim Jiseok through 2024. 2025 and 2026 store the section the festival renamed Competition. |
+| Tokyo International Film Festival | 2011–2026 except 2020, whose edition page is missing. Several early years have the four main prizes from the hub table and no lineup. |
+| Ariel Awards | 2013–2026. 2011 and 2012 have no English or Spanish ceremony page. |
+| FICG Guadalajara | 2011–2026. |
+| Morelia International Film Festival | 2011–2026. Documentaries are missing for 2011–2021 and 2026 because the fetched pages do not name them. |
+| Platino Awards | 2014–2026. The awards began in 2014. |
+| Mar del Plata Film Festival | 2011–2026, one Golden Ástor each year. |
+| FENAVID | 2022–2026 only. 2011–2021 had no year-by-year list. |
+| IFTA Film & Drama Awards | 2011–2018 and 2020–2026. There is no 2019 ceremony page. The 16th awards (2020) include Best Film (2019) and Best Film (2020), both stored under 2020. |
+| Galway Film Fleadh | 2011–2025 Best Irish Film, from the official archive. 2014 and 2016 are joint winners. 2024 also has the Audience Award for Kneecap. No 2026 winner is listed. The archive spells one title Patrick's Days. |
+| Dublin International Film Festival | 2011–2021, 2023, and 2025. 2022, 2024, and 2026 are not named on the festival page. |
 
-The 2022 Globes table did not yield a separate animated-picture winner, so that year is 11 of 12. Sundance 2025 is missing the four directing awards; the page that was parsed did not list them.
+Empty cells are omissions, not guesses. The 30 omission rows in the JSON name the page and the reason.
 
 ## History
 

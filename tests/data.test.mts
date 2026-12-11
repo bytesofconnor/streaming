@@ -20,6 +20,7 @@ type Entry = {
   category?: string;
   result?: string;
   source?: string;
+  availability?: string;
 };
 
 const root = new URL("..", import.meta.url);
@@ -63,6 +64,7 @@ test("awards JSON matches the film and entry shape", () => {
     }
     assert.equal(typeof entry.year, "number");
     assert.ok(["winner", "nominee", "competition"].includes(entry.result || ""));
+    assert.ok(["on-vseebox", "not-on-vseebox", "unchecked"].includes(entry.availability || ""), `${entry.id} missing availability`);
     assert.ok(ids.has(entry.filmId as string), `dangling film ${entry.filmId}`);
     assert.ok(bodyIds.has(entry.bodyId as string), `dangling body ${entry.bodyId}`);
   }
@@ -119,23 +121,28 @@ test("catalog matches point at a film in the dataset", () => {
     ...(graph.titles as Film[]).map((film) => film.id as string),
   ]);
   const seen = new Set<string>();
-  for (const row of matches.matches as { filmId?: string; checked?: boolean; onVsee?: boolean; matchKey?: string; poster?: string }[]) {
+  for (const row of matches.matches as { filmId?: string; checked?: boolean; onVsee?: boolean; matchKey?: string; poster?: string | null; slug?: string; type?: string }[]) {
     assert.equal(typeof row.filmId, "string");
     assert.equal(seen.has(row.filmId as string), false);
     seen.add(row.filmId as string);
     assert.equal(row.checked, true);
     assert.equal(row.onVsee, true);
     assert.match(row.matchKey || "", /^(imdb:tt\d+|tmdb:\d+|title:.+\|\d{1,4})$/);
-    assert.match(row.poster || "", /^https:\/\//, `${row.filmId} has no catalog poster`);
+    if (row.poster) assert.match(row.poster, /^https:\/\//, `${row.filmId} poster is not a URL`);
+    else assert.ok(row.slug && (row.type === "movie" || row.type === "show"), `${row.filmId} has no poster or title slug`);
     assert.ok(ids.has(row.filmId as string), `dangling match ${row.filmId}`);
   }
 });
 
 test("every published title has a vSeeBox match and no era or country is empty", () => {
   const byId = new Map((matches.matches as { filmId: string; onVsee: boolean; matchKey: string }[]).map((row) => [row.filmId, row]));
-  const published = [...(graph.titles as Film[]), ...(awards.films as Film[])];
+  const onBoxAwardIds = new Set(
+    (awards.entries as Entry[])
+      .filter((entry) => entry.availability === "on-vseebox")
+      .map((entry) => entry.filmId as string),
+  );
   const junk = /^(list of|lists of|timeline of|index of|outline of|portrayal of)\b/i;
-  for (const film of published) {
+  const requireMatch = (film: Film) => {
     assert.equal(junk.test(film.title || ""), false, `${film.title} is not a film or series`);
     assert.equal(/\([^)]*\b(?:film|tv series|television series|miniseries)\b[^)]*\)/i.test(film.title || ""), false, `${film.title} still has a disambiguator`);
     assert.equal(/^Q\d+$/.test(film.title || ""), false, `${film.title} is a bare Wikidata id`);
@@ -144,6 +151,14 @@ test("every published title has a vSeeBox match and no era or country is empty",
     assert.ok(row, `${film.title} has no vSeeBox match`);
     assert.equal(row?.onVsee, true);
     assert.match(row?.matchKey || "", /^(imdb:tt\d+|tmdb:\d+|title:.+\|\d{1,4})$/);
+  };
+  for (const film of graph.titles as Film[]) requireMatch(film);
+  for (const film of awards.films as Film[]) {
+    assert.equal(junk.test(film.title || ""), false, `${film.title} is not a film or series`);
+    assert.equal(/\([^)]*\b(?:film|tv series|television series|miniseries)\b[^)]*\)/i.test(film.title || ""), false, `${film.title} still has a disambiguator`);
+    assert.equal(/^Q\d+$/.test(film.title || ""), false, `${film.title} is a bare Wikidata id`);
+    assert.equal(/ in film$/i.test(film.title || ""), false, `${film.title} is a topic page`);
+    if (onBoxAwardIds.has(film.id as string)) requireMatch(film);
   }
   const eras = graph.eras as { id: string; parentId: string | null }[];
   const eraTags = graph.eraTags as { eraId: string; titleId: string }[];
