@@ -48,6 +48,7 @@ export type TitleCard = {
 
 export type TitleDetail = TitleCard & {
   overview?: string | null;
+  release_date?: string | null;
   cast?: string[] | null;
   rated?: string | null;
   original_title?: string | null;

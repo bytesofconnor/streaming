@@ -2,9 +2,13 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { PosterArt } from "@/components/Artwork";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { QualityBadge } from "@/components/QualityBadge";
+import { RatingBadges } from "@/components/RatingBadges";
 import { DirectorFilter } from "@/components/people/DirectorFilter";
 import { posterSource } from "@/lib/artwork/display";
-import { filmMatch, filmsAtPlace, getGraph, storedArtwork } from "@/lib/data/store";
+import { onVseeMatch } from "@/lib/awards/present";
+import { filmMatch, filmsAtPlace, getGraph, ratingForImdb, storedArtwork } from "@/lib/data/store";
+import { ratingSortValue } from "@/lib/ratings/format";
 import { directorBySlug, directorChoices } from "@/lib/people/directory";
 import { verifiedById } from "@/lib/title/catalog";
 
@@ -36,19 +40,26 @@ async function PlaceBody({
   const place = graph.places.find((item) => item.id === decoded);
   if (!place) return <p className="text-lg">That place isn’t in the map data.</p>;
   const children = graph.places.filter((item) => item.parentId === place.id);
-  let rows = filmsAtPlace(place.id);
+  let rows = filmsAtPlace(place.id).filter(({ film }) => onVseeMatch(filmMatch(film.id)));
   const director = directorSlug ? directorBySlug(directorSlug) : undefined;
   if (director) {
     const ids = new Set(director.films);
     rows = rows.filter(({ film }) => ids.has(film.id) || ids.has(verifiedById(film.id)?.filmId || ""));
   }
-  rows.sort((a, b) => (filmMatch(b.film.id)?.imdb || 0) - (filmMatch(a.film.id)?.imdb || 0));
+  rows.sort((a, b) => {
+    const left = ratingSortValue(ratingForImdb(a.film.imdbId), "imdb");
+    const right = ratingSortValue(ratingForImdb(b.film.imdbId), "imdb");
+    if (left == null && right == null) return a.film.title.localeCompare(b.film.title);
+    if (left == null) return 1;
+    if (right == null) return -1;
+    return right - left;
+  });
   return (
     <div>
       <Breadcrumbs items={[{ href: "/", label: "Home" }, { href: "/world", label: "World" }, { label: place.name }]} />
       <h1 className="page-title">{place.name}</h1>
       {place.note ? <p className="lede">{place.note}</p> : null}
-      <p className="lede">{rows.length} titles, including the places inside this one</p>
+      <p className="lede">{rows.length} {rows.length === 1 ? "title" : "titles"} on vSeeBox, including the places inside this one</p>
       <DirectorFilter directors={directorChoices()} value={directorSlug} />
       {directorSlug && !director ? <p className="mt-3 text-lg">That director isn’t in the guide.</p> : null}
       {children.length > 0 ? (
@@ -102,9 +113,8 @@ async function PlaceBody({
                       );
                     })}
                   </p>
-                  <p className="mt-1 text-[#f0b45a]">
-                    {!match?.checked ? "Not checked against vSeeBox" : match.onVsee ? match.quality || "On vSeeBox" : "Not on vSeeBox"}
-                  </p>
+                  <RatingBadges rating={ratingForImdb(film.imdbId)} />
+                  <QualityBadge quality={match?.quality} />
                 </div>
               </div>
             </li>

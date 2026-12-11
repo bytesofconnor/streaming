@@ -4,11 +4,13 @@ import type { FeatureCollection, Geometry } from "geojson";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import world from "world-atlas/countries-110m.json";
 import { MapExplorer } from "@/components/MapExplorer";
-import { countByCountry, getGraph } from "@/lib/data/store";
+import { countOnBoxByCountry, getGraph } from "@/lib/data/store";
 
 export default function WorldPage() {
   const graph = getGraph();
-  const counts = Object.fromEntries(countByCountry());
+  const onBox = countOnBoxByCountry();
+  const counts = Object.fromEntries(onBox);
+  const sizes = [...onBox.values()];
   const topo = world as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>;
   const geo = feature(topo, topo.objects.countries) as unknown as FeatureCollection<Geometry>;
   const continents = graph.places.filter((place) => place.level === "continent");
@@ -26,7 +28,7 @@ export default function WorldPage() {
             <MapExplorer geo={geo} counts={counts} />
           </div>
           <p className="mt-3 text-base leading-snug text-[#d7c4a3] lg:text-lg">
-            {graph.coverage.countriesWith1 || 0} countries with a title · {graph.coverage.countriesWith10 || 0} with 10 · {graph.coverage.countriesWith50 || 0} with 50
+            {sizes.filter((count) => count >= 1).length} countries with a title on vSeeBox · {sizes.filter((count) => count >= 10).length} with 10 · {sizes.filter((count) => count >= 50).length} with 50
           </p>
         </div>
         <div>

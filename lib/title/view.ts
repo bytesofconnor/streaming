@@ -1,4 +1,4 @@
-import { getAwards, getGraph, getTitleDetails, storedArtwork } from "@/lib/data/store";
+import { getAwards, getGraph, getTitleDetails, ratingForImdb, storedArtwork } from "@/lib/data/store";
 import type { Artwork, AwardEntry, VseeMatch } from "@/lib/data/types";
 import { fromVseePoster } from "@/lib/artwork/urls";
 import { filmExtra, linkedCredits } from "@/lib/people/credits";
@@ -288,10 +288,26 @@ function buildOne(title: VerifiedTitle): TitleView {
   const releaseLabel = formatRelease(detail?.releaseDate) || formatRelease(loose.releaseDate);
 
   const scores = detail?.scores || loose.ratings || {};
+  const sourced = ratingForImdb(title.film?.imdbId);
+  const sourcedFigure = (slot: "imdb" | "rottenTomatoes" | "metacritic"): RatingFigure | null => {
+    const score = sourced?.[slot];
+    if (!score) return null;
+    const origin = score.source === "imdb-dataset" ? "IMDb datasets" : score.source === "wikidata" ? "Wikidata" : "OMDb";
+    return {
+      value: score.value,
+      votes: score.votes,
+      source: `${origin}, captured ${score.capturedAt}`,
+      url: score.sourceUrl,
+      date: score.reviewedAt,
+    };
+  };
+  const imdbScore = sourcedFigure("imdb");
+  const rtScore = sourcedFigure("rottenTomatoes");
+  const mcScore = sourcedFigure("metacritic");
   const ratings = {
-    imdb: ratingView(scores.imdb, title.match.imdb, loose.imdbVotes ?? undefined),
-    rottenTomatoes: ratingView(scores.rottenTomatoes, title.match.rottenTomatoes),
-    metacritic: ratingView(scores.metacritic, loose.metacritic),
+    imdb: ratingView(imdbScore || scores.imdb, imdbScore ? undefined : title.match.imdb, imdbScore ? undefined : loose.imdbVotes ?? undefined),
+    rottenTomatoes: ratingView(rtScore || scores.rottenTomatoes, rtScore ? undefined : title.match.rottenTomatoes),
+    metacritic: ratingView(mcScore || scores.metacritic, mcScore ? undefined : loose.metacritic),
   };
 
   const named = (item?: { name?: string; wikidataId?: string }) => {

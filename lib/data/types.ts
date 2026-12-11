@@ -135,6 +135,66 @@ export type MatchesDoc = {
   matches: VseeMatch[];
 };
 
+export type ScoreSource = "imdb-dataset" | "wikidata" | "omdb";
+
+/** A score copied from one source. Nothing here is estimated. */
+export type ScoreRecord = {
+  value: number;
+  votes?: number;
+  source: ScoreSource;
+  sourceUrl: string;
+  capturedAt: string;
+  reviewedAt?: string | null;
+};
+
+export type TitleRatings = {
+  imdbId: string;
+  wikidataId?: string | null;
+  imdb?: ScoreRecord;
+  rottenTomatoes?: ScoreRecord;
+  metacritic?: ScoreRecord;
+};
+
+export type RatingsDoc = {
+  version: number;
+  generatedAt: string;
+  notes: string[];
+  coverage: {
+    datasetTitles: number;
+    datasetWithImdbRating: number;
+    datasetWithRottenTomatoes: number;
+    datasetWithMetacritic: number;
+  };
+  byImdb: Record<string, TitleRatings>;
+};
+
+export type ReleasePrecision = "day" | "month";
+
+export type ReleaseSource = "wikidata-p577" | "vseebox-catalog";
+
+/** A title confirmed on vSeeBox with a real publication date. */
+export type ReleaseRecord = {
+  type: "movie" | "show";
+  slug: string;
+  title: string;
+  imdbId: string | null;
+  wikidataId?: string | null;
+  poster: string | null;
+  quality: string | null;
+  releaseDate: string;
+  precision: ReleasePrecision;
+  source: ReleaseSource;
+  capturedAt: string;
+  usRelease: boolean;
+};
+
+export type ReleasesDoc = {
+  version: number;
+  generatedAt: string;
+  notes: string[];
+  titles: ReleaseRecord[];
+};
+
 export type RemoteAction =
   | {
       kind: "tune";

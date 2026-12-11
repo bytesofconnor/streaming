@@ -20,6 +20,7 @@ npm run dev
 | --- | --- | --- |
 | `TMDB_API_KEY` | No | When set, missing posters and backdrops can come from TMDB. Leave it empty and the app uses the vSeeBox poster field and licensed Commons files only. |
 | `OPENAI_API_KEY` | No | Search works with no key. When set, a query that matched nothing can pick up a country phrase from the model. The model is not asked to name titles or write an answer. |
+| `OMDB_API_KEY` | No | When set, `scripts/refresh_ratings.py` may fill a rating that the IMDb dataset and Wikidata did not provide. The site does not call OMDb. |
 
 Copy `.env.example` to `.env.local`. No other variables are read. There is no passcode and no database in v1.
 
@@ -88,8 +89,12 @@ python3 scripts/match_vsee.py
 python3 scripts/build_commons_art.py
 python3 scripts/build_metadata.py
 npm run build:index
+python3 scripts/refresh_releases.py
+python3 scripts/refresh_ratings.py
 npm run test:data
 ```
+
+`refresh_releases.py` keeps titles the vSeeBox catalog lists whose publication date is inside the last 12 months. The date is Wikidata P577 (the US release when that statement exists, otherwise the earliest month or day) or the catalog `release_date` when Wikidata has neither. `refresh_ratings.py` joins [IMDb's title.ratings.tsv.gz](https://datasets.imdbws.com/title.ratings.tsv.gz) on the IMDb id, and Wikidata P444 for Rotten Tomatoes (P447 Q105584) and Metacritic (P447 Q150248). A score out of 10 is not turned into a percent. Both files store the source and the capture date.
 
 `fill_history.py` adds era tags from Wikidata P2408, P921, and P840, and it does not treat pirate films as the Age of Exploration. `add_verified_awards.py` merges winners that were checked against an official page or a press report. `npm run test:data` is the gate for the generated files.
 

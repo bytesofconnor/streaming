@@ -5,7 +5,7 @@ import { DirectorFilter } from "@/components/people/DirectorFilter";
 import { TitleCard } from "@/components/title/TitleCard";
 import { directorChoices, filmsForDirector } from "@/lib/people/directory";
 
-export default function ShowsPage({ searchParams }: { searchParams: Promise<{ director?: string }> }) {
+export default function ShowsPage({ searchParams }: { searchParams: Promise<{ director?: string; sort?: string }> }) {
   return (
     <Suspense fallback={<p className="text-base text-[#d7c4a3]">Opening shows…</p>}>
       <Shows searchParams={searchParams} />
@@ -13,8 +13,8 @@ export default function ShowsPage({ searchParams }: { searchParams: Promise<{ di
   );
 }
 
-async function Shows({ searchParams }: { searchParams: Promise<{ director?: string }> }) {
-  const { director } = await searchParams;
+async function Shows({ searchParams }: { searchParams: Promise<{ director?: string; sort?: string }> }) {
+  const { director, sort } = await searchParams;
   const films = director ? filmsForDirector(director, "show") : null;
   return (
     <div>
@@ -30,7 +30,7 @@ async function Shows({ searchParams }: { searchParams: Promise<{ director?: stri
           ))}
         </div>
       ) : null}
-      {!director ? <CatalogGrid path="titles?type=show&sort=popular" /> : null}
+      {!director ? <CatalogGrid path="titles?type=show&sort=popular&per_page=48" basePath="/shows" sort={sort} /> : null}
     </div>
   );
 }

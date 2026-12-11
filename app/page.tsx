@@ -1,18 +1,20 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { connection } from "next/server";
 import { AskBar } from "@/components/AskBar";
-import { PosterArt } from "@/components/Artwork";
+import { HomeAwards, type HomeAwardCard } from "@/components/HomeAwards";
 import { LiveNow } from "@/components/LiveGuide";
+import { OscarContenders } from "@/components/OscarContenders";
 import { SoccerCard, SoccerSkeleton } from "@/components/SoccerCard";
 import { Timeline } from "@/components/Timeline";
-import { TitleCard } from "@/components/title/TitleCard";
-import { filmMatch, getAwards, getGraph, storedArtwork } from "@/lib/data/store";
+import { WatchCard } from "@/components/WatchCard";
+import { onBoxAwards } from "@/lib/awards/catalog";
+import { oscarContenderRailModel } from "@/lib/awards/oscar-contenders";
+import { getGraph, getReleases, ratingForImdb } from "@/lib/data/store";
 import { loadCuratedGuide } from "@/lib/live-feed";
+import { currentReleases, releasedLabel } from "@/lib/releases/select";
 import { weekOfSoccer, type SoccerHome } from "@/lib/soccer";
 import { timelineModel } from "@/lib/timeline/model";
-import { verifiedById } from "@/lib/title/catalog";
-import { cardForCatalog, titleCard } from "@/lib/title/view";
-import { listOf, vsee, type TitleCard as LiveTitle } from "@/lib/vsee";
 
 export const maxDuration = 10;
 
@@ -25,8 +27,12 @@ export default function HomePage() {
         <Tonight />
       </Suspense>
       <LiveStrip />
-      <NewStrip />
-      <AwardStrip />
+      <Suspense fallback={<p className="mt-10 text-base text-[#f6f1e7]">Opening new releases…</p>}>
+        <NewStrip />
+      </Suspense>
+      <Suspense fallback={<p className="mt-10 text-base text-[#f6f1e7]">Opening awards…</p>}>
+        <AwardStrip />
+      </Suspense>
       <HistoryStrip />
       <Link href="/world" className="mt-10 block rounded-3xl border border-[#8a7d6c] bg-[#191714] px-5 py-5 lg:mt-14 lg:px-8 lg:py-7">
         <p className="text-base tracking-wide text-[#f0b45a] uppercase lg:text-lg">Explore the world</p>
@@ -94,23 +100,27 @@ async function LiveStrip() {
 }
 
 async function NewStrip() {
-  let items: LiveTitle[] = [];
-  try {
-    items = listOf<LiveTitle>(await vsee("new?per_page=12"));
-  } catch {
-    items = [];
-  }
-  const cards = items.map((item) => cardForCatalog(item)).filter((card) => card !== null);
-  if (cards.length === 0) return null;
+  await connection();
+  const titles = currentReleases(getReleases().titles).slice(0, 12);
+  if (titles.length === 0) return null;
   return (
     <section className="mt-10 lg:mt-14">
       <div className="mb-3 flex items-end justify-between gap-4">
-        <h2 className="section-title">New arrivals</h2>
+        <h2 className="section-title">New releases</h2>
         <Link href="/new" className="inline-flex min-h-11 items-center text-base text-[#f0b45a] underline decoration-2 underline-offset-4 lg:text-lg">See all</Link>
       </div>
       <div className="-mx-4 flex gap-4 overflow-x-auto px-4 py-3 sm:-mx-6 sm:px-6 lg:mx-0 lg:gap-5 lg:px-1">
-        {cards.slice(0, 12).map((card) => (
-          <TitleCard key={card.path} card={card} />
+        {titles.map((title) => (
+          <WatchCard
+            key={`${title.type}-${title.slug}`}
+            layout="rail"
+            href={title.type === "show" ? `/show/${title.slug}` : `/film/${title.slug}`}
+            title={title.title}
+            poster={title.poster}
+            lines={[releasedLabel(title.releaseDate, title.precision) || ""].filter(Boolean)}
+            rating={ratingForImdb(title.imdbId)}
+            quality={title.quality}
+          />
         ))}
       </div>
     </section>
@@ -118,35 +128,27 @@ async function NewStrip() {
 }
 
 function AwardStrip() {
-  const awards = getAwards();
-  const films = new Map(awards.films.map((film) => [film.id, film]));
-  const bodies = new Map(awards.bodies.map((body) => [body.id, body.name]));
-  const winners = awards.entries.filter((entry) => entry.result === "winner").slice(0, 12);
-  if (winners.length === 0) return null;
+  const cards: HomeAwardCard[] = onBoxAwards().map((card) => ({
+    key: card.key,
+    filmId: card.filmId,
+    bodyId: card.bodyId,
+    bodyName: card.bodyName,
+    ceremonyYear: card.ceremonyYear,
+    filmYear: card.filmYear,
+    title: card.title,
+    heading: card.heading,
+    categories: card.categories,
+    posterUrl: card.posterUrl,
+    href: card.href,
+    quality: card.quality,
+    rating: card.rating,
+  }));
+  if (cards.length === 0) return null;
+  const rail = oscarContenderRailModel();
   return (
-    <section className="mt-10 lg:mt-14">
-      <div className="mb-3 flex items-end justify-between gap-4">
-        <h2 className="section-title">Awards</h2>
-        <Link href="/awards" className="inline-flex min-h-11 items-center text-base text-[#f0b45a] underline decoration-2 underline-offset-4 lg:text-lg">See all</Link>
-      </div>
-      <div className="-mx-4 flex gap-4 overflow-x-auto px-4 py-3 sm:-mx-6 sm:px-6 lg:mx-0 lg:gap-5 lg:px-1">
-        {winners.map((entry) => {
-          const verified = verifiedById(entry.filmId);
-          if (verified) return <TitleCard key={entry.id} card={titleCard(verified)} />;
-          const film = films.get(entry.filmId);
-          const match = filmMatch(entry.filmId);
-          const art = storedArtwork(entry.filmId);
-          const body = bodies.get(entry.bodyId);
-          return (
-            <Link key={entry.id} href={`/awards?body=${entry.bodyId}&year=${entry.year}`} className="w-36 shrink-0 sm:w-44 lg:w-52">
-              <PosterArt artwork={art.poster} backdrop={art.backdrop} title={film?.title || "Film"} sizes="(min-width: 1024px) 208px, 144px" />
-              <p className="mt-2 text-base leading-snug lg:text-lg">{film?.title || "Film"}</p>
-              <p className="text-base text-[#d7c4a3] lg:text-lg">{[entry.year, body, match?.onVsee ? match.quality : ""].filter(Boolean).join(" · ")}</p>
-            </Link>
-          );
-        })}
-      </div>
-    </section>
+    <HomeAwards cards={cards} showPredictions={rail.items.length > 0}>
+      <OscarContenders items={rail.items} asOf={rail.asOf} status={rail.status} seeAllHref={rail.seeAllHref} />
+    </HomeAwards>
   );
 }
 
