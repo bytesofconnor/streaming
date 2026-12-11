@@ -9,6 +9,8 @@
   --amber: #f0b45a;
   --live: #ff5d3a;
   --ink: #1a140c;
+  --site-header: 4.75rem;
+  --band-bar: 4.25rem;
 }
 
 html {
@@ -186,14 +188,27 @@ svg path:focus-visible {
 
 .band-sticky {
   position: sticky;
-  top: 5rem;
-  z-index: 8;
-  background: var(--bg);
-  padding: 0.35rem 0;
+  top: var(--site-header);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  min-height: var(--band-bar);
+  margin: 0;
+  padding: 0.7rem 0 0.85rem;
+  background-color: #0e0d0b;
+  scroll-margin-top: 0;
   font-family: var(--font-fraunces), Georgia, serif;
   font-size: 1.75rem;
   font-weight: 560;
   line-height: 1.2;
+}
+
+.band-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 0.85rem;
+  padding-bottom: 0.35rem;
 }
 
 .tl-time {
@@ -398,7 +413,8 @@ svg path:focus-visible {
   min-height: 5.5rem;
   align-items: center;
   gap: 0.75rem;
-  scroll-margin-top: 8rem;
+  /* Page scroll-padding already clears the site header. This adds the band bar. */
+  scroll-margin-top: 4.75rem;
   border: 1px solid var(--line);
   border-radius: 1rem;
   background: var(--card);
@@ -417,6 +433,8 @@ svg path:focus-visible {
   flex: 1;
   align-items: center;
   gap: 0.75rem;
+  /* The row id lives on this button, so anchor and focus scrolling use this margin. */
+  scroll-margin-top: 4.75rem;
   padding: 0.85rem 0.9rem;
   border: 0;
   background: transparent;

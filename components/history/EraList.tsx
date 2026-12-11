@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { yearLabel, yearToT, type Stop } from "@/lib/timeline/scale";
+import { yearLabel } from "@/lib/timeline/scale";
 import type { TimelineEra } from "@/lib/timeline/types";
 import { PosterRail } from "./PosterRail";
 import { Thumb } from "./Thumb";
@@ -56,11 +56,12 @@ function PanelBody({
           <Link href={`/history/${era.id}`} className="chip">Open era</Link>
         </div>
       </div>
-      <p className="mt-3 max-w-3xl text-base leading-relaxed lg:text-lg">
-        {range(era, todayYear)}. {countLabel(era.count)} in the verified catalog.
-        {parentName ? ` Part of ${parentName}.` : ""}
-        {periods.length > 0 ? ` Periods inside: ${periods.map((child) => child.name).join(", ")}.` : ""}
-      </p>
+      {parentName || periods.length > 0 ? (
+        <p className="mt-3 max-w-3xl text-base leading-relaxed lg:text-lg">
+          {parentName ? `Part of ${parentName}.` : ""}
+          {periods.length > 0 ? `${parentName ? " " : ""}Periods inside: ${periods.map((child) => child.name).join(", ")}.` : ""}
+        </p>
+      ) : null}
       <PosterRail posters={era.posters} label={`${era.name} posters`} />
       {periods.length > 0 ? (
         <ul className="mt-4 flex flex-wrap gap-2">
@@ -135,7 +136,6 @@ export function EraList({
   todayYear,
   openId,
   sheet,
-  stops,
   onToggle,
   onKey,
 }: {
@@ -143,7 +143,6 @@ export function EraList({
   todayYear: number;
   openId: string | null;
   sheet: boolean;
-  stops: Stop[];
   onToggle: (id: string) => void;
   onKey: (id: string, key: string) => void;
 }) {
@@ -158,7 +157,7 @@ export function EraList({
         return (
           <section key={group.id} aria-labelledby={`band-${group.id}`}>
             <h2 id={`band-${group.id}`} className="band-sticky">{group.label}</h2>
-            <ul className="mt-3 space-y-3">
+            <ul className="band-rows">
               {tops.map((era) => (
                 <EraRow
                   key={era.id}
@@ -169,7 +168,6 @@ export function EraList({
                   nested={group.eras.filter((child) => child.parentId === era.id)}
                   openId={openId}
                   parentName={era.parentId ? byId.get(era.parentId)?.name ?? null : null}
-                  stops={stops}
                   onToggle={onToggle}
                   onKey={onKey}
                 />
@@ -200,7 +198,6 @@ function EraRow({
   nested,
   openId,
   parentName,
-  stops,
   onToggle,
   onKey,
   nestedRow = false,
@@ -212,12 +209,10 @@ function EraRow({
   nested: TimelineEra[];
   openId: string | null;
   parentName: string | null;
-  stops: Stop[];
   onToggle: (id: string) => void;
   onKey: (id: string, key: string) => void;
   nestedRow?: boolean;
 }) {
-  const span = Math.max(0.06, Math.min(1, yearToT(stops, era.end) - yearToT(stops, era.start)));
   return (
     <li className={nestedRow ? "ml-4 sm:ml-8" : undefined}>
       <div className={`era-row ${open ? "era-row-open" : ""}`}>
@@ -239,9 +234,6 @@ function EraRow({
           <span className="min-w-0 flex-1">
             <span className="block text-lg leading-snug lg:text-xl">{era.name}</span>
             <span className="mt-1 block text-base text-[#d7c4a3] lg:text-lg">{range(era, todayYear)} · {countLabel(era.count)}</span>
-            <span className="mt-2 block h-2 overflow-hidden rounded-full bg-[#4a4338]" aria-hidden="true">
-              <span className="block h-full rounded-full bg-[#f0b45a]" style={{ width: `${Math.round(span * 100)}%` }} />
-            </span>
           </span>
         </button>
         {era.posters.length > 0 ? (
@@ -273,7 +265,6 @@ function EraRow({
               nested={[]}
               openId={openId}
               parentName={era.name}
-              stops={stops}
               onToggle={onToggle}
               onKey={onKey}
               nestedRow

@@ -225,9 +225,17 @@ export function Timeline({
   }
 
   function revealRow(node: HTMLElement) {
+    const rootStyle = getComputedStyle(document.documentElement);
+    const root = Number.parseFloat(rootStyle.fontSize) || 16;
+    const px = (value: string) => {
+      if (value.endsWith("rem")) return Number.parseFloat(value) * root;
+      return Number.parseFloat(value) || 0;
+    };
+    // html scroll-padding clears the site header. The row's scroll-margin clears the band bar.
+    const clearance = px(rootStyle.scrollPaddingTop) + px(getComputedStyle(node).scrollMarginTop);
     const top = node.getBoundingClientRect().top;
-    if (top >= 120 && top <= window.innerHeight - 160) return;
-    const next = window.scrollY + top - 132;
+    if (top >= clearance && top <= window.innerHeight - 160) return;
+    const next = window.scrollY + top - clearance;
     window.scrollTo({ top: Math.max(0, next), behavior: reducedMotion() ? "auto" : "smooth" });
   }
 
@@ -666,7 +674,7 @@ export function Timeline({
           {previewGroups.map((group) => (
             <section key={group.id} aria-labelledby={`preview-${group.id}`}>
               <h2 id={`preview-${group.id}`} className="band-sticky">{group.label}</h2>
-              <ul className="mt-2 space-y-2">
+              <ul className="band-rows">
                 {group.eras.map((era) => (
                   <li key={era.id}>
                     <Link href={`/history?era=${era.id}`} className="era-row">
@@ -690,7 +698,6 @@ export function Timeline({
           todayYear={todayYear}
           openId={openId}
           sheet={narrow}
-          stops={stops}
           onToggle={toggle}
           onKey={(id, key) => move("list", id, key)}
         />
