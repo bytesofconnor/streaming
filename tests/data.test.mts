@@ -127,6 +127,57 @@ test("catalog matches point at a film in the dataset", () => {
   }
 });
 
+test("search metadata keeps a source on every value", () => {
+  const metadata = read("data/catalog/metadata.json");
+  const gazetteer = read("data/search/gazetteer.json");
+  const vectors = read("data/search/vectors.json");
+  assert.equal(typeof metadata.version, "number");
+  assert.ok(Array.isArray(metadata.titles));
+  assert.ok(metadata.titles.length > 0);
+  const ids = new Set<string>();
+  const fields = ["directors", "cast", "screenwriters", "genres", "narrativeLocations", "origins", "languages", "subjects", "aliases", "basedOn"] as const;
+  for (const title of metadata.titles as Record<string, unknown>[]) {
+    assert.equal(typeof title.id, "string");
+    assert.equal(ids.has(title.id as string), false);
+    ids.add(title.id as string);
+    const verification = title.verification as { onVsee?: boolean; source?: string };
+    assert.equal(verification.onVsee, true);
+    assert.equal(typeof verification.source, "string");
+    const vsee = title.vsee as { slug?: string; source?: string };
+    assert.equal(typeof vsee.slug, "string");
+    assert.equal(vsee.source, "watchonvseebox");
+    for (const field of fields) {
+      const value = title[field];
+      const rows = Array.isArray(value) ? value : value ? [value] : [];
+      for (const row of rows as { source?: string }[]) {
+        assert.equal(typeof row.source, "string", `${title.id} ${field}`);
+        assert.ok(row.source);
+      }
+    }
+    for (const era of (title.eras as { eraId?: string; source?: string }[]) || []) {
+      assert.equal(typeof era.eraId, "string");
+      assert.ok(era.source);
+    }
+    for (const timed of ["runtimeMinutes", "published"] as const) {
+      const row = title[timed] as { source?: string } | null;
+      if (row) assert.ok(row.source);
+    }
+  }
+  for (const [key, item] of Object.entries(metadata.coverage as Record<string, { count: number }>)) {
+    assert.equal(typeof item.count, "number", key);
+    assert.ok(item.count <= metadata.titles.length);
+  }
+  assert.ok(Array.isArray(gazetteer.countries));
+  assert.ok((gazetteer.countries as { iso2?: string }[]).some((country) => country.iso2 === "BO"));
+  assert.equal(vectors.model, "Xenova/all-MiniLM-L6-v2");
+  assert.equal(vectors.dimensions, 384);
+  assert.equal((vectors.items as { filmId: string; vector: number[] }[]).length, metadata.titles.length);
+  for (const item of vectors.items as { filmId: string; vector: number[] }[]) {
+    assert.ok(ids.has(item.filmId), item.filmId);
+    assert.equal(item.vector.length, 384);
+  }
+});
+
 test("coverage stays at or above the DATA_AUDIT baseline", () => {
   atLeast(awards.films.length, baseline.awards.films, "award films");
   atLeast(awards.entries.length, baseline.awards.entries, "award entries");

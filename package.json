@@ -4,16 +4,19 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/ensure-index.mjs && next build",
+    "build:index": "node --experimental-strip-types scripts/build_embeddings.mts",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/resolve.test.mts tests/soccer.test.mts tests/title.test.mts",
+    "test": "node --experimental-strip-types --test tests/resolve.test.mts tests/soccer.test.mts tests/title.test.mts tests/search.test.mts",
     "test:data": "node --experimental-strip-types --test tests/data.test.mts",
     "test:a11y": "playwright test"
   },
   "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
     "d3-geo": "^3.1.2",
+    "minisearch": "^7.2.0",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",

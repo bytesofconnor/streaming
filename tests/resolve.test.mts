@@ -51,6 +51,25 @@ test("soccer context keeps Wolves off the Timberwolves", async () => {
   assert.equal(result.action, null);
 });
 
+test("wild game resolves to the Minnesota Wild on a national channel", async () => {
+  const result = await resolveRequest("wild game", async (path) => {
+    assert.match(path, /sports\/games\?league=nhl/);
+    return {
+      games: [{
+        away: "Chicago Blackhawks",
+        home: "Minnesota Wild",
+        start: "2026-12-11T01:00:00Z",
+        channels: [
+          { number: 1701, name: "NHL Live event 1", slug: "nhl-live-event-1" },
+          { number: 812, name: "ESPN", slug: "espn" },
+        ],
+      }],
+    };
+  });
+  assert.equal(result.action?.kind, "tune");
+  if (result.action?.kind === "tune") assert.equal(result.action.channelNumber, 812);
+});
+
 test("a title search names the app and the phrase", async () => {
   const result = await resolveRequest("Dune", async (path) => {
     if (path.startsWith("titles?")) {
