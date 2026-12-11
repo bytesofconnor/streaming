@@ -1,11 +1,16 @@
-import boundsDoc from "@/data/timeline/bounds.json";
-import { posterSource } from "@/lib/artwork/display";
-import { filmMatch, getGraph, storedArtwork } from "@/lib/data/store";
-import { bandFor } from "./bands";
-import { packLanes } from "./layout";
-import type { TimelineEra, TimelinePoster } from "./types";
+import fs from "fs";
+import path from "path";
+import { posterSource } from "../artwork/display.ts";
+import { filmMatch, getGraph, onBoxTitlesForEra, storedArtwork } from "../data/store.ts";
+import { bandFor } from "./bands.ts";
+import { packLanes } from "./layout.ts";
+import type { TimelineEra, TimelinePoster } from "./types.ts";
 
 type Bound = { id: string; start: number; end: number; parent: string | null };
+
+const boundsDoc = JSON.parse(
+  fs.readFileSync(path.join(process.cwd(), "data/timeline/bounds.json"), "utf8"),
+) as { eras: Bound[] };
 
 export type TimelineModel = {
   todayYear: number;
@@ -17,19 +22,12 @@ export function timelineModel(): TimelineModel {
   const graph = getGraph();
   const bounds = new Map<string, Bound>(boundsDoc.eras.map((era) => [era.id, era]));
   const names = new Map(graph.eras.map((era) => [era.id, era.name]));
+  const onBox = new Map(graph.eras.map((era) => [era.id, onBoxTitlesForEra(era.id)]));
   const visible = new Set(
     graph.eras
-      .filter((era) => (graph.coverage.perEra?.[era.id] || 0) > 0 && bounds.has(era.id))
+      .filter((era) => (onBox.get(era.id)?.length || 0) > 0 && bounds.has(era.id))
       .map((era) => era.id),
   );
-  const titles = new Map(graph.titles.map((title) => [title.id, title]));
-  const direct = new Map<string, Set<string>>();
-  for (const tag of graph.eraTags) {
-    const ids = direct.get(tag.eraId) ?? new Set<string>();
-    ids.add(tag.titleId);
-    direct.set(tag.eraId, ids);
-  }
-
   function depthOf(id: string) {
     let depth = 0;
     let parent = bounds.get(id)?.parent ?? null;
@@ -46,10 +44,9 @@ export function timelineModel(): TimelineModel {
   for (const id of visible) {
     const bound = bounds.get(id);
     if (!bound) continue;
-    const films = [...(direct.get(id) ?? [])]
-      .map((filmId) => titles.get(filmId))
-      .filter((film) => film != null)
-      .sort((a, b) => (filmMatch(b.id)?.imdb || 0) - (filmMatch(a.id)?.imdb || 0));
+    const films = [...(onBox.get(id) ?? [])].sort(
+      (a, b) => (filmMatch(b.id)?.imdb || 0) - (filmMatch(a.id)?.imdb || 0),
+    );
     const posters: TimelinePoster[] = [];
     for (const film of films) {
       if (posters.length >= 8) break;
@@ -67,17 +64,25 @@ export function timelineModel(): TimelineModel {
       parentId: bound.parent,
       depth: depthOf(id),
       lane: 0,
-      count: graph.coverage.perEra?.[id] || 0,
+      count: films.length,
       band: bandFor(id, (eraId) => bounds.get(eraId)?.parent ?? null),
       posters,
     });
   }
 
-  const lanes = packLanes(drafted);
-  let laneCount = 0;
+  const byBand = new Map<string, TimelineEra[]>();
   for (const era of drafted) {
-    era.lane = lanes.get(era.id) ?? 0;
-    laneCount = Math.max(laneCount, era.lane + 1);
+    const list = byBand.get(era.band) ?? [];
+    list.push(era);
+    byBand.set(era.band, list);
+  }
+  let laneCount = 0;
+  for (const members of byBand.values()) {
+    const lanes = packLanes(members.map((era) => ({ ...era, depth: 0 })));
+    for (const era of members) {
+      era.lane = lanes.get(era.id) ?? 0;
+      laneCount = Math.max(laneCount, era.lane + 1);
+    }
   }
   drafted.sort((a, b) => a.start - b.start || a.end - b.end || a.name.localeCompare(b.name));
   return { todayYear: graph.todayYear, eras: drafted, laneCount };

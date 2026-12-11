@@ -1,5 +1,5 @@
 import type { Artwork } from "@/lib/data/types";
-import { isImageHost, largestKnownUrl } from "./hosts";
+import { isImageHost, largestKnownUrl } from "./hosts.ts";
 
 const RASTER = /\.(jpe?g|png|webp|avif|gif)$/i;
 const STRIP_QUERY = new Set(["image.tmdb.org", "a.espncdn.com", "upload.wikimedia.org", "www.themoviedb.org"]);

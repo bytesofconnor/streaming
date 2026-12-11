@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { bandFor } from "../lib/timeline/bands.ts";
+import { filmMatch, getGraph, onBoxTitlesForEra } from "../lib/data/store.ts";
+import { bandFor, erasOnTimeline } from "../lib/timeline/bands.ts";
+import { timelineModel } from "../lib/timeline/model.ts";
 import { decadesMostlyEmpty, decadeLabel, neighborPeriod, periodsFor, stepControlName, yearOnPeriod } from "../lib/timeline/periods.ts";
 import { placeBar } from "../lib/timeline/place.ts";
 import { parseYear, parseZoom, timelineHref } from "../lib/timeline/query.ts";
@@ -41,13 +43,26 @@ test("every era has reviewed timeline bounds", () => {
   }
 });
 
-test("eras inherit their root band", () => {
+test("eras keep their own region", () => {
   const parent = new Map<string, string | null>(bounds.eras.map((row: { id: string; parent: string | null }) => [row.id, row.parent]));
   const of = (id: string) => parent.get(id) ?? null;
   assert.equal(bandFor("crusades", of), "europe");
-  assert.equal(bandFor("ww2", of), "modern");
-  assert.equal(bandFor("holocaust", of), "modern");
+  assert.equal(bandFor("renaissance", of), "europe");
+  assert.equal(bandFor("exploration", of), "europe");
+  assert.equal(bandFor("victorian", of), "europe");
+  assert.equal(bandFor("ancient-rome", of), "ancient");
+  assert.equal(bandFor("ancient-egypt", of), "ancient");
+  assert.equal(bandFor("ancient-greece", of), "ancient");
+  assert.equal(bandFor("imperial-china", of), "asia");
   assert.equal(bandFor("feudal-japan", of), "asia");
+  assert.equal(bandFor("wild-west", of), "americas");
+  assert.equal(bandFor("ww1", of), "wars");
+  assert.equal(bandFor("ww2", of), "wars");
+  assert.equal(bandFor("holocaust", of), "wars");
+  assert.equal(bandFor("vietnam", of), "wars");
+  assert.equal(bandFor("cold-war", of), "wars");
+  assert.equal(bandFor("twentieth", of), "modern");
+  assert.equal(bandFor("space-colonization", of), "future");
   assert.equal(bandFor("napoleonic", of), "wars");
   assert.equal(bandFor("american-revolution", of), "americas");
   assert.equal(bandFor("not-a-real-era", of), "more");
@@ -65,6 +80,84 @@ test("short bars stay inside the track", () => {
   assert.equal(end.beside, true);
   assert.equal(end.side, "end");
   assert.ok(end.t0 >= 0 && end.t0 + end.span <= 1);
+});
+
+test("timeline bars match the era page and stay at the verified on-box count", () => {
+  const graph = getGraph();
+  const model = timelineModel();
+  const shown = erasOnTimeline(model.eras);
+  const bars = new Map(shown.map((era) => [era.id, era]));
+  const published = graph.eras.filter((era) => onBoxTitlesForEra(era.id).length > 0);
+  assert.deepEqual(
+    [...bars.keys()].sort(),
+    published.map((era) => era.id).sort(),
+    "timeline eras differ from the published era pages",
+  );
+  const floors: Record<string, number> = {
+    biblical: 121,
+    "ancient-world": 52,
+    "ancient-egypt": 20,
+    "ancient-greece": 28,
+    "ancient-rome": 36,
+    "imperial-china": 73,
+    "wild-west": 160,
+    exploration: 90,
+    renaissance: 46,
+    ww2: 124,
+    vietnam: 103,
+  };
+  for (const era of graph.eras) {
+    const page = onBoxTitlesForEra(era.id);
+    const verified = new Set(
+      graph.eraTags.filter((tag) => tag.eraId === era.id).map((tag) => tag.titleId),
+    );
+    let verifiedOnBox = 0;
+    for (const titleId of verified) {
+      const match = filmMatch(titleId);
+      if (match?.checked && match.onVsee) verifiedOnBox += 1;
+    }
+    assert.equal(page.length, verifiedOnBox, `${era.id} page count drifted from its on-box tags`);
+    assert.ok(page.length >= verified.size, `${era.id} shows fewer titles than its verified tags`);
+    const bar = bars.get(era.id);
+    if (page.length === 0) {
+      assert.equal(bar, undefined, `${era.id} is on the timeline with no on-box titles`);
+      continue;
+    }
+    assert.equal(bar?.count, page.length, `${era.id} timeline count differs from the era page`);
+  }
+  for (const [id, floor] of Object.entries(floors)) {
+    assert.equal(bars.get(id)?.count, floor, `${id} timeline count`);
+    assert.equal(onBoxTitlesForEra(id).length, floor, `${id} era page count`);
+  }
+  const renaissance = bars.get("renaissance");
+  const china = bars.get("imperial-china");
+  assert.equal(renaissance?.band, "europe");
+  assert.equal(china?.band, "asia");
+  assert.notEqual(renaissance?.band, china?.band);
+  const stops = periodsFor(shown, "millennia");
+  assert.deepEqual(
+    stops.map((period) => period.id).sort(),
+    [...bars.keys()].sort(),
+    "home preview stops differ from the published eras",
+  );
+  for (const period of stops) assert.equal(period.count, bars.get(period.id)?.count);
+  const byBand = new Map<string, typeof shown>();
+  for (const era of shown) {
+    const list = byBand.get(era.band) ?? [];
+    list.push(era);
+    byBand.set(era.band, list);
+  }
+  for (const [band, members] of byBand) {
+    for (let i = 0; i < members.length; i += 1) {
+      for (let j = i + 1; j < members.length; j += 1) {
+        const a = members[i];
+        const b = members[j];
+        if (a.lane !== b.lane) continue;
+        const overlap = a.start < b.end && b.start < a.end;
+        assert.equal(overlap, false, `${a.id} and ${b.id} share a ${band} lane while their years overlap`);
+      }
+    }
+  }
 });
 
 test("timeline links keep millennia as the default zoom", () => {
@@ -97,7 +190,7 @@ test("zoom stops only include periods that have titles", () => {
     era({ id: "ww2", name: "World War II", start: 1939, end: 1945, depth: 1, count: 12, parentId: "twentieth" }),
     era({ id: "twentieth", name: "20th century", start: 1901, end: 2000, depth: 0, count: 40 }),
   ];
-  assert.deepEqual(periodsFor(rows, "millennia").map((period) => period.id), ["medieval", "civil-war", "twentieth"]);
+  assert.deepEqual(periodsFor(rows, "millennia").map((period) => period.id), ["medieval", "vikings", "civil-war", "twentieth", "ww2"]);
   assert.deepEqual(periodsFor(rows, "centuries").map((period) => period.id), ["vikings", "civil-war", "ww2"]);
   assert.deepEqual(periodsFor(rows, "decades").map((period) => period.id), ["civil-war", "ww2"]);
   for (const period of periodsFor(rows, "decades")) assert.ok(period.count > 0);

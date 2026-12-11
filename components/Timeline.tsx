@@ -5,14 +5,12 @@ import { type PointerEvent as ReactPointerEvent, useEffect, useLayoutEffect, use
 import { EraList } from "@/components/history/EraList";
 import { Swimlane, type PlacedEra } from "@/components/history/Swimlane";
 import { Thumb } from "@/components/history/Thumb";
-import { BANDS } from "@/lib/timeline/bands";
-import { packLanes } from "@/lib/timeline/layout";
+import { BANDS, erasOnTimeline } from "@/lib/timeline/bands";
 import { neighborPeriod, periodIndexNear, periodsFor, stepControlName, yearOnPeriod } from "@/lib/timeline/periods";
 import { placeBar } from "@/lib/timeline/place";
 import {
   axisTicks,
   buildStops,
-  depthLimit,
   nearestZoom,
   tToYear,
   yearLabel,
@@ -102,7 +100,6 @@ export function Timeline({
   const zoom = nearestZoom(stops, todayYear, viewWidth);
 
   const visible = useMemo(() => {
-    const limit = depthLimit(zoom);
     const open = eras.find((era) => era.id === openId);
     const keep = new Set<string>();
     if (open) {
@@ -110,11 +107,8 @@ export function Timeline({
       if (open.parentId) keep.add(open.parentId);
       for (const era of eras) if (era.parentId === open.id) keep.add(era.id);
     }
-    return eras.filter((era) => {
-      if (band !== "all" && era.band !== band && !keep.has(era.id)) return false;
-      return era.depth <= limit || keep.has(era.id);
-    });
-  }, [eras, zoom, openId, band]);
+    return erasOnTimeline(eras).filter((era) => band === "all" || era.band === band || keep.has(era.id));
+  }, [eras, openId, band]);
 
   const track = Math.max(480, axisPx / Math.max(viewWidth, 0.04) - GUTTER);
   const placed = useMemo(() => {
@@ -128,27 +122,18 @@ export function Timeline({
     return BANDS.flatMap((item) => {
       const members = placed.filter((era) => era.band === item.id);
       if (members.length === 0) return [];
-      const lanes = packLanes(
-        members.map((era) => ({
-          id: era.id,
-          depth: era.depth,
-          start: era.t0 * 1000,
-          end: (era.t0 + era.span) * 1000,
-        })),
-      );
       const rows = new Map<number, PlacedEra[]>();
       for (const era of members) {
-        const lane = lanes.get(era.id) ?? 0;
-        const list = rows.get(lane) ?? [];
+        const list = rows.get(era.lane) ?? [];
         list.push(era);
-        rows.set(lane, list);
+        rows.set(era.lane, list);
       }
       return [{
         id: item.id,
         label: item.label,
         lanes: [...rows.entries()]
           .sort((a, b) => a[0] - b[0])
-          .map(([, list]) => list.sort((a, b) => a.t0 - b.t0)),
+          .map(([, list]) => list.sort((a, b) => a.start - b.start)),
       }];
     });
   }, [placed]);
@@ -567,7 +552,7 @@ export function Timeline({
   }
 
   const previewGroups = BANDS.flatMap((item) => {
-    const members = eras.filter((era) => era.band === item.id && era.depth === 0);
+    const members = erasOnTimeline(eras).filter((era) => era.band === item.id);
     return members.length ? [{ id: item.id, label: item.label, eras: members }] : [];
   });
 

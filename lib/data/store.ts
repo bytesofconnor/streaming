@@ -195,6 +195,17 @@ export function filmsByEra(eraId: string): FilmRecord[] {
   return graph.titles.filter((title) => ids.has(title.id));
 }
 
+/** Titles tagged directly to this era that match a vSeeBox row. Child eras stay on their own pages. */
+export function onBoxTitlesForEra(eraId: string): FilmRecord[] {
+  const graph = getGraph();
+  const ids = new Set(graph.eraTags.filter((tag) => tag.eraId === eraId).map((tag) => tag.titleId));
+  return graph.titles.filter((title) => {
+    if (!ids.has(title.id)) return false;
+    const match = filmMatch(title.id);
+    return Boolean(match?.checked && match.onVsee);
+  });
+}
+
 export function placeIdsIncluding(placeId: string): Set<string> {
   const graph = getGraph();
   const ids = new Set<string>([placeId]);

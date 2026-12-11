@@ -40,15 +40,15 @@ function titled(eras: TimelineEra[]) {
 
 /**
  * Stops for one zoom. Every stop has on-vSeeBox titles.
- * Millennia is the root eras. Centuries adds their children and keeps a root
- * that has no titled child. Decades keeps only the short eras, so a zoomed
- * axis does not stop in the empty centuries between them.
+ * Millennia is every published era. Centuries keeps children and a root that
+ * has no titled child. Decades keeps only the short eras, so a zoomed axis
+ * does not stop in the empty centuries between them.
  */
 export function periodsFor(eras: TimelineEra[], zoom: ZoomName): HistoryPeriod[] {
   const rows = titled(eras);
   let chosen: TimelineEra[];
   if (zoom === "millennia") {
-    chosen = rows.filter((era) => era.depth === 0);
+    chosen = rows;
   } else if (zoom === "centuries") {
     const parents = new Set(rows.map((era) => era.parentId).filter((id): id is string => Boolean(id)));
     chosen = rows.filter((era) => era.depth === 1 || (era.depth === 0 && !parents.has(era.id)));
