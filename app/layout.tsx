@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Fraunces, Outfit } from "next/font/google";
