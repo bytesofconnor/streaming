@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { type PointerEvent as ReactPointerEvent, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { EraList } from "@/components/history/EraList";
-import { Swimlane, type PlacedEra } from "@/components/history/Swimlane";
+import { Swimlane } from "@/components/history/Swimlane";
 import { Thumb } from "@/components/history/Thumb";
 import { BANDS, erasOnTimeline } from "@/lib/timeline/bands";
 import { packByInterval } from "@/lib/timeline/layout";
