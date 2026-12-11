@@ -12,6 +12,7 @@ import { onBoxAwards } from "@/lib/awards/catalog";
 import { oscarContenderRailModel } from "@/lib/awards/oscar-contenders";
 import { getGraph, getReleases, ratingForImdb } from "@/lib/data/store";
 import { loadCuratedGuide } from "@/lib/live-feed";
+import { filmPreview, releasePreview } from "@/lib/films/preview";
 import { currentReleases, releasedLabel } from "@/lib/releases/select";
 import { weekOfSoccer, type SoccerHome } from "@/lib/soccer";
 import { timelineModel } from "@/lib/timeline/model";
@@ -120,6 +121,7 @@ async function NewStrip() {
             lines={[releasedLabel(title.releaseDate, title.precision) || ""].filter(Boolean)}
             rating={ratingForImdb(title.imdbId)}
             quality={title.quality}
+            preview={releasePreview(title)}
           />
         ))}
       </div>
@@ -142,6 +144,9 @@ function AwardStrip() {
     href: card.href,
     quality: card.quality,
     rating: card.rating,
+    prizeLabel: card.prizeLabel,
+    ceremonyLabel: card.ceremonyLabel,
+    preview: filmPreview(card.filmId, { quality: card.quality }),
   }));
   if (cards.length === 0) return null;
   const rail = oscarContenderRailModel();

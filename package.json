@@ -13,6 +13,7 @@
     "test": "node --experimental-strip-types --test tests/resolve.test.mts tests/soccer.test.mts tests/title.test.mts tests/search.test.mts tests/timeline.test.mts tests/live-guide.test.mts tests/oscar-contenders.test.mts tests/trailers.test.mts tests/ratings.test.mts tests/releases.test.mts tests/awards-present.test.mts tests/awards-browse.test.mts tests/on-box.test.mts",
     "refresh:ratings": "python3 scripts/refresh_ratings.py",
     "refresh:releases": "python3 scripts/refresh_releases.py",
+    "refresh:synopses": "python3 scripts/refresh_synopses.py",
     "test:data": "node --experimental-strip-types --test tests/data.test.mts",
     "test:a11y": "playwright test"
   },

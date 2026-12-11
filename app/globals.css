@@ -9,6 +9,10 @@
   --amber: #f0b45a;
   --live: #ff5d3a;
   --ink: #1a140c;
+  --motion-duration: 180ms;
+  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-stagger: 40ms;
+  --hover-intent: 250ms;
   --site-header: 4.75rem;
   --band-bar: 4.25rem;
 }
@@ -527,6 +531,81 @@ svg path:focus-visible {
 @media (min-width: 1024px) {
   .lede {
     font-size: 1.125rem;
+  }
+}
+
+@media (hover: hover) {
+  .film-details {
+    display: none;
+  }
+}
+
+.filter-chip {
+  transition:
+    background-color var(--motion-duration) var(--motion-ease),
+    border-color var(--motion-duration) var(--motion-ease),
+    color var(--motion-duration) var(--motion-ease);
+}
+
+@keyframes chip-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes result-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes preview-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.preview-pop {
+  animation: preview-in var(--motion-duration) var(--motion-ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chip-check {
+    animation: chip-pop var(--motion-duration) var(--motion-ease);
+  }
+
+  .result-card {
+    animation: result-in var(--motion-duration) var(--motion-ease) both;
+  }
+
+  .result-card:nth-child(2) { animation-delay: var(--motion-stagger); }
+  .result-card:nth-child(3) { animation-delay: calc(var(--motion-stagger) * 2); }
+  .result-card:nth-child(4) { animation-delay: calc(var(--motion-stagger) * 3); }
+  .result-card:nth-child(5) { animation-delay: calc(var(--motion-stagger) * 4); }
+  .result-card:nth-child(6) { animation-delay: calc(var(--motion-stagger) * 5); }
+  .result-card:nth-child(n + 7) { animation-delay: calc(var(--motion-stagger) * 5); }
+
+  ::view-transition-old(award-results),
+  ::view-transition-new(award-results),
+  ::view-transition-old(home-awards),
+  ::view-transition-new(home-awards) {
+    animation-duration: var(--motion-duration);
+    animation-timing-function: var(--motion-ease);
   }
 }
 
