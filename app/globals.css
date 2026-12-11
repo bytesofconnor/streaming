@@ -143,7 +143,7 @@ svg path:focus-visible {
   border: 1px solid var(--line);
   border-radius: 1.25rem;
   background: #120f0c;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scrollbar-color: var(--amber) #241f1a;
 }
 
@@ -177,6 +177,8 @@ svg path:focus-visible {
   z-index: 5;
   display: flex;
   align-items: center;
+  min-width: 0;
+  overflow: hidden;
   padding: 0 0.75rem;
   background: #120f0c;
   border-right: 1px solid var(--line);
@@ -188,6 +190,11 @@ svg path:focus-visible {
   font-size: 1.125rem;
   font-weight: 650;
   line-height: 1.25;
+}
+
+.tl-band-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .band-sticky {
@@ -379,7 +386,8 @@ svg path:focus-visible {
 }
 
 .tl-arrow,
-.poster-arrow {
+.poster-arrow,
+.history-step {
   position: absolute;
   z-index: 7;
   display: grid;
@@ -392,6 +400,12 @@ svg path:focus-visible {
   font-size: 1.75rem;
   line-height: 1;
   cursor: pointer;
+}
+
+.tl-arrow:disabled,
+.history-step:disabled {
+  cursor: not-allowed;
+  opacity: 0.38;
 }
 
 .tl-arrow {
@@ -409,6 +423,67 @@ svg path:focus-visible {
 .poster-arrow {
   display: none;
   top: 4.5rem;
+}
+
+.history-step {
+  position: static;
+}
+
+.history-card {
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: #120f0c;
+  padding: 0.7rem 0.8rem 0.75rem;
+}
+
+.history-stage {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 8.75rem;
+}
+
+.history-period {
+  min-width: 0;
+}
+
+.history-posters {
+  display: flex;
+  min-height: 4rem;
+  min-width: 0;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+  overflow-x: auto;
+}
+
+@keyframes history-enter {
+  from {
+    opacity: 0;
+    transform: translateX(var(--shift, 0));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes history-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .history-swap {
+    animation: history-enter 180ms ease;
+  }
+
+  .history-fade {
+    animation: history-fade 180ms ease;
+  }
 }
 
 .era-row {

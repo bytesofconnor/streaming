@@ -7,6 +7,7 @@ import { Swimlane, type PlacedEra } from "@/components/history/Swimlane";
 import { Thumb } from "@/components/history/Thumb";
 import { BANDS } from "@/lib/timeline/bands";
 import { packLanes } from "@/lib/timeline/layout";
+import { neighborPeriod, periodIndexNear, periodsFor, stepControlName, yearOnPeriod } from "@/lib/timeline/periods";
 import { placeBar } from "@/lib/timeline/place";
 import {
   axisTicks,
@@ -87,7 +88,9 @@ export function Timeline({
   const [edges, setEdges] = useState({ left: false, right: false });
   const [windowFrame, setWindowFrame] = useState({ start: 0, end: 1 });
   const [viewing, setViewing] = useState("the whole timeline");
+  const [swap, setSwap] = useState(0);
   const scroller = useRef<HTMLDivElement>(null);
+  const booted = useRef(false);
   const anchorRef = useRef<{ t: number; ratio: number } | null>(null);
   const viewWidthRef = useRef(viewWidth);
   const openRef = useRef(openId);
@@ -187,7 +190,22 @@ export function Timeline({
     const anchor = anchorRef.current;
     if (!el || !anchor) return;
     const view = Math.max(1, el.clientWidth - GUTTER);
-    el.scrollLeft = Math.max(0, anchor.t * timeWidth() - anchor.ratio * view);
+    const left = Math.max(0, anchor.t * timeWidth() - anchor.ratio * view);
+    const previous = el.style.scrollBehavior;
+    el.style.scrollBehavior = "auto";
+    el.scrollLeft = left;
+    el.style.scrollBehavior = previous;
+  }
+
+  function revealBar(id: string) {
+    const el = scroller.current;
+    const bar = document.getElementById(`era-bar-${id}`);
+    if (!el || !bar) return;
+    const box = el.getBoundingClientRect();
+    const rect = bar.getBoundingClientRect();
+    if (rect.top >= box.top + 48 && rect.bottom <= box.bottom - 12) return;
+    const top = rect.top - box.top + el.scrollTop;
+    el.scrollTop = Math.max(0, top - 56);
   }
 
   function syncFrame() {
@@ -277,11 +295,46 @@ export function Timeline({
   }
 
   function setZoom(name: ZoomName) {
-    anchorRef.current = { t: readT(0.5), ratio: 0.5 };
+    const around = Math.round(tToYear(stops, readT(0.5)));
+    const year = name === "millennia" ? around : yearOnPeriod(periodsFor(eras, name), around);
+    anchorRef.current = { t: yearToT(stops, year), ratio: 0.5 };
     const width = zoomWidth(stops, todayYear, name);
     viewWidthRef.current = width;
     setViewWidth(width);
+    setSwap((current) => current + 1);
     writeUrl(openRef.current, "replace");
+  }
+
+  function scrollToPeriod(period: { id: string; start: number; end: number }) {
+    const el = scroller.current;
+    if (!el) return;
+    const t = yearToT(stops, (period.start + period.end) / 2);
+    anchorRef.current = { t, ratio: 0.5 };
+    const view = Math.max(1, el.clientWidth - GUTTER);
+    const left = Math.max(0, t * timeWidth() - 0.5 * view);
+    const start = el.scrollLeft;
+    revealBar(period.id);
+    setSwap((current) => current + 1);
+    if (reducedMotion() || Math.abs(left - start) < 2) {
+      el.style.scrollBehavior = "auto";
+      el.scrollLeft = left;
+      revealBar(period.id);
+      syncFrame();
+      return;
+    }
+    requestAnimationFrame((started) => {
+      const frame = (now: number) => {
+        const progress = Math.min(1, (now - started) / 180);
+        const eased = 1 - (1 - progress) ** 3;
+        el.scrollLeft = start + (left - start) * eased;
+        if (progress < 1) requestAnimationFrame(frame);
+        else {
+          revealBar(period.id);
+          syncFrame();
+        }
+      };
+      frame(started);
+    });
   }
 
   function nudge(delta: number) {
@@ -355,7 +408,21 @@ export function Timeline({
   }, [narrow]);
 
   useLayoutEffect(() => {
+    if (!booted.current && variant === "full" && !anchorRef.current) {
+      const era = known ? eras.find((item) => item.id === known) : null;
+      if (era) anchorRef.current = { t: yearToT(stops, (era.start + era.end) / 2), ratio: 0.35 };
+      else if (initialAt != null) anchorRef.current = { t: yearToT(stops, yearOnPeriod(periodsFor(eras, initialZoom), initialAt)), ratio: 0.5 };
+      else if (initialZoom !== "millennia") anchorRef.current = { t: yearToT(stops, yearOnPeriod(periodsFor(eras, initialZoom), todayYear)), ratio: 0.5 };
+    }
+    booted.current = true;
     applyAnchor();
+    const name = nearestZoom(stops, todayYear, viewWidth);
+    if (name !== "millennia" && anchorRef.current) {
+      const year = Math.round(tToYear(stops, anchorRef.current.t));
+      const periods = periodsFor(eras, name);
+      const period = periods.find((item) => year >= item.start && year <= item.end) ?? periods[periodIndexNear(periods, year)];
+      if (period) revealBar(period.id);
+    }
     syncFrame();
     // Zoom and band layout change the scroll width. The helpers read the scroller ref.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -404,7 +471,9 @@ export function Timeline({
         const era = eras.find((item) => item.id === known);
         if (era) anchorRef.current = { t: yearToT(stops, (era.start + era.end) / 2), ratio: 0.35 };
       } else if (initialAt != null) {
-        anchorRef.current = { t: yearToT(stops, initialAt), ratio: 0.5 };
+        anchorRef.current = { t: yearToT(stops, yearOnPeriod(periodsFor(eras, initialZoom), initialAt)), ratio: 0.5 };
+      } else if (initialZoom !== "millennia") {
+        anchorRef.current = { t: yearToT(stops, yearOnPeriod(periodsFor(eras, initialZoom), todayYear)), ratio: 0.5 };
       }
       applyAnchor();
       const hash = window.location.hash.replace(/^#era-/, "");
@@ -502,9 +571,20 @@ export function Timeline({
     return members.length ? [{ id: item.id, label: item.label, eras: members }] : [];
   });
 
+  const frameStartYear = Math.round(tToYear(stops, windowFrame.start));
+  const frameEndYear = Math.round(tToYear(stops, windowFrame.end));
+  const frameMidYear = Math.round(tToYear(stops, (windowFrame.start + windowFrame.end) / 2));
+  const zoomPeriods = periodsFor(eras, zoom);
+  const allInView = zoomPeriods.length > 0 && zoomPeriods.every((period) => {
+    const mid = (period.start + period.end) / 2;
+    return mid >= frameStartYear && mid <= frameEndYear;
+  });
+  const previousPeriod = allInView ? null : neighborPeriod(zoomPeriods, frameMidYear, frameStartYear, frameEndYear, -1);
+  const nextPeriod = allInView ? null : neighborPeriod(zoomPeriods, frameMidYear, frameStartYear, frameEndYear, 1);
+
   return (
-    <section className="mt-6" aria-label="History timeline">
-      <div className="flex flex-wrap items-center gap-2">
+    <section className="mt-6 min-w-0 max-w-full" aria-label="History timeline">
+      <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Zoom">
           {ZOOMS.map((item) => (
             <button key={item.id} type="button" className="chip" aria-pressed={zoom === item.id} onClick={() => setZoom(item.id)}>
@@ -590,40 +670,37 @@ export function Timeline({
           }}
           onKeyDown={(event) => {
             if (event.target !== event.currentTarget) return;
-            if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-              event.preventDefault();
-              const el = scroller.current;
-              if (!el) return;
-              el.scrollBy({ left: (event.key === "ArrowRight" ? 1 : -1) * el.clientWidth * 0.6, behavior: reducedMotion() ? "auto" : "smooth" });
-            }
+            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+            event.preventDefault();
+            const direction = event.key === "ArrowRight" ? 1 : -1;
+            const target = direction > 0 ? nextPeriod : previousPeriod;
+            if (target) scrollToPeriod(target);
           }}
         >
-          <Swimlane
-            groups={swimGroups}
-            ticks={ticks}
-            todayT={yearToT(stops, todayYear)}
-            todayYear={todayYear}
-            viewWidth={viewWidth}
-            openId={openId}
-            hotId={hot?.id ?? null}
-            preview={variant === "preview"}
-            onToggle={toggle}
-            onHot={showHot}
-            onKey={(id, key) => move("lane", id, key)}
-          />
+          <div key={swap > 0 ? swap : "base"} className={swap > 0 ? "history-fade" : undefined}>
+            <Swimlane
+              groups={swimGroups}
+              ticks={ticks}
+              todayT={yearToT(stops, todayYear)}
+              todayYear={todayYear}
+              viewWidth={viewWidth}
+              openId={openId}
+              hotId={hot?.id ?? null}
+              preview={variant === "preview"}
+              onToggle={toggle}
+              onHot={showHot}
+              onKey={(id, key) => move("lane", id, key)}
+            />
+          </div>
         </div>
         {edges.left ? <span className="tl-fade tl-fade-left" aria-hidden="true" /> : null}
         {edges.right ? <span className="tl-fade tl-fade-right" aria-hidden="true" /> : null}
-        {edges.left ? (
-          <button type="button" className="tl-arrow tl-arrow-left" aria-label="Scroll timeline earlier" onClick={() => scroller.current?.scrollBy({ left: -Math.max(240, (scroller.current?.clientWidth || 0) * 0.7), behavior: reducedMotion() ? "auto" : "smooth" })}>
-            <span aria-hidden="true">‹</span>
-          </button>
-        ) : null}
-        {edges.right ? (
-          <button type="button" className="tl-arrow tl-arrow-right" aria-label="Scroll timeline later" onClick={() => scroller.current?.scrollBy({ left: Math.max(240, (scroller.current?.clientWidth || 0) * 0.7), behavior: reducedMotion() ? "auto" : "smooth" })}>
-            <span aria-hidden="true">›</span>
-          </button>
-        ) : null}
+        <button type="button" className="tl-arrow tl-arrow-left" disabled={!previousPeriod} aria-label={stepControlName("Previous", zoom, previousPeriod)} onClick={() => previousPeriod && scrollToPeriod(previousPeriod)}>
+          <span aria-hidden="true">‹</span>
+        </button>
+        <button type="button" className="tl-arrow tl-arrow-right" disabled={!nextPeriod} aria-label={stepControlName("Next", zoom, nextPeriod)} onClick={() => nextPeriod && scrollToPeriod(nextPeriod)}>
+          <span aria-hidden="true">›</span>
+        </button>
       </div>
 
       {variant === "full" ? (
