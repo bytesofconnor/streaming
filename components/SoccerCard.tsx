@@ -43,7 +43,7 @@ export function SoccerCard({ game, linked = false, compact = false }: { game: So
       live={game.state === "in"}
       verified
       pinned={game.pinned}
-      lines={game.watch}
+      lines={game.watch.length > 0 ? game.watch : channel ? [`Heat Live channel ${channel.number}`] : game.watch}
       steps={!compact && game.action ? game.action.steps : undefined}
     />
   );
