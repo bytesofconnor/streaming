@@ -77,29 +77,33 @@ async function HomeSports() {
             Schedule
           </Link>
         </div>
-        {!home && extra.length === 0 ? <p className="text-lg">Scores didn’t load.</p> : listed.length > 0 || extra.length > 0 ? (
-          <ul className="grid gap-3 lg:grid-cols-2 lg:gap-4">
-            {listed.map((game) => (
-              <li key={game.id}>
-                <SoccerCard game={game} linked compact />
-              </li>
-            ))}
+        {!home && extra.length === 0 ? <p className="text-lg">Scores didn’t load.</p> : (
+          <>
+            {listed.length > 0 ? (
+              <ul className="grid gap-3 lg:grid-cols-2 lg:gap-4">
+                {listed.map((game) => (
+                  <li key={game.id}>
+                    <SoccerCard game={game} linked compact />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div>
+                <p className="text-lg text-[#d7c4a3]">No soccer on tonight</p>
+                {home?.kind === "none" && home.next ? (
+                  <div className="mt-4">
+                    <h3 className="section-title mb-3">Next match</h3>
+                    <SoccerCard game={home.next} linked compact />
+                  </div>
+                ) : null}
+              </div>
+            )}
             {extra.length > 0 ? (
-              <li className="lg:col-span-2">
-                <OrderedPicks picks={extra.map((pick) => ({ ...pick, artwork: null }))} now={curated.guide.now} />
-              </li>
-            ) : null}
-          </ul>
-        ) : (
-          <div>
-            <p className="text-lg text-[#d7c4a3]">No soccer on tonight</p>
-            {home?.kind === "none" && home.next ? (
               <div className="mt-4">
-                <h3 className="section-title mb-3">Next match</h3>
-                <SoccerCard game={home.next} linked compact />
+                <OrderedPicks picks={extra.map((pick) => ({ ...pick, artwork: null }))} now={curated.guide.now} />
               </div>
             ) : null}
-          </div>
+          </>
         )}
       </section>
       {curated.error ? (
