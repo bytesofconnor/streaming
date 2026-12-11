@@ -1,6 +1,7 @@
-import Link from "next/link";
-import { Crest } from "@/components/Artwork";
+import { GameCard } from "@/components/GameCard";
 import { kickoffLabel } from "@/lib/soccer-match";
+import { espnLogo } from "@/lib/scores-model";
+import { channelLogo } from "@/lib/team-match";
 import type { SoccerGame } from "@/lib/soccer";
 
 export function SoccerSkeleton() {
@@ -12,65 +13,38 @@ export function SoccerSkeleton() {
   );
 }
 
-export function SoccerCard({ game, linked = false, compact = false }: { game: SoccerGame; linked?: boolean; compact?: boolean }) {
-  const body = (
-    <>
-      <div className="flex items-start gap-3">
-        <div className="min-w-0 flex-1">
-          <p className="text-base text-[#d7c4a3]">{game.league}</p>
-          <Club name={game.away.name} artwork={game.away.crest} />
-          <p className="py-1 text-base text-[#d7c4a3]">vs</p>
-          <Club name={game.home.name} artwork={game.home.crest} />
-          <p className="mt-2 text-base text-[#d7c4a3]">{kickoffLabel(game.start)}</p>
-          {game.pinned || game.state === "in" ? (
-            <p className="mt-1 text-base">
-              {game.pinned ? "Pinned" : null}
-              {game.pinned && game.state === "in" ? " " : null}
-              {game.state === "in" ? "Live" : null}
-            </p>
-          ) : null}
-        </div>
-        {game.channel ? (
-          <p className="max-w-40 shrink-0 text-right">
-            <span className="sr-only">Heat Live channel </span>
-            <span className="block font-[family-name:var(--font-fraunces)] text-3xl text-[#f0b45a]">{game.channel.number}</span>
-            <span className="block text-base">{game.channel.name}</span>
-          </p>
-        ) : null}
-      </div>
-      {game.watch.length > 0 ? (
-        <div className="mt-3">
-          <p className="text-base">How to watch</p>
-          {game.watch.map((line) => (
-            <p key={line} className="text-base text-[#d7c4a3]">{line}</p>
-          ))}
-        </div>
-      ) : null}
-      {!compact && game.note ? <p className="mt-3 text-base text-[#d7c4a3]">{game.note}</p> : null}
-      {!compact && game.action ? (
-        <ol className="mt-3 list-decimal space-y-1 pl-5 text-base">
-          {game.action.steps.map((step) => (
-            <li key={step}>{step}</li>
-          ))}
-        </ol>
-      ) : null}
-    </>
-  );
-  if (linked) {
-    return (
-      <Link href="/soccer" className="block rounded-2xl border border-[#2e2a24] bg-[#191714] p-4">
-        {body}
-      </Link>
-    );
+function statusOf(game: SoccerGame) {
+  if (game.state === "post" || /^ft$/i.test(game.detail)) return "Final";
+  if (game.state === "in") {
+    if (/^ht$/i.test(game.detail)) return "Halftime";
+    return game.detail || "Live";
   }
-  return <article className="rounded-2xl border border-[#2e2a24] bg-[#191714] p-4">{body}</article>;
+  const kick = kickoffLabel(game.start);
+  return kick ? `${kick} CT` : "";
 }
 
-function Club({ name, artwork }: { name: string; artwork: SoccerGame["home"]["crest"] }) {
+export function SoccerCard({ game, linked = false, compact = false }: { game: SoccerGame; linked?: boolean; compact?: boolean }) {
+  const channel = game.channel;
+  const href = channel ? `/ask?q=${encodeURIComponent(channel.name)}` : linked ? "/soccer" : "";
   return (
-    <div className="flex items-center gap-2">
-      <Crest artwork={artwork} name={name} fallback="blank" />
-      <p className="text-base">{name}</p>
-    </div>
+    <GameCard
+      id={game.id}
+      href={href}
+      kicker={game.league}
+      sportHint="soccer"
+      versus="vs"
+      teams={[
+        { name: game.away.name, logo: espnLogo(game.away.crest?.url), score: game.away.score },
+        { name: game.home.name, logo: espnLogo(game.home.crest?.url), score: game.home.score },
+      ]}
+      status={statusOf(game)}
+      start={game.start}
+      channel={channel ? { number: channel.number, name: channel.name, logo: channelLogo(channel) } : null}
+      live={game.state === "in"}
+      verified
+      pinned={game.pinned}
+      lines={game.watch}
+      steps={!compact && game.action ? game.action.steps : undefined}
+    />
   );
 }

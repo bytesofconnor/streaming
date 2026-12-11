@@ -216,7 +216,6 @@ export function WatchCard({
       </div>
     </>
   );
-
   const panel = hover && box && showDetails && preview ? (
     <div
       ref={panelRef}
@@ -285,8 +284,8 @@ export function WatchCard({
       ref={cardRef}
       className={
         layout === "rail"
-          ? "flex w-64 shrink-0 flex-col gap-2 sm:w-72"
-          : "flex gap-3 rounded-2xl border border-[#2e2a24] bg-[#191714] p-3"
+          ? "card-link flex w-64 shrink-0 flex-col gap-2 rounded-xl border border-transparent sm:w-72"
+          : "card-link flex gap-3 rounded-2xl border border-[#2e2a24] bg-[#191714] p-3"
       }
       onPointerEnter={(event) => {
         if (event.pointerType === "touch") return;
@@ -309,8 +308,8 @@ export function WatchCard({
           event.preventDefault();
         }}
       >
-        <span className={layout === "rail" ? "block" : "w-32 shrink-0 sm:w-40"}>
-          <PosterArt artwork={art} backdrop={backdrop} title={title} sizes={layout === "rail" ? "256px" : "160px"} />
+        <span className={layout === "rail" ? "block overflow-hidden rounded-xl" : "w-32 shrink-0 overflow-hidden rounded-xl sm:w-40"}>
+          <PosterArt artwork={art} backdrop={backdrop} title={title} sizes={layout === "rail" ? "256px" : "160px"} zoom />
         </span>
         <span className="flex min-w-0 flex-col gap-1">{copy}</span>
       </Link>

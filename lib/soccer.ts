@@ -146,15 +146,18 @@ function parseEvent(leagueId: string, league: string, event: Record<string, unkn
   const start = parseKickoff(event.date) || parseKickoff(comp.date);
   if (!start) return null;
   const status = (comp.status as { type?: { state?: string; shortDetail?: string } })?.type;
+  const state = status?.state === "in" || status?.state === "post" ? status.state : "pre";
   const competitors = (comp.competitors as Record<string, unknown>[]) || [];
   const side = (row: Record<string, unknown>, home: boolean): SoccerSide => {
     const team = (row.team as Record<string, unknown>) || {};
     const name = String(team.displayName || team.name || "TBD");
+    const raw = row.score;
+    const score = state === "pre" || raw === null || raw === undefined || raw === "" ? undefined : String(raw);
     return {
       name,
       abbreviation: typeof team.abbreviation === "string" ? team.abbreviation : undefined,
       crest: crestOf(team),
-      score: row.score ? String(row.score) : undefined,
+      score,
       home,
     };
   };
@@ -167,7 +170,6 @@ function parseEvent(leagueId: string, league: string, event: Record<string, unkn
   ].filter(Boolean);
   const home = side(homeRow, true);
   const away = side(awayRow, false);
-  const state = status?.state === "in" || status?.state === "post" ? status.state : "pre";
   return {
     id: String(event.id || `${leagueId}-${start}`),
     leagueId,
@@ -300,7 +302,12 @@ export async function weekOfSoccer(): Promise<SoccerWeek> {
     }
   };
   const stamps = weekStamps(now);
-  const jobs = FETCH_LEAGUES.flatMap((league) => stamps.map((stamp) => ({ league, stamp })));
+  const soon = stamps.slice(0, 2);
+  const later = stamps.slice(2);
+  const jobs = [
+    ...FETCH_LEAGUES.flatMap((league) => soon.map((stamp) => ({ league, stamp }))),
+    ...FETCH_LEAGUES.flatMap((league) => later.map((stamp) => ({ league, stamp }))),
+  ];
   let scoreboards = 0;
   const guideTask = loadGuide(parent).catch(() => [] as ChannelListing[]);
   await pool(jobs, 8, async ({ league, stamp }) => {

@@ -1,18 +1,20 @@
 import Link from "next/link";
+import { OnNowChannel } from "@/components/OnNowChannel";
 import type { Resolution } from "@/lib/data/types";
 
 export function InstructionCard({ result }: { result: Resolution }) {
   const action = result.action;
-  const watch = action?.kind === "tune"
-    ? `${action.appName} · Ch ${action.channelNumber}`
-    : action?.kind === "search"
-      ? `${action.appName} · say “${action.phrase}”`
-      : null;
   return (
     <article className="overflow-hidden rounded-3xl border border-[#8a7d6c] bg-[#191714]">
       <div className="px-5 pt-5 pb-4 lg:px-8 lg:pt-7">
         <h1 className="section-title leading-snug">{result.headline}</h1>
-        {watch ? <p className="mt-3 font-[family-name:var(--font-fraunces)] text-4xl leading-tight text-[#f6f1e7] lg:text-6xl">{watch}</p> : null}
+        {action?.kind === "tune" ? (
+          <div className="mt-3">
+            <OnNowChannel number={action.channelNumber} name={action.channelName} featured />
+          </div>
+        ) : action?.kind === "search" ? (
+          <p className="mt-3 font-[family-name:var(--font-fraunces)] text-4xl leading-tight text-[#f6f1e7] lg:text-6xl">{action.appName} · say “{action.phrase}”</p>
+        ) : null}
         {result.kicker ? <p className="mt-3 text-lg leading-snug text-[#d7c4a3] lg:text-xl">{result.kicker}</p> : null}
         {result.detail ? <p className="mt-3 text-lg leading-relaxed text-[#d7c4a3] lg:text-xl">{result.detail}</p> : null}
       </div>
