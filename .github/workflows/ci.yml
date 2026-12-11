@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Prove PR body check rejects a missing section
+        run: |
+          set -euo pipefail
+          if .github/scripts/pr-body-check.sh <<'BODY'
+          ## Summary
+          x
+          ## Verification
+          x
+          ## Blast Radius
+          x
+          ## Screenshots
+          x
+          BODY
+          then
+            echo "PR body check accepted a body without Data audit." >&2
+            exit 1
+          fi
+
+      - name: Prove PR body check accepts the required sections
+        run: |
+          set -euo pipefail
+          .github/scripts/pr-body-check.sh <<'BODY'
+          ## Summary
+          x
+          ## Verification
+          x
+          ## Blast Radius
+          x
+          ## Screenshots
+          No UI change.
+          ## Data audit
+          No data change.
+          BODY
+
+      - name: Check this PR body
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: printf '%s\n' "$PR_BODY" | .github/scripts/pr-body-check.sh
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  accessibility:
+    name: accessibility
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm run test:a11y
+        env:
+          CI: true
+
+  data:
+    name: data
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm run test:data

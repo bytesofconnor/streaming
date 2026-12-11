@@ -1,0 +1,4045 @@
+{
+  "generatedAt": "2026-12-10T23:23:31Z",
+  "awards": {
+    "films": 730,
+    "entries": 1819,
+    "winners": 488,
+    "nominees": 1123,
+    "competition": 208,
+    "withImdb": 621,
+    "withQid": 625,
+    "omissions": [
+      {
+        "page": "15th Asian Film Awards",
+        "year": 2022,
+        "reason": "Infobox year is 2021, not 2022"
+      },
+      {
+        "page": "64th Ariel Awards",
+        "year": 2022,
+        "reason": "Wikipedia page missing"
+      },
+      {
+        "page": "19th Asian Film Awards",
+        "year": 2026,
+        "reason": "Wikipedia page missing"
+      },
+      {
+        "page": "23rd Irish Film & Television Awards",
+        "year": null,
+        "reason": "Wikipedia page missing"
+      },
+      {
+        "page": "FENAVID",
+        "year": "2022-2025",
+        "reason": "Feature winners for 2022\u20132025 were not on the Wikipedia article and were not verified from press in this build."
+      },
+      {
+        "page": "Galway Film Fleadh",
+        "year": "2022-2023,2025-2026",
+        "reason": "The official archive lists Best Irish Feature through 2025 and does not list one Audience Award for feature films except the 2024 post, which says Kneecap also won the Audience Award. 2026 Best Irish Feature is not on that list."
+      },
+      {
+        "page": "Dublin International Film Festival",
+        "year": "2022,2024,2026",
+        "reason": "The English Wikipedia festival page does not list the Audience Award or the Dublin Film Critics' Circle Best Irish Film for 2022 or 2024, and it has no 2026 section."
+      },
+      {
+        "page": "Morelia",
+        "year": "2022-2023",
+        "reason": "The English Wikipedia winners table stops at 2021, and the official winners page blocks used in research were not year-labeled for 2022 and 2023."
+      },
+      {
+        "page": "Morelia",
+        "year": 2026,
+        "reason": "The 24th FICM official prize note names the Mexican feature and does not name the documentary winner in the fetched text."
+      },
+      {
+        "page": "Ariel Awards",
+        "year": 2022,
+        "reason": "The 63rd and 64th Ariel Awards pages were not on English Wikipedia."
+      },
+      {
+        "page": "FICG Guadalajara",
+        "year": 2022,
+        "reason": "The 37th Guadalajara page was not on English Wikipedia."
+      },
+      {
+        "page": "Mar del Plata",
+        "year": 2026,
+        "reason": "The Golden \u00c1stor winners table on English Wikipedia had no 2026 row."
+      }
+    ],
+    "matchComplete": true,
+    "matchRows": 1143,
+    "years": [
+      {
+        "bodyId": "oscars",
+        "body": "Academy Awards",
+        "year": 2022,
+        "winnersFound": 11,
+        "expected": 11,
+        "uniqueFilms": 9,
+        "checked": 9,
+        "onVsee": 9,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Actor in a Leading Role",
+          "Best Actor in a Supporting Role",
+          "Best Actress in a Leading Role",
+          "Best Actress in a Supporting Role",
+          "Best Animated Feature Film",
+          "Best Directing",
+          "Best Documentary (Feature)",
+          "Best International Feature Film",
+          "Best Picture",
+          "Best Writing (Adapted Screenplay)",
+          "Best Writing (Original Screenplay)"
+        ]
+      },
+      {
+        "bodyId": "oscars",
+        "body": "Academy Awards",
+        "year": 2023,
+        "winnersFound": 11,
+        "expected": 11,
+        "uniqueFilms": 6,
+        "checked": 6,
+        "onVsee": 6,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Actor in a Leading Role",
+          "Best Actor in a Supporting Role",
+          "Best Actress in a Leading Role",
+          "Best Actress in a Supporting Role",
+          "Best Animated Feature Film",
+          "Best Directing",
+          "Best Documentary Feature Film",
+          "Best International Feature Film",
+          "Best Picture",
+          "Best Writing (Adapted Screenplay)",
+          "Best Writing (Original Screenplay)"
+        ]
+      },
+      {
+        "bodyId": "oscars",
+        "body": "Academy Awards",
+        "year": 2024,
+        "winnersFound": 11,
+        "expected": 11,
+        "uniqueFilms": 8,
+        "checked": 8,
+        "onVsee": 8,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Actor in a Leading Role",
+          "Best Actor in a Supporting Role",
+          "Best Actress in a Leading Role",
+          "Best Actress in a Supporting Role",
+          "Best Animated Feature Film",
+          "Best Directing",
+          "Best Documentary Feature Film",
+          "Best International Feature Film",
+          "Best Picture",
+          "Best Writing (Adapted Screenplay)",
+          "Best Writing (Original Screenplay)"
+        ]
+      },
+      {
+        "bodyId": "oscars",
+        "body": "Academy Awards",
+        "year": 2025,
+        "winnersFound": 11,
+        "expected": 11,
+        "uniqueFilms": 8,
+        "checked": 8,
+        "onVsee": 8,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Actor in a Leading Role",
+          "Best Actor in a Supporting Role",
+          "Best Actress in a Leading Role",
+          "Best Actress in a Supporting Role",
+          "Best Animated Feature Film",
+          "Best Directing",
+          "Best Documentary Feature Film",
+          "Best International Feature Film",
+          "Best Picture",
+          "Best Writing (Adapted Screenplay)",
+          "Best Writing (Original Screenplay)"
+        ]
+      },
+      {
+        "bodyId": "oscars",
+        "body": "Academy Awards",
+        "year": 2026,
+        "winnersFound": 11,
+        "expected": 11,
+        "uniqueFilms": 7,
+        "checked": 7,
+        "onVsee": 7,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Actor in a Leading Role",
+          "Best Actor in a Supporting Role",
+          "Best Actress in a Leading Role",
+          "Best Actress in a Supporting Role",
+          "Best Animated Feature Film",
+          "Best Directing",
+          "Best Documentary Feature Film",
+          "Best International Feature Film",
+          "Best Picture",
+          "Best Writing (Adapted Screenplay)",
+          "Best Writing (Original Screenplay)"
+        ]
+      },
+      {
+        "bodyId": "globes",
+        "body": "Golden Globe Awards",
+        "year": 2022,
+        "winnersFound": 11,
+        "expected": 12,
+        "uniqueFilms": 7,
+        "checked": 7,
+        "onVsee": 7,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Actor in a Motion Picture \u2013 Drama",
+          "Best Actor in a Motion Picture \u2013 Musical or Comedy",
+          "Best Actress in a Motion Picture \u2013 Drama",
+          "Best Actress in a Motion Picture \u2013 Musical or Comedy",
+          "Best Director",
+          "Best Motion Picture \u2013 Drama",
+          "Best Motion Picture \u2013 Musical or Comedy",
+          "Best Motion Picture \u2013 Non-English Language",
+          "Best Screenplay",
+          "Best Supporting Actor in a Motion Picture",
+          "Best Supporting Actress in a Motion Picture"
+        ]
+      },
+      {
+        "bodyId": "globes",
+        "body": "Golden Globe Awards",
+        "year": 2023,
+        "winnersFound": 12,
+        "expected": 12,
+        "uniqueFilms": 8,
+        "checked": 8,
+        "onVsee": 8,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Actor in a Motion Picture \u2013 Drama",
+          "Best Actor in a Motion Picture \u2013 Musical or Comedy",
+          "Best Actress in a Motion Picture \u2013 Drama",
+          "Best Actress in a Motion Picture \u2013 Musical or Comedy",
+          "Best Director",
+          "Best Motion Picture \u2013 Animated",
+          "Best Motion Picture \u2013 Drama",
+          "Best Motion Picture \u2013 Musical or Comedy",
+          "Best Motion Picture \u2013 Non-English Language",
+          "Best Screenplay",
+          "Best Supporting Actor in a Motion Picture",
+          "Best Supporting Actress in a Motion Picture"
+        ]
+      },
+      {
+        "bodyId": "globes",
+        "body": "Golden Globe Awards",
+        "year": 2024,
+        "winnersFound": 12,
+        "expected": 12,
+        "uniqueFilms": 6,
+        "checked": 6,
+        "onVsee": 6,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Actor in a Motion Picture \u2013 Drama",
+          "Best Actor in a Motion Picture \u2013 Musical or Comedy",
+          "Best Actress in a Motion Picture \u2013 Drama",
+          "Best Actress in a Motion Picture \u2013 Musical or Comedy",
+          "Best Director",
+          "Best Motion Picture \u2013 Animated",
+          "Best Motion Picture \u2013 Drama",
+          "Best Motion Picture \u2013 Musical or Comedy",
+          "Best Motion Picture \u2013 Non-English Language",
+          "Best Screenplay",
+          "Best Supporting Actor in a Motion Picture",
+          "Best Supporting Actress in a Motion Picture"
+        ]
+      },
+      {
+        "bodyId": "globes",
+        "body": "Golden Globe Awards",
+        "year": 2025,
+        "winnersFound": 12,
+        "expected": 12,
+        "uniqueFilms": 8,
+        "checked": 8,
+        "onVsee": 8,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Actor in a Motion Picture \u2013 Drama",
+          "Best Actor in a Motion Picture \u2013 Musical or Comedy",
+          "Best Actress in a Motion Picture \u2013 Drama",
+          "Best Actress in a Motion Picture \u2013 Musical or Comedy",
+          "Best Director",
+          "Best Motion Picture \u2013 Animated",
+          "Best Motion Picture \u2013 Drama",
+          "Best Motion Picture \u2013 Musical or Comedy",
+          "Best Motion Picture \u2013 Non-English Language",
+          "Best Screenplay",
+          "Best Supporting Actor in a Motion Picture",
+          "Best Supporting Actress in a Motion Picture"
+        ]
+      },
+      {
+        "bodyId": "globes",
+        "body": "Golden Globe Awards",
+        "year": 2026,
+        "winnersFound": 12,
+        "expected": 12,
+        "uniqueFilms": 7,
+        "checked": 7,
+        "onVsee": 7,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Director",
+          "Best Female Actor in a Motion Picture \u2013 Drama",
+          "Best Female Actor in a Motion Picture \u2013 Musical or Comedy",
+          "Best Male Actor in a Motion Picture \u2013 Drama",
+          "Best Male Actor in a Motion Picture \u2013 Musical or Comedy",
+          "Best Motion Picture \u2013 Animated",
+          "Best Motion Picture \u2013 Drama",
+          "Best Motion Picture \u2013 Musical or Comedy",
+          "Best Motion Picture \u2013 Non-English Language",
+          "Best Screenplay",
+          "Best Supporting Female Actor in a Motion Picture",
+          "Best Supporting Male Actor in a Motion Picture"
+        ]
+      },
+      {
+        "bodyId": "bafta",
+        "body": "BAFTA Film Awards",
+        "year": 2022,
+        "winnersFound": 11,
+        "expected": 11,
+        "uniqueFilms": 9,
+        "checked": 9,
+        "onVsee": 9,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Actor in a Leading Role",
+          "Best Actor in a Supporting Role",
+          "Best Actress in a Leading Role",
+          "Best Actress in a Supporting Role",
+          "Best Adapted Screenplay",
+          "Best Animated Film",
+          "Best Director",
+          "Best Documentary",
+          "Best Film",
+          "Best Film Not in the English Language",
+          "Best Original Screenplay"
+        ]
+      },
+      {
+        "bodyId": "bafta",
+        "body": "BAFTA Film Awards",
+        "year": 2023,
+        "winnersFound": 11,
+        "expected": 11,
+        "uniqueFilms": 6,
+        "checked": 6,
+        "onVsee": 6,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Actor in a Leading Role",
+          "Best Actor in a Supporting Role",
+          "Best Actress in a Leading Role",
+          "Best Actress in a Supporting Role",
+          "Best Adapted Screenplay",
+          "Best Animated Film",
+          "Best Director",
+          "Best Documentary",
+          "Best Film",
+          "Best Film Not in the English Language",
+          "Best Original Screenplay"
+        ]
+      },
+      {
+        "bodyId": "bafta",
+        "body": "BAFTA Film Awards",
+        "year": 2024,
+        "winnersFound": 11,
+        "expected": 11,
+        "uniqueFilms": 8,
+        "checked": 8,
+        "onVsee": 8,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Actor in a Leading Role",
+          "Best Actor in a Supporting Role",
+          "Best Actress in a Leading Role",
+          "Best Actress in a Supporting Role",
+          "Best Adapted Screenplay",
+          "Best Animated Film",
+          "Best Director",
+          "Best Documentary",
+          "Best Film",
+          "Best Film Not in the English Language",
+          "Best Original Screenplay"
+        ]
+      },
+      {
+        "bodyId": "bafta",
+        "body": "BAFTA Film Awards",
+        "year": 2025,
+        "winnersFound": 11,
+        "expected": 11,
+        "uniqueFilms": 7,
+        "checked": 7,
+        "onVsee": 6,
+        "matchPercentOfChecked": 85.7,
+        "categories": [
+          "Best Actor in a Leading Role",
+          "Best Actor in a Supporting Role",
+          "Best Actress in a Leading Role",
+          "Best Actress in a Supporting Role",
+          "Best Adapted Screenplay",
+          "Best Animated Film",
+          "Best Director",
+          "Best Documentary",
+          "Best Film",
+          "Best Film Not in the English Language",
+          "Best Original Screenplay"
+        ]
+      },
+      {
+        "bodyId": "bafta",
+        "body": "BAFTA Film Awards",
+        "year": 2026,
+        "winnersFound": 11,
+        "expected": 11,
+        "uniqueFilms": 7,
+        "checked": 7,
+        "onVsee": 7,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Actor in a Leading Role",
+          "Best Actor in a Supporting Role",
+          "Best Actress in a Leading Role",
+          "Best Actress in a Supporting Role",
+          "Best Adapted Screenplay",
+          "Best Animated Film",
+          "Best Director",
+          "Best Documentary",
+          "Best Film",
+          "Best Film Not in the English Language",
+          "Best Original Screenplay"
+        ]
+      },
+      {
+        "bodyId": "cannes",
+        "body": "Cannes Film Festival",
+        "year": 2022,
+        "winnersFound": 10,
+        "expected": 8,
+        "uniqueFilms": 10,
+        "checked": 10,
+        "onVsee": 10,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Actor",
+          "Best Actress",
+          "Best Director",
+          "Best Screenplay",
+          "Cam\u00e9ra d'Or",
+          "Grand Prix",
+          "Jury Prize",
+          "Palme d'Or"
+        ]
+      },
+      {
+        "bodyId": "cannes",
+        "body": "Cannes Film Festival",
+        "year": 2023,
+        "winnersFound": 8,
+        "expected": 8,
+        "uniqueFilms": 8,
+        "checked": 8,
+        "onVsee": 8,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Actor",
+          "Best Actress",
+          "Best Director",
+          "Best Screenplay",
+          "Cam\u00e9ra d'Or",
+          "Grand Prix",
+          "Jury Prize",
+          "Palme d'Or"
+        ]
+      },
+      {
+        "bodyId": "cannes",
+        "body": "Cannes Film Festival",
+        "year": 2024,
+        "winnersFound": 8,
+        "expected": 8,
+        "uniqueFilms": 7,
+        "checked": 7,
+        "onVsee": 7,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Actor",
+          "Best Actress",
+          "Best Director",
+          "Best Screenplay",
+          "Cam\u00e9ra d'Or",
+          "Grand Prix",
+          "Jury Prize",
+          "Palme d'Or"
+        ]
+      },
+      {
+        "bodyId": "cannes",
+        "body": "Cannes Film Festival",
+        "year": 2025,
+        "winnersFound": 9,
+        "expected": 8,
+        "uniqueFilms": 9,
+        "checked": 9,
+        "onVsee": 8,
+        "matchPercentOfChecked": 88.9,
+        "categories": [
+          "Best Actor",
+          "Best Actress",
+          "Best Director",
+          "Best Screenplay",
+          "Cam\u00e9ra d'Or",
+          "Grand Prix",
+          "Jury Prize",
+          "Palme d'Or"
+        ]
+      },
+      {
+        "bodyId": "cannes",
+        "body": "Cannes Film Festival",
+        "year": 2026,
+        "winnersFound": 9,
+        "expected": 8,
+        "uniqueFilms": 9,
+        "checked": 9,
+        "onVsee": 2,
+        "matchPercentOfChecked": 22.2,
+        "categories": [
+          "Best Actor",
+          "Best Actress",
+          "Best Director",
+          "Best Screenplay",
+          "Cam\u00e9ra d'Or",
+          "Grand Prix",
+          "Jury Prize",
+          "Palme d'Or"
+        ]
+      },
+      {
+        "bodyId": "venice",
+        "body": "Venice Film Festival",
+        "year": 2022,
+        "winnersFound": 6,
+        "expected": 6,
+        "uniqueFilms": 5,
+        "checked": 5,
+        "onVsee": 4,
+        "matchPercentOfChecked": 80.0,
+        "categories": [
+          "Best Screenplay",
+          "Golden Lion",
+          "Grand Jury Prize",
+          "Silver Lion",
+          "Volpi Cup for Best Actor",
+          "Volpi Cup for Best Actress"
+        ]
+      },
+      {
+        "bodyId": "venice",
+        "body": "Venice Film Festival",
+        "year": 2023,
+        "winnersFound": 6,
+        "expected": 6,
+        "uniqueFilms": 6,
+        "checked": 6,
+        "onVsee": 6,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Screenplay",
+          "Golden Lion",
+          "Grand Jury Prize",
+          "Silver Lion",
+          "Volpi Cup for Best Actor",
+          "Volpi Cup for Best Actress"
+        ]
+      },
+      {
+        "bodyId": "venice",
+        "body": "Venice Film Festival",
+        "year": 2024,
+        "winnersFound": 6,
+        "expected": 6,
+        "uniqueFilms": 6,
+        "checked": 6,
+        "onVsee": 6,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Screenplay",
+          "Golden Lion",
+          "Grand Jury Prize",
+          "Silver Lion",
+          "Volpi Cup for Best Actor",
+          "Volpi Cup for Best Actress"
+        ]
+      },
+      {
+        "bodyId": "venice",
+        "body": "Venice Film Festival",
+        "year": 2025,
+        "winnersFound": 6,
+        "expected": 6,
+        "uniqueFilms": 6,
+        "checked": 6,
+        "onVsee": 5,
+        "matchPercentOfChecked": 83.3,
+        "categories": [
+          "Best Screenplay",
+          "Golden Lion",
+          "Grand Jury Prize",
+          "Silver Lion",
+          "Volpi Cup for Best Actor",
+          "Volpi Cup for Best Actress"
+        ]
+      },
+      {
+        "bodyId": "venice",
+        "body": "Venice Film Festival",
+        "year": 2026,
+        "winnersFound": 6,
+        "expected": 6,
+        "uniqueFilms": 5,
+        "checked": 5,
+        "onVsee": 2,
+        "matchPercentOfChecked": 40.0,
+        "categories": [
+          "Best Screenplay",
+          "Golden Lion",
+          "Grand Jury Prize",
+          "Silver Lion",
+          "Volpi Cup for Best Actor",
+          "Volpi Cup for Best Actress"
+        ]
+      },
+      {
+        "bodyId": "sundance",
+        "body": "Sundance Film Festival",
+        "year": 2022,
+        "winnersFound": 12,
+        "expected": 12,
+        "uniqueFilms": 12,
+        "checked": 12,
+        "onVsee": 10,
+        "matchPercentOfChecked": 83.3,
+        "categories": [
+          "Audience Award \u2014 U.S. Documentary",
+          "Audience Award \u2014 U.S. Dramatic",
+          "Audience Award \u2014 World Cinema Documentary",
+          "Audience Award \u2014 World Cinema Dramatic",
+          "Directing Award \u2014 U.S. Documentary",
+          "Directing Award \u2014 U.S. Dramatic",
+          "Directing Award \u2014 World Cinema Documentary",
+          "Directing Award \u2014 World Cinema Dramatic",
+          "Grand Jury Prize \u2014 U.S. Documentary",
+          "Grand Jury Prize \u2014 U.S. Dramatic",
+          "Grand Jury Prize \u2014 World Cinema Documentary",
+          "Grand Jury Prize \u2014 World Cinema Dramatic"
+        ]
+      },
+      {
+        "bodyId": "sundance",
+        "body": "Sundance Film Festival",
+        "year": 2023,
+        "winnersFound": 12,
+        "expected": 12,
+        "uniqueFilms": 12,
+        "checked": 12,
+        "onVsee": 9,
+        "matchPercentOfChecked": 75.0,
+        "categories": [
+          "Audience Award \u2014 U.S. Documentary",
+          "Audience Award \u2014 U.S. Dramatic",
+          "Audience Award \u2014 World Cinema Documentary",
+          "Audience Award \u2014 World Cinema Dramatic",
+          "Directing Award \u2014 U.S. Documentary",
+          "Directing Award \u2014 U.S. Dramatic",
+          "Directing Award \u2014 World Cinema Documentary",
+          "Directing Award \u2014 World Cinema Dramatic",
+          "Grand Jury Prize \u2014 U.S. Documentary",
+          "Grand Jury Prize \u2014 U.S. Dramatic",
+          "Grand Jury Prize \u2014 World Cinema Documentary",
+          "Grand Jury Prize \u2014 World Cinema Dramatic"
+        ]
+      },
+      {
+        "bodyId": "sundance",
+        "body": "Sundance Film Festival",
+        "year": 2024,
+        "winnersFound": 12,
+        "expected": 12,
+        "uniqueFilms": 10,
+        "checked": 10,
+        "onVsee": 8,
+        "matchPercentOfChecked": 80.0,
+        "categories": [
+          "Audience Award \u2014 U.S. Documentary",
+          "Audience Award \u2014 U.S. Dramatic",
+          "Audience Award \u2014 World Cinema Documentary",
+          "Audience Award \u2014 World Cinema Dramatic",
+          "Directing Award \u2014 U.S. Documentary",
+          "Directing Award \u2014 U.S. Dramatic",
+          "Directing Award \u2014 World Cinema Documentary",
+          "Directing Award \u2014 World Cinema Dramatic",
+          "Grand Jury Prize \u2014 U.S. Documentary",
+          "Grand Jury Prize \u2014 U.S. Dramatic",
+          "Grand Jury Prize \u2014 World Cinema Documentary",
+          "Grand Jury Prize \u2014 World Cinema Dramatic"
+        ]
+      },
+      {
+        "bodyId": "sundance",
+        "body": "Sundance Film Festival",
+        "year": 2025,
+        "winnersFound": 8,
+        "expected": 12,
+        "uniqueFilms": 8,
+        "checked": 8,
+        "onVsee": 8,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Audience Award \u2014 U.S. Documentary",
+          "Audience Award \u2014 U.S. Dramatic",
+          "Audience Award \u2014 World Cinema Documentary",
+          "Audience Award \u2014 World Cinema Dramatic",
+          "Grand Jury Prize \u2014 U.S. Documentary",
+          "Grand Jury Prize \u2014 U.S. Dramatic",
+          "Grand Jury Prize \u2014 World Cinema Documentary",
+          "Grand Jury Prize \u2014 World Cinema Dramatic"
+        ]
+      },
+      {
+        "bodyId": "sundance",
+        "body": "Sundance Film Festival",
+        "year": 2026,
+        "winnersFound": 12,
+        "expected": 12,
+        "uniqueFilms": 10,
+        "checked": 10,
+        "onVsee": 2,
+        "matchPercentOfChecked": 20.0,
+        "categories": [
+          "Audience Award \u2014 U.S. Documentary",
+          "Audience Award \u2014 U.S. Dramatic",
+          "Audience Award \u2014 World Cinema Documentary",
+          "Audience Award \u2014 World Cinema Dramatic",
+          "Directing Award \u2014 U.S. Documentary",
+          "Directing Award \u2014 U.S. Dramatic",
+          "Directing Award \u2014 World Cinema Documentary",
+          "Directing Award \u2014 World Cinema Dramatic",
+          "Grand Jury Prize \u2014 U.S. Documentary",
+          "Grand Jury Prize \u2014 U.S. Dramatic",
+          "Grand Jury Prize \u2014 World Cinema Documentary",
+          "Grand Jury Prize \u2014 World Cinema Dramatic"
+        ]
+      },
+      {
+        "bodyId": "berlin",
+        "body": "Berlin International Film Festival",
+        "year": 2022,
+        "winnersFound": 7,
+        "expected": 7,
+        "uniqueFilms": 6,
+        "checked": 6,
+        "onVsee": 4,
+        "matchPercentOfChecked": 66.7,
+        "categories": [
+          "Golden Bear",
+          "Silver Bear Grand Jury Prize",
+          "Silver Bear Jury Prize",
+          "Silver Bear for Best Director",
+          "Silver Bear for Best Leading Performance",
+          "Silver Bear for Best Screenplay",
+          "Silver Bear for Best Supporting Performance"
+        ]
+      },
+      {
+        "bodyId": "berlin",
+        "body": "Berlin International Film Festival",
+        "year": 2023,
+        "winnersFound": 7,
+        "expected": 7,
+        "uniqueFilms": 7,
+        "checked": 7,
+        "onVsee": 6,
+        "matchPercentOfChecked": 85.7,
+        "categories": [
+          "Golden Bear",
+          "Silver Bear Grand Jury Prize",
+          "Silver Bear Jury Prize",
+          "Silver Bear for Best Director",
+          "Silver Bear for Best Leading Performance",
+          "Silver Bear for Best Screenplay",
+          "Silver Bear for Best Supporting Performance"
+        ]
+      },
+      {
+        "bodyId": "berlin",
+        "body": "Berlin International Film Festival",
+        "year": 2024,
+        "winnersFound": 7,
+        "expected": 7,
+        "uniqueFilms": 7,
+        "checked": 7,
+        "onVsee": 7,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Golden Bear",
+          "Silver Bear Grand Jury Prize",
+          "Silver Bear Jury Prize",
+          "Silver Bear for Best Director",
+          "Silver Bear for Best Leading Performance",
+          "Silver Bear for Best Screenplay",
+          "Silver Bear for Best Supporting Performance"
+        ]
+      },
+      {
+        "bodyId": "berlin",
+        "body": "Berlin International Film Festival",
+        "year": 2025,
+        "winnersFound": 7,
+        "expected": 7,
+        "uniqueFilms": 7,
+        "checked": 7,
+        "onVsee": 6,
+        "matchPercentOfChecked": 85.7,
+        "categories": [
+          "Golden Bear",
+          "Silver Bear Grand Jury Prize",
+          "Silver Bear Jury Prize",
+          "Silver Bear for Best Director",
+          "Silver Bear for Best Leading Performance",
+          "Silver Bear for Best Screenplay",
+          "Silver Bear for Best Supporting Performance"
+        ]
+      },
+      {
+        "bodyId": "berlin",
+        "body": "Berlin International Film Festival",
+        "year": 2026,
+        "winnersFound": 7,
+        "expected": 7,
+        "uniqueFilms": 6,
+        "checked": 6,
+        "onVsee": 4,
+        "matchPercentOfChecked": 66.7,
+        "categories": [
+          "Golden Bear",
+          "Silver Bear Grand Jury Prize",
+          "Silver Bear Jury Prize",
+          "Silver Bear for Best Director",
+          "Silver Bear for Best Leading Performance",
+          "Silver Bear for Best Screenplay",
+          "Silver Bear for Best Supporting Performance"
+        ]
+      },
+      {
+        "bodyId": "afa",
+        "body": "Asian Film Awards",
+        "year": 2022,
+        "winnersFound": 0,
+        "expected": 5,
+        "uniqueFilms": 0,
+        "checked": 0,
+        "onVsee": 0,
+        "matchPercentOfChecked": null,
+        "categories": []
+      },
+      {
+        "bodyId": "afa",
+        "body": "Asian Film Awards",
+        "year": 2023,
+        "winnersFound": 0,
+        "expected": 5,
+        "uniqueFilms": 0,
+        "checked": 0,
+        "onVsee": 0,
+        "matchPercentOfChecked": null,
+        "categories": []
+      },
+      {
+        "bodyId": "afa",
+        "body": "Asian Film Awards",
+        "year": 2024,
+        "winnersFound": 5,
+        "expected": 5,
+        "uniqueFilms": 5,
+        "checked": 5,
+        "onVsee": 4,
+        "matchPercentOfChecked": 80.0,
+        "categories": [
+          "Best Actor",
+          "Best Actress",
+          "Best Director",
+          "Best Film",
+          "Best Screenplay"
+        ]
+      },
+      {
+        "bodyId": "afa",
+        "body": "Asian Film Awards",
+        "year": 2025,
+        "winnersFound": 5,
+        "expected": 5,
+        "uniqueFilms": 5,
+        "checked": 5,
+        "onVsee": 4,
+        "matchPercentOfChecked": 80.0,
+        "categories": [
+          "Best Actor",
+          "Best Actress",
+          "Best Director",
+          "Best Film",
+          "Best Screenplay"
+        ]
+      },
+      {
+        "bodyId": "afa",
+        "body": "Asian Film Awards",
+        "year": 2026,
+        "winnersFound": 0,
+        "expected": 5,
+        "uniqueFilms": 0,
+        "checked": 0,
+        "onVsee": 0,
+        "matchPercentOfChecked": null,
+        "categories": []
+      },
+      {
+        "bodyId": "horse",
+        "body": "Golden Horse Awards",
+        "year": 2022,
+        "winnersFound": 5,
+        "expected": 5,
+        "uniqueFilms": 4,
+        "checked": 4,
+        "onVsee": 1,
+        "matchPercentOfChecked": 25.0,
+        "categories": [
+          "Best Director",
+          "Best Leading Actor",
+          "Best Leading Actress",
+          "Best Narrative Feature",
+          "Best Original Screenplay"
+        ]
+      },
+      {
+        "bodyId": "horse",
+        "body": "Golden Horse Awards",
+        "year": 2023,
+        "winnersFound": 5,
+        "expected": 5,
+        "uniqueFilms": 5,
+        "checked": 5,
+        "onVsee": 2,
+        "matchPercentOfChecked": 40.0,
+        "categories": [
+          "Best Director",
+          "Best Leading Actor",
+          "Best Leading Actress",
+          "Best Narrative Feature",
+          "Best Original Screenplay"
+        ]
+      },
+      {
+        "bodyId": "horse",
+        "body": "Golden Horse Awards",
+        "year": 2024,
+        "winnersFound": 5,
+        "expected": 5,
+        "uniqueFilms": 4,
+        "checked": 4,
+        "onVsee": 4,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Director",
+          "Best Leading Actor",
+          "Best Leading Actress",
+          "Best Narrative Feature",
+          "Best Original Screenplay"
+        ]
+      },
+      {
+        "bodyId": "horse",
+        "body": "Golden Horse Awards",
+        "year": 2025,
+        "winnersFound": 5,
+        "expected": 5,
+        "uniqueFilms": 4,
+        "checked": 4,
+        "onVsee": 1,
+        "matchPercentOfChecked": 25.0,
+        "categories": [
+          "Best Director",
+          "Best Leading Actor",
+          "Best Leading Actress",
+          "Best Narrative Feature",
+          "Best Original Screenplay"
+        ]
+      },
+      {
+        "bodyId": "horse",
+        "body": "Golden Horse Awards",
+        "year": 2026,
+        "winnersFound": 5,
+        "expected": 5,
+        "uniqueFilms": 3,
+        "checked": 3,
+        "onVsee": 1,
+        "matchPercentOfChecked": 33.3,
+        "categories": [
+          "Best Director",
+          "Best Leading Actor",
+          "Best Leading Actress",
+          "Best Narrative Feature",
+          "Best Original Screenplay"
+        ]
+      },
+      {
+        "bodyId": "busan",
+        "body": "Busan International Film Festival",
+        "year": 2022,
+        "winnersFound": 5,
+        "expected": null,
+        "uniqueFilms": 5,
+        "checked": 5,
+        "onVsee": 0,
+        "matchPercentOfChecked": 0.0,
+        "categories": [
+          "Kim Jiseok Award",
+          "New Currents"
+        ]
+      },
+      {
+        "bodyId": "busan",
+        "body": "Busan International Film Festival",
+        "year": 2023,
+        "winnersFound": 6,
+        "expected": null,
+        "uniqueFilms": 6,
+        "checked": 6,
+        "onVsee": 2,
+        "matchPercentOfChecked": 33.3,
+        "categories": [
+          "Kim Jiseok Award",
+          "New Currents"
+        ]
+      },
+      {
+        "bodyId": "busan",
+        "body": "Busan International Film Festival",
+        "year": 2024,
+        "winnersFound": 4,
+        "expected": null,
+        "uniqueFilms": 4,
+        "checked": 4,
+        "onVsee": 1,
+        "matchPercentOfChecked": 25.0,
+        "categories": [
+          "Kim Jiseok Award",
+          "New Currents"
+        ]
+      },
+      {
+        "bodyId": "busan",
+        "body": "Busan International Film Festival",
+        "year": 2025,
+        "winnersFound": 1,
+        "expected": null,
+        "uniqueFilms": 1,
+        "checked": 1,
+        "onVsee": 0,
+        "matchPercentOfChecked": 0.0,
+        "categories": [
+          "New Currents"
+        ]
+      },
+      {
+        "bodyId": "busan",
+        "body": "Busan International Film Festival",
+        "year": 2026,
+        "winnersFound": 2,
+        "expected": null,
+        "uniqueFilms": 2,
+        "checked": 2,
+        "onVsee": 0,
+        "matchPercentOfChecked": 0.0,
+        "categories": [
+          "New Currents"
+        ]
+      },
+      {
+        "bodyId": "tokyo",
+        "body": "Tokyo International Film Festival",
+        "year": 2022,
+        "winnersFound": 1,
+        "expected": 4,
+        "uniqueFilms": 1,
+        "checked": 1,
+        "onVsee": 0,
+        "matchPercentOfChecked": 0.0,
+        "categories": [
+          "Tokyo Grand Prix"
+        ]
+      },
+      {
+        "bodyId": "tokyo",
+        "body": "Tokyo International Film Festival",
+        "year": 2023,
+        "winnersFound": 4,
+        "expected": 4,
+        "uniqueFilms": 4,
+        "checked": 4,
+        "onVsee": 2,
+        "matchPercentOfChecked": 50.0,
+        "categories": [
+          "Best Actor",
+          "Best Actress",
+          "Best Director",
+          "Tokyo Grand Prix"
+        ]
+      },
+      {
+        "bodyId": "tokyo",
+        "body": "Tokyo International Film Festival",
+        "year": 2024,
+        "winnersFound": 4,
+        "expected": 4,
+        "uniqueFilms": 2,
+        "checked": 2,
+        "onVsee": 2,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Actor",
+          "Best Actress",
+          "Best Director",
+          "Grand Prix/The Governor of Tokyo Award"
+        ]
+      },
+      {
+        "bodyId": "tokyo",
+        "body": "Tokyo International Film Festival",
+        "year": 2025,
+        "winnersFound": 1,
+        "expected": 4,
+        "uniqueFilms": 1,
+        "checked": 1,
+        "onVsee": 1,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Tokyo Grand Prix, (The Governor of Tokyo Award)"
+        ]
+      },
+      {
+        "bodyId": "tokyo",
+        "body": "Tokyo International Film Festival",
+        "year": 2026,
+        "winnersFound": 1,
+        "expected": 4,
+        "uniqueFilms": 1,
+        "checked": 1,
+        "onVsee": 0,
+        "matchPercentOfChecked": 0.0,
+        "categories": [
+          "Tokyo Grand Prix, (The Governor of Tokyo Award)"
+        ]
+      },
+      {
+        "bodyId": "ariel",
+        "body": "Ariel Awards",
+        "year": 2022,
+        "winnersFound": 0,
+        "expected": 5,
+        "uniqueFilms": 0,
+        "checked": 0,
+        "onVsee": 0,
+        "matchPercentOfChecked": null,
+        "categories": []
+      },
+      {
+        "bodyId": "ariel",
+        "body": "Ariel Awards",
+        "year": 2023,
+        "winnersFound": 5,
+        "expected": 5,
+        "uniqueFilms": 4,
+        "checked": 4,
+        "onVsee": 3,
+        "matchPercentOfChecked": 75.0,
+        "categories": [
+          "Best Actor",
+          "Best Actress",
+          "Best Director",
+          "Best Original Screenplay",
+          "Best Picture"
+        ]
+      },
+      {
+        "bodyId": "ariel",
+        "body": "Ariel Awards",
+        "year": 2024,
+        "winnersFound": 5,
+        "expected": 5,
+        "uniqueFilms": 3,
+        "checked": 3,
+        "onVsee": 1,
+        "matchPercentOfChecked": 33.3,
+        "categories": [
+          "Best Actor",
+          "Best Actress",
+          "Best Director",
+          "Best Original Screenplay",
+          "Best Picture"
+        ]
+      },
+      {
+        "bodyId": "ariel",
+        "body": "Ariel Awards",
+        "year": 2025,
+        "winnersFound": 5,
+        "expected": 5,
+        "uniqueFilms": 3,
+        "checked": 3,
+        "onVsee": 3,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Actor",
+          "Best Actress",
+          "Best Director",
+          "Best Original Screenplay",
+          "Best Picture"
+        ]
+      },
+      {
+        "bodyId": "ariel",
+        "body": "Ariel Awards",
+        "year": 2026,
+        "winnersFound": 6,
+        "expected": 5,
+        "uniqueFilms": 4,
+        "checked": 4,
+        "onVsee": 2,
+        "matchPercentOfChecked": 50.0,
+        "categories": [
+          "Best Actor",
+          "Best Actress",
+          "Best Director",
+          "Best Original Screenplay",
+          "Best Picture"
+        ]
+      },
+      {
+        "bodyId": "guadalajara",
+        "body": "FICG Guadalajara",
+        "year": 2022,
+        "winnersFound": 0,
+        "expected": 2,
+        "uniqueFilms": 0,
+        "checked": 0,
+        "onVsee": 0,
+        "matchPercentOfChecked": null,
+        "categories": []
+      },
+      {
+        "bodyId": "guadalajara",
+        "body": "FICG Guadalajara",
+        "year": 2023,
+        "winnersFound": 2,
+        "expected": 2,
+        "uniqueFilms": 2,
+        "checked": 2,
+        "onVsee": 1,
+        "matchPercentOfChecked": 50.0,
+        "categories": [
+          "Best Ibero-American Film",
+          "Mezcal Award for Best Mexican Film"
+        ]
+      },
+      {
+        "bodyId": "guadalajara",
+        "body": "FICG Guadalajara",
+        "year": 2024,
+        "winnersFound": 1,
+        "expected": 2,
+        "uniqueFilms": 1,
+        "checked": 1,
+        "onVsee": 0,
+        "matchPercentOfChecked": 0.0,
+        "categories": [
+          "Best Ibero-American Film"
+        ]
+      },
+      {
+        "bodyId": "guadalajara",
+        "body": "FICG Guadalajara",
+        "year": 2025,
+        "winnersFound": 1,
+        "expected": 2,
+        "uniqueFilms": 1,
+        "checked": 1,
+        "onVsee": 1,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Ibero-American Film"
+        ]
+      },
+      {
+        "bodyId": "guadalajara",
+        "body": "FICG Guadalajara",
+        "year": 2026,
+        "winnersFound": 1,
+        "expected": 2,
+        "uniqueFilms": 1,
+        "checked": 1,
+        "onVsee": 0,
+        "matchPercentOfChecked": 0.0,
+        "categories": [
+          "Mezcal Award for Best Mexican Film"
+        ]
+      },
+      {
+        "bodyId": "morelia",
+        "body": "Morelia International Film Festival",
+        "year": 2022,
+        "winnersFound": 0,
+        "expected": 2,
+        "uniqueFilms": 0,
+        "checked": 0,
+        "onVsee": 0,
+        "matchPercentOfChecked": null,
+        "categories": []
+      },
+      {
+        "bodyId": "morelia",
+        "body": "Morelia International Film Festival",
+        "year": 2023,
+        "winnersFound": 0,
+        "expected": 2,
+        "uniqueFilms": 0,
+        "checked": 0,
+        "onVsee": 0,
+        "matchPercentOfChecked": null,
+        "categories": []
+      },
+      {
+        "bodyId": "morelia",
+        "body": "Morelia International Film Festival",
+        "year": 2024,
+        "winnersFound": 2,
+        "expected": 2,
+        "uniqueFilms": 2,
+        "checked": 2,
+        "onVsee": 1,
+        "matchPercentOfChecked": 50.0,
+        "categories": [
+          "Best Mexican Documentary",
+          "Best Mexican Feature"
+        ]
+      },
+      {
+        "bodyId": "morelia",
+        "body": "Morelia International Film Festival",
+        "year": 2025,
+        "winnersFound": 2,
+        "expected": 2,
+        "uniqueFilms": 2,
+        "checked": 2,
+        "onVsee": 0,
+        "matchPercentOfChecked": 0.0,
+        "categories": [
+          "Best Mexican Documentary",
+          "Best Mexican Feature"
+        ]
+      },
+      {
+        "bodyId": "morelia",
+        "body": "Morelia International Film Festival",
+        "year": 2026,
+        "winnersFound": 1,
+        "expected": 2,
+        "uniqueFilms": 1,
+        "checked": 1,
+        "onVsee": 0,
+        "matchPercentOfChecked": 0.0,
+        "categories": [
+          "Best Mexican Feature"
+        ]
+      },
+      {
+        "bodyId": "platino",
+        "body": "Platino Awards",
+        "year": 2022,
+        "winnersFound": 4,
+        "expected": 4,
+        "uniqueFilms": 2,
+        "checked": 2,
+        "onVsee": 2,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Actor",
+          "Best Actress",
+          "Best Director",
+          "Best Ibero-American Film"
+        ]
+      },
+      {
+        "bodyId": "platino",
+        "body": "Platino Awards",
+        "year": 2023,
+        "winnersFound": 4,
+        "expected": 4,
+        "uniqueFilms": 3,
+        "checked": 3,
+        "onVsee": 2,
+        "matchPercentOfChecked": 66.7,
+        "categories": [
+          "Best Actor",
+          "Best Actress",
+          "Best Director",
+          "Best Ibero-American Film"
+        ]
+      },
+      {
+        "bodyId": "platino",
+        "body": "Platino Awards",
+        "year": 2024,
+        "winnersFound": 4,
+        "expected": 4,
+        "uniqueFilms": 2,
+        "checked": 2,
+        "onVsee": 2,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Actor",
+          "Best Actress",
+          "Best Director",
+          "Best Ibero-American Film"
+        ]
+      },
+      {
+        "bodyId": "platino",
+        "body": "Platino Awards",
+        "year": 2025,
+        "winnersFound": 4,
+        "expected": 4,
+        "uniqueFilms": 2,
+        "checked": 2,
+        "onVsee": 2,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Actor",
+          "Best Actress",
+          "Best Director",
+          "Best Ibero-American Film"
+        ]
+      },
+      {
+        "bodyId": "platino",
+        "body": "Platino Awards",
+        "year": 2026,
+        "winnersFound": 4,
+        "expected": 4,
+        "uniqueFilms": 2,
+        "checked": 2,
+        "onVsee": 2,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Actor",
+          "Best Actress",
+          "Best Director",
+          "Best Ibero-American Film"
+        ]
+      },
+      {
+        "bodyId": "mar-del-plata",
+        "body": "Mar del Plata Film Festival",
+        "year": 2022,
+        "winnersFound": 1,
+        "expected": 1,
+        "uniqueFilms": 1,
+        "checked": 1,
+        "onVsee": 1,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Golden \u00c1stor"
+        ]
+      },
+      {
+        "bodyId": "mar-del-plata",
+        "body": "Mar del Plata Film Festival",
+        "year": 2023,
+        "winnersFound": 1,
+        "expected": 1,
+        "uniqueFilms": 1,
+        "checked": 1,
+        "onVsee": 1,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Golden \u00c1stor"
+        ]
+      },
+      {
+        "bodyId": "mar-del-plata",
+        "body": "Mar del Plata Film Festival",
+        "year": 2024,
+        "winnersFound": 1,
+        "expected": 1,
+        "uniqueFilms": 1,
+        "checked": 1,
+        "onVsee": 1,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Golden \u00c1stor"
+        ]
+      },
+      {
+        "bodyId": "mar-del-plata",
+        "body": "Mar del Plata Film Festival",
+        "year": 2025,
+        "winnersFound": 1,
+        "expected": 1,
+        "uniqueFilms": 1,
+        "checked": 1,
+        "onVsee": 1,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Golden \u00c1stor"
+        ]
+      },
+      {
+        "bodyId": "mar-del-plata",
+        "body": "Mar del Plata Film Festival",
+        "year": 2026,
+        "winnersFound": 0,
+        "expected": 1,
+        "uniqueFilms": 0,
+        "checked": 0,
+        "onVsee": 0,
+        "matchPercentOfChecked": null,
+        "categories": []
+      },
+      {
+        "bodyId": "fenavid",
+        "body": "FENAVID",
+        "year": 2022,
+        "winnersFound": 0,
+        "expected": null,
+        "uniqueFilms": 0,
+        "checked": 0,
+        "onVsee": 0,
+        "matchPercentOfChecked": null,
+        "categories": []
+      },
+      {
+        "bodyId": "fenavid",
+        "body": "FENAVID",
+        "year": 2023,
+        "winnersFound": 0,
+        "expected": null,
+        "uniqueFilms": 0,
+        "checked": 0,
+        "onVsee": 0,
+        "matchPercentOfChecked": null,
+        "categories": []
+      },
+      {
+        "bodyId": "fenavid",
+        "body": "FENAVID",
+        "year": 2024,
+        "winnersFound": 0,
+        "expected": null,
+        "uniqueFilms": 0,
+        "checked": 0,
+        "onVsee": 0,
+        "matchPercentOfChecked": null,
+        "categories": []
+      },
+      {
+        "bodyId": "fenavid",
+        "body": "FENAVID",
+        "year": 2025,
+        "winnersFound": 0,
+        "expected": null,
+        "uniqueFilms": 0,
+        "checked": 0,
+        "onVsee": 0,
+        "matchPercentOfChecked": null,
+        "categories": []
+      },
+      {
+        "bodyId": "fenavid",
+        "body": "FENAVID",
+        "year": 2026,
+        "winnersFound": 6,
+        "expected": null,
+        "uniqueFilms": 5,
+        "checked": 5,
+        "onVsee": 0,
+        "matchPercentOfChecked": 0.0,
+        "categories": [
+          "Audience Award",
+          "Best Bolivian Documentary",
+          "Best Documentary Feature",
+          "Best Fiction Feature",
+          "SIGNIS Award for Documentary Feature",
+          "SIGNIS Award for Fiction Feature"
+        ]
+      },
+      {
+        "bodyId": "ifta",
+        "body": "IFTA Film & Drama Awards",
+        "year": 2022,
+        "winnersFound": 1,
+        "expected": 5,
+        "uniqueFilms": 1,
+        "checked": 1,
+        "onVsee": 0,
+        "matchPercentOfChecked": 0.0,
+        "categories": [
+          "Best film"
+        ]
+      },
+      {
+        "bodyId": "ifta",
+        "body": "IFTA Film & Drama Awards",
+        "year": 2023,
+        "winnersFound": 5,
+        "expected": 5,
+        "uniqueFilms": 5,
+        "checked": 5,
+        "onVsee": 4,
+        "matchPercentOfChecked": 80.0,
+        "categories": [
+          "Best Actor in a Lead Role",
+          "Best Actress in a Lead Role",
+          "Best Director",
+          "Best Film",
+          "Best Script"
+        ]
+      },
+      {
+        "bodyId": "ifta",
+        "body": "IFTA Film & Drama Awards",
+        "year": 2024,
+        "winnersFound": 5,
+        "expected": 5,
+        "uniqueFilms": 3,
+        "checked": 3,
+        "onVsee": 3,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Actor in a Lead Role",
+          "Best Actress in a Lead Role",
+          "Best Director",
+          "Best Film",
+          "Best Script"
+        ]
+      },
+      {
+        "bodyId": "ifta",
+        "body": "IFTA Film & Drama Awards",
+        "year": 2025,
+        "winnersFound": 5,
+        "expected": 5,
+        "uniqueFilms": 3,
+        "checked": 3,
+        "onVsee": 3,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Director",
+          "Best Film",
+          "Best Lead Actor",
+          "Best Lead Actress",
+          "Best Script"
+        ]
+      },
+      {
+        "bodyId": "ifta",
+        "body": "IFTA Film & Drama Awards",
+        "year": 2026,
+        "winnersFound": 5,
+        "expected": 5,
+        "uniqueFilms": 3,
+        "checked": 3,
+        "onVsee": 3,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Director",
+          "Best Film",
+          "Best Lead Actor",
+          "Best Lead Actress",
+          "Best Script"
+        ]
+      },
+      {
+        "bodyId": "galway",
+        "body": "Galway Film Fleadh",
+        "year": 2022,
+        "winnersFound": 1,
+        "expected": null,
+        "uniqueFilms": 1,
+        "checked": 1,
+        "onVsee": 1,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Irish Feature"
+        ]
+      },
+      {
+        "bodyId": "galway",
+        "body": "Galway Film Fleadh",
+        "year": 2023,
+        "winnersFound": 1,
+        "expected": null,
+        "uniqueFilms": 1,
+        "checked": 1,
+        "onVsee": 1,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Irish Feature"
+        ]
+      },
+      {
+        "bodyId": "galway",
+        "body": "Galway Film Fleadh",
+        "year": 2024,
+        "winnersFound": 2,
+        "expected": null,
+        "uniqueFilms": 2,
+        "checked": 2,
+        "onVsee": 2,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Audience Award",
+          "Best Irish Feature"
+        ]
+      },
+      {
+        "bodyId": "galway",
+        "body": "Galway Film Fleadh",
+        "year": 2025,
+        "winnersFound": 1,
+        "expected": null,
+        "uniqueFilms": 1,
+        "checked": 1,
+        "onVsee": 1,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Best Irish Feature"
+        ]
+      },
+      {
+        "bodyId": "galway",
+        "body": "Galway Film Fleadh",
+        "year": 2026,
+        "winnersFound": 0,
+        "expected": null,
+        "uniqueFilms": 0,
+        "checked": 0,
+        "onVsee": 0,
+        "matchPercentOfChecked": null,
+        "categories": []
+      },
+      {
+        "bodyId": "dublin",
+        "body": "Dublin International Film Festival",
+        "year": 2022,
+        "winnersFound": 0,
+        "expected": null,
+        "uniqueFilms": 0,
+        "checked": 0,
+        "onVsee": 0,
+        "matchPercentOfChecked": null,
+        "categories": []
+      },
+      {
+        "bodyId": "dublin",
+        "body": "Dublin International Film Festival",
+        "year": 2023,
+        "winnersFound": 1,
+        "expected": null,
+        "uniqueFilms": 1,
+        "checked": 1,
+        "onVsee": 1,
+        "matchPercentOfChecked": 100.0,
+        "categories": [
+          "Dublin Film Critics' Circle Best Irish Film"
+        ]
+      },
+      {
+        "bodyId": "dublin",
+        "body": "Dublin International Film Festival",
+        "year": 2024,
+        "winnersFound": 0,
+        "expected": null,
+        "uniqueFilms": 0,
+        "checked": 0,
+        "onVsee": 0,
+        "matchPercentOfChecked": null,
+        "categories": []
+      },
+      {
+        "bodyId": "dublin",
+        "body": "Dublin International Film Festival",
+        "year": 2025,
+        "winnersFound": 2,
+        "expected": null,
+        "uniqueFilms": 2,
+        "checked": 2,
+        "onVsee": 1,
+        "matchPercentOfChecked": 50.0,
+        "categories": [
+          "Audience Award",
+          "Dublin Film Critics' Circle Best Irish Film"
+        ]
+      },
+      {
+        "bodyId": "dublin",
+        "body": "Dublin International Film Festival",
+        "year": 2026,
+        "winnersFound": 0,
+        "expected": null,
+        "uniqueFilms": 0,
+        "checked": 0,
+        "onVsee": 0,
+        "matchPercentOfChecked": null,
+        "categories": []
+      }
+    ],
+    "slotNotes": {
+      "oscars": "Picture, directing, four acting awards, original and adapted screenplay, international, animated, documentary.",
+      "globes": "Drama and musical/comedy pictures, animated picture, non-English picture, director, screenplay, four lead acting awards, two supporting awards. Documentary is not in the allow-list.",
+      "bafta": "Best film, director, four acting awards, original and adapted screenplay, film not in English, animated, documentary.",
+      "cannes": "Palme d'Or, Grand Prix, Jury Prize, director, actor, actress, screenplay, Cam\u00e9ra d'Or. Competition titles are not in this count.",
+      "venice": "Golden Lion, Grand Jury Prize, Silver Lion, both Volpi Cups, screenplay.",
+      "sundance": "Jury and audience for U.S. dramatic, U.S. documentary, world dramatic, and world documentary, plus four directing awards.",
+      "berlin": "Golden Bear, Grand Jury Prize, Jury Prize, director, leading performance, supporting performance, screenplay.",
+      "afa": "Best film, director, actor, actress, screenplay.",
+      "horse": "Best narrative feature, director, leading actor, leading actress, original screenplay.",
+      "busan": "New Currents and Kim Jiseok. The page often names more than one film. No fixed slot count.",
+      "tokyo": "Grand Prix, director, actor, actress.",
+      "ariel": "Best picture, director, actor, actress, original screenplay.",
+      "guadalajara": "Mezcal best Mexican feature and the Ibero-American feature prize.",
+      "morelia": "Top Mexican feature and top Mexican documentary.",
+      "platino": "Best Ibero-American film, director, actor, actress.",
+      "mar-del-plata": "Golden \u00c1stor for best film.",
+      "fenavid": "Feature prizes only. A full year was not verified, so there is no expected slot count.",
+      "ifta": "Best film, director, lead actor, lead actress, script.",
+      "galway": "Best Irish Feature every year we could verify, plus the Audience Award only when the archive names it.",
+      "dublin": "Audience Award and Dublin Film Critics' Circle Best Irish Film, only when a page names them."
+    }
+  },
+  "graph": {
+    "titles": 3596,
+    "eraTags": 2411,
+    "geoTags": 11098,
+    "perEra": [
+      {
+        "id": "seventies-eighties",
+        "name": "The 70s and 80s",
+        "parentId": "twentieth",
+        "titles": 198
+      },
+      {
+        "id": "roaring-20s",
+        "name": "Roaring 20s and Depression",
+        "parentId": "twentieth",
+        "titles": 191
+      },
+      {
+        "id": "far-future",
+        "name": "Far future",
+        "parentId": "future",
+        "titles": 145
+      },
+      {
+        "id": "ai-era",
+        "name": "AI era",
+        "parentId": "technology",
+        "titles": 121
+      },
+      {
+        "id": "ww2",
+        "name": "World War II",
+        "parentId": "twentieth",
+        "titles": 119
+      },
+      {
+        "id": "medieval",
+        "name": "Medieval Europe",
+        "parentId": null,
+        "titles": 116
+      },
+      {
+        "id": "civil-war",
+        "name": "American Civil War",
+        "parentId": null,
+        "titles": 111
+      },
+      {
+        "id": "cold-war",
+        "name": "Cold War",
+        "parentId": "twentieth",
+        "titles": 109
+      },
+      {
+        "id": "napoleonic",
+        "name": "Napoleonic",
+        "parentId": null,
+        "titles": 109
+      },
+      {
+        "id": "vietnam",
+        "name": "Vietnam War",
+        "parentId": "twentieth",
+        "titles": 105
+      },
+      {
+        "id": "exploration",
+        "name": "Age of Exploration and Pirates",
+        "parentId": null,
+        "titles": 100
+      },
+      {
+        "id": "social-media",
+        "name": "Social media and smartphones",
+        "parentId": "technology",
+        "titles": 100
+      },
+      {
+        "id": "ww2-pacific",
+        "name": "WW2 Pacific",
+        "parentId": "ww2",
+        "titles": 100
+      },
+      {
+        "id": "ancient-rome",
+        "name": "Ancient Rome",
+        "parentId": "ancient-world",
+        "titles": 99
+      },
+      {
+        "id": "korean-war",
+        "name": "Korean War",
+        "parentId": "twentieth",
+        "titles": 92
+      },
+      {
+        "id": "gulf-wars",
+        "name": "Gulf War, Iraq, and Afghanistan",
+        "parentId": null,
+        "titles": 79
+      },
+      {
+        "id": "future",
+        "name": "Future",
+        "parentId": null,
+        "titles": 75
+      },
+      {
+        "id": "post-apocalyptic",
+        "name": "Post-apocalyptic",
+        "parentId": "future",
+        "titles": 65
+      },
+      {
+        "id": "holocaust",
+        "name": "Holocaust",
+        "parentId": "ww2",
+        "titles": 63
+      },
+      {
+        "id": "ancient-greece",
+        "name": "Ancient Greece",
+        "parentId": "ancient-world",
+        "titles": 61
+      },
+      {
+        "id": "technology",
+        "name": "Technology",
+        "parentId": null,
+        "titles": 52
+      },
+      {
+        "id": "ancient-egypt",
+        "name": "Ancient Egypt",
+        "parentId": "ancient-world",
+        "titles": 35
+      },
+      {
+        "id": "feudal-japan",
+        "name": "Feudal Japan and Samurai",
+        "parentId": null,
+        "titles": 34
+      },
+      {
+        "id": "renaissance",
+        "name": "Renaissance and Tudor",
+        "parentId": null,
+        "titles": 32
+      },
+      {
+        "id": "civil-rights",
+        "name": "Civil Rights era",
+        "parentId": "twentieth",
+        "titles": 29
+      },
+      {
+        "id": "prehistoric",
+        "name": "Prehistoric",
+        "parentId": null,
+        "titles": 28
+      },
+      {
+        "id": "near-future",
+        "name": "Near future",
+        "parentId": "future",
+        "titles": 20
+      },
+      {
+        "id": "ww1",
+        "name": "World War I",
+        "parentId": "twentieth",
+        "titles": 16
+      },
+      {
+        "id": "distant-future",
+        "name": "Distant or cosmic future",
+        "parentId": "future",
+        "titles": 3
+      },
+      {
+        "id": "crusades",
+        "name": "The Crusades",
+        "parentId": "medieval",
+        "titles": 3
+      },
+      {
+        "id": "imperial-china",
+        "name": "Imperial China",
+        "parentId": null,
+        "titles": 1
+      },
+      {
+        "id": "twentieth",
+        "name": "20th century",
+        "parentId": null,
+        "titles": 0
+      },
+      {
+        "id": "war-on-terror",
+        "name": "9/11 and the War on Terror",
+        "parentId": null,
+        "titles": 0
+      },
+      {
+        "id": "american-revolution",
+        "name": "American Revolution",
+        "parentId": null,
+        "titles": 0
+      },
+      {
+        "id": "ancient-world",
+        "name": "Ancient World",
+        "parentId": null,
+        "titles": 0
+      },
+      {
+        "id": "biblical",
+        "name": "Biblical era",
+        "parentId": null,
+        "titles": 0
+      },
+      {
+        "id": "dot-com",
+        "name": "Dot-com era",
+        "parentId": "technology",
+        "titles": 0
+      },
+      {
+        "id": "silicon-valley",
+        "name": "Early Silicon Valley",
+        "parentId": "technology",
+        "titles": 0
+      },
+      {
+        "id": "pc-internet",
+        "name": "Personal computer and the 90s internet",
+        "parentId": "technology",
+        "titles": 0
+      },
+      {
+        "id": "space-race",
+        "name": "Space Race",
+        "parentId": "twentieth",
+        "titles": 0
+      },
+      {
+        "id": "space-colonization",
+        "name": "Space colonization",
+        "parentId": "future",
+        "titles": 0
+      },
+      {
+        "id": "victorian",
+        "name": "Victorian and Industrial",
+        "parentId": null,
+        "titles": 0
+      },
+      {
+        "id": "vikings",
+        "name": "Vikings",
+        "parentId": "medieval",
+        "titles": 0
+      },
+      {
+        "id": "ww2-europe",
+        "name": "WW2 European theater",
+        "parentId": "ww2",
+        "titles": 0
+      },
+      {
+        "id": "wild-west",
+        "name": "Wild West",
+        "parentId": null,
+        "titles": 0
+      }
+    ],
+    "thinnestEras": [
+      {
+        "id": "twentieth",
+        "name": "20th century",
+        "parentId": null,
+        "titles": 0
+      },
+      {
+        "id": "war-on-terror",
+        "name": "9/11 and the War on Terror",
+        "parentId": null,
+        "titles": 0
+      },
+      {
+        "id": "american-revolution",
+        "name": "American Revolution",
+        "parentId": null,
+        "titles": 0
+      },
+      {
+        "id": "ancient-world",
+        "name": "Ancient World",
+        "parentId": null,
+        "titles": 0
+      },
+      {
+        "id": "biblical",
+        "name": "Biblical era",
+        "parentId": null,
+        "titles": 0
+      },
+      {
+        "id": "dot-com",
+        "name": "Dot-com era",
+        "parentId": "technology",
+        "titles": 0
+      },
+      {
+        "id": "silicon-valley",
+        "name": "Early Silicon Valley",
+        "parentId": "technology",
+        "titles": 0
+      },
+      {
+        "id": "pc-internet",
+        "name": "Personal computer and the 90s internet",
+        "parentId": "technology",
+        "titles": 0
+      },
+      {
+        "id": "space-race",
+        "name": "Space Race",
+        "parentId": "twentieth",
+        "titles": 0
+      },
+      {
+        "id": "space-colonization",
+        "name": "Space colonization",
+        "parentId": "future",
+        "titles": 0
+      }
+    ],
+    "continents": [
+      {
+        "id": "americas",
+        "name": "Americas",
+        "parentId": null,
+        "titles": 1919,
+        "direct": 10
+      },
+      {
+        "id": "europe",
+        "name": "Europe",
+        "parentId": null,
+        "titles": 1551,
+        "direct": 106
+      },
+      {
+        "id": "asia",
+        "name": "Asia",
+        "parentId": null,
+        "titles": 745,
+        "direct": 53
+      },
+      {
+        "id": "africa",
+        "name": "Africa",
+        "parentId": null,
+        "titles": 309,
+        "direct": 112
+      },
+      {
+        "id": "oceania",
+        "name": "Oceania",
+        "parentId": null,
+        "titles": 128,
+        "direct": 0
+      }
+    ],
+    "regions": [
+      {
+        "id": "northern-america",
+        "name": "Northern America",
+        "parentId": "americas",
+        "titles": 1764,
+        "direct": 0
+      },
+      {
+        "id": "northern-europe",
+        "name": "Northern Europe",
+        "parentId": "europe",
+        "titles": 659,
+        "direct": 0
+      },
+      {
+        "id": "western-europe",
+        "name": "Western Europe",
+        "parentId": "europe",
+        "titles": 658,
+        "direct": 0
+      },
+      {
+        "id": "southern-europe",
+        "name": "Southern Europe",
+        "parentId": "europe",
+        "titles": 489,
+        "direct": 0
+      },
+      {
+        "id": "eastern-asia",
+        "name": "Eastern Asia",
+        "parentId": "asia",
+        "titles": 389,
+        "direct": 0
+      },
+      {
+        "id": "latin-america",
+        "name": "Latin America & Caribbean",
+        "parentId": "americas",
+        "titles": 272,
+        "direct": 0
+      },
+      {
+        "id": "southern-asia",
+        "name": "Southern Asia",
+        "parentId": "asia",
+        "titles": 187,
+        "direct": 0
+      },
+      {
+        "id": "south-america",
+        "name": "South America",
+        "parentId": "latin-america",
+        "titles": 170,
+        "direct": 0
+      },
+      {
+        "id": "australia-nz",
+        "name": "Australia and New Zealand",
+        "parentId": "oceania",
+        "titles": 127,
+        "direct": 0
+      },
+      {
+        "id": "eastern-europe",
+        "name": "Eastern Europe",
+        "parentId": "europe",
+        "titles": 125,
+        "direct": 0
+      },
+      {
+        "id": "southeast-asia",
+        "name": "Southeast Asia",
+        "parentId": "asia",
+        "titles": 116,
+        "direct": 0
+      },
+      {
+        "id": "nordics",
+        "name": "Nordics",
+        "parentId": "northern-europe",
+        "titles": 114,
+        "direct": 0
+      },
+      {
+        "id": "central-america",
+        "name": "Central America",
+        "parentId": "latin-america",
+        "titles": 90,
+        "direct": 0
+      },
+      {
+        "id": "northern-africa",
+        "name": "Northern Africa",
+        "parentId": "africa",
+        "titles": 85,
+        "direct": 0
+      },
+      {
+        "id": "southern-africa",
+        "name": "Southern Africa",
+        "parentId": "africa",
+        "titles": 84,
+        "direct": 0
+      },
+      {
+        "id": "western-asia",
+        "name": "Middle East (Western Asia)",
+        "parentId": "asia",
+        "titles": 62,
+        "direct": 6
+      },
+      {
+        "id": "western-africa",
+        "name": "West Africa",
+        "parentId": "africa",
+        "titles": 46,
+        "direct": 1
+      },
+      {
+        "id": "caribbean",
+        "name": "Caribbean",
+        "parentId": "latin-america",
+        "titles": 15,
+        "direct": 7
+      },
+      {
+        "id": "eastern-africa",
+        "name": "Eastern Africa",
+        "parentId": "africa",
+        "titles": 7,
+        "direct": 0
+      },
+      {
+        "id": "central-asia",
+        "name": "Central Asia",
+        "parentId": "asia",
+        "titles": 3,
+        "direct": 0
+      },
+      {
+        "id": "melanesia",
+        "name": "Melanesia",
+        "parentId": "oceania",
+        "titles": 3,
+        "direct": 0
+      },
+      {
+        "id": "middle-africa",
+        "name": "Middle Africa",
+        "parentId": "africa",
+        "titles": 1,
+        "direct": 0
+      },
+      {
+        "id": "polynesia",
+        "name": "Polynesia",
+        "parentId": "oceania",
+        "titles": 0,
+        "direct": 0
+      }
+    ],
+    "thinnestRegions": [
+      {
+        "id": "polynesia",
+        "name": "Polynesia",
+        "parentId": "oceania",
+        "titles": 0,
+        "direct": 0
+      },
+      {
+        "id": "middle-africa",
+        "name": "Middle Africa",
+        "parentId": "africa",
+        "titles": 1,
+        "direct": 0
+      },
+      {
+        "id": "central-asia",
+        "name": "Central Asia",
+        "parentId": "asia",
+        "titles": 3,
+        "direct": 0
+      },
+      {
+        "id": "melanesia",
+        "name": "Melanesia",
+        "parentId": "oceania",
+        "titles": 3,
+        "direct": 0
+      },
+      {
+        "id": "eastern-africa",
+        "name": "Eastern Africa",
+        "parentId": "africa",
+        "titles": 7,
+        "direct": 0
+      },
+      {
+        "id": "caribbean",
+        "name": "Caribbean",
+        "parentId": "latin-america",
+        "titles": 15,
+        "direct": 7
+      },
+      {
+        "id": "western-africa",
+        "name": "West Africa",
+        "parentId": "africa",
+        "titles": 46,
+        "direct": 1
+      },
+      {
+        "id": "western-asia",
+        "name": "Middle East (Western Asia)",
+        "parentId": "asia",
+        "titles": 62,
+        "direct": 6
+      },
+      {
+        "id": "southern-africa",
+        "name": "Southern Africa",
+        "parentId": "africa",
+        "titles": 84,
+        "direct": 0
+      },
+      {
+        "id": "northern-africa",
+        "name": "Northern Africa",
+        "parentId": "africa",
+        "titles": 85,
+        "direct": 0
+      }
+    ],
+    "countriesWith1": 102,
+    "countriesWith10": 42,
+    "countriesWith50": 19,
+    "topCountries": [
+      {
+        "id": "country:US",
+        "name": "United States",
+        "parentId": "northern-america",
+        "titles": 1681,
+        "direct": 1681
+      },
+      {
+        "id": "country:GB",
+        "name": "United Kingdom",
+        "parentId": "northern-europe",
+        "titles": 502,
+        "direct": 502
+      },
+      {
+        "id": "country:FR",
+        "name": "France",
+        "parentId": "western-europe",
+        "titles": 380,
+        "direct": 380
+      },
+      {
+        "id": "country:IT",
+        "name": "Italy",
+        "parentId": "southern-europe",
+        "titles": 356,
+        "direct": 356
+      },
+      {
+        "id": "country:DE",
+        "name": "Germany",
+        "parentId": "western-europe",
+        "titles": 300,
+        "direct": 300
+      },
+      {
+        "id": "country:JP",
+        "name": "Japan",
+        "parentId": "eastern-asia",
+        "titles": 191,
+        "direct": 191
+      },
+      {
+        "id": "country:IN",
+        "name": "India",
+        "parentId": "southern-asia",
+        "titles": 176,
+        "direct": 176
+      },
+      {
+        "id": "country:CA",
+        "name": "Canada",
+        "parentId": "northern-america",
+        "titles": 147,
+        "direct": 147
+      },
+      {
+        "id": "country:ES",
+        "name": "Spain",
+        "parentId": "southern-europe",
+        "titles": 147,
+        "direct": 147
+      },
+      {
+        "id": "country:AU",
+        "name": "Australia",
+        "parentId": "australia-nz",
+        "titles": 123,
+        "direct": 123
+      },
+      {
+        "id": "country:KR",
+        "name": "South Korea",
+        "parentId": "eastern-asia",
+        "titles": 108,
+        "direct": 108
+      },
+      {
+        "id": "country:CN",
+        "name": "China",
+        "parentId": "eastern-asia",
+        "titles": 100,
+        "direct": 100
+      },
+      {
+        "id": "country:SE",
+        "name": "Sweden",
+        "parentId": "nordics",
+        "titles": 94,
+        "direct": 94
+      },
+      {
+        "id": "country:MX",
+        "name": "Mexico",
+        "parentId": "central-america",
+        "titles": 90,
+        "direct": 90
+      },
+      {
+        "id": "country:BR",
+        "name": "Brazil",
+        "parentId": "south-america",
+        "titles": 85,
+        "direct": 85
+      }
+    ],
+    "missingCategories": [
+      "Prehistoric fantasy films",
+      "Biblical films",
+      "Viking films",
+      "Films about the Crusades",
+      "Films set in the Renaissance",
+      "Films about the Age of Discovery",
+      "American Revolution films",
+      "Films set in Victorian England",
+      "Films about the Korean War",
+      "Films about the civil rights movement",
+      "Films about the Space Race",
+      "Films about the September 11 attacks",
+      "War on Terror films",
+      "Films about the dot-com bubble",
+      "Films set in Silicon Valley",
+      "Films about smartphones",
+      "Films about personal computers",
+      "Films about computers",
+      "Films about computer programming",
+      "Films about space colonization",
+      "Films set in the 2050s",
+      "Films set in the 2070s",
+      "Films set in the far future",
+      "Films set on Mars",
+      "Films set in United States",
+      "American films",
+      "Films set in United Kingdom",
+      "French films",
+      "German films",
+      "Italian films",
+      "Spanish films",
+      "Mexican films",
+      "Japanese films",
+      "Chinese films",
+      "Indian films",
+      "South Korean films",
+      "Brazilian films",
+      "Argentine films",
+      "Canadian films",
+      "Australian films",
+      "Swedish films",
+      "Nigerian films",
+      "South African films",
+      "Egyptian films"
+    ],
+    "suspicious": [
+      {
+        "title": "12 Paces Without a Head",
+        "year": 2009,
+        "qid": "Q175017",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "7 Sea Pirates",
+        "year": 2012,
+        "qid": "Q2790656",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "A High Wind in Jamaica",
+        "year": 1965,
+        "qid": "Q489149",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "A Hijacking",
+        "year": 2012,
+        "qid": "Q4657304",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Aayirathil Oruvan",
+        "year": 1965,
+        "qid": "Q4662829",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Abbott and Costello Meet Captain Kidd",
+        "year": 1952,
+        "qid": "Q306783",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Act of Piracy",
+        "year": 1990,
+        "qid": "Q4676692",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Against All Flags",
+        "year": 1952,
+        "qid": "Q1374462",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Agent Red",
+        "year": 2000,
+        "qid": "Q392761",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Anne of the Indies",
+        "year": 1951,
+        "qid": "Q1215485",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Barbara the Fair with the Silken Hair",
+        "year": 1970,
+        "qid": "Q1145985",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Bharat",
+        "year": 2019,
+        "qid": "Q48674144",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Blackbeard the Pirate",
+        "year": 1952,
+        "qid": "Q1817180",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Blackbeard's Ghost",
+        "year": 1968,
+        "qid": "Q1495195",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Blackbeard: Terror at Sea",
+        "year": 2005,
+        "qid": "Q81872",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Blackie the Pirate",
+        "year": 1971,
+        "qid": "Q943961",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Buccaneer Bunny",
+        "year": 1948,
+        "qid": "Q2927415",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Buccaneer's Girl",
+        "year": 1950,
+        "qid": "Q3208885",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Campfire Tales",
+        "year": 1991,
+        "qid": "Q5028341",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Captain Hareblower",
+        "year": 1954,
+        "qid": "Q2937632",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Captain Kidd",
+        "year": 1945,
+        "qid": "Q839419",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Captain Kidd and the Slave Girl",
+        "year": 1954,
+        "qid": "Q2937638",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Captain Kidd's Kids",
+        "year": 1919,
+        "qid": "Q3658031",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Captain Phillips",
+        "year": 2013,
+        "qid": "Q2937646",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Captain Pirate",
+        "year": 1952,
+        "qid": "Q3793661",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Captain Sabertooth",
+        "year": null,
+        "qid": "Q97482467",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Captain Sabertooth and the Magic Diamond",
+        "year": 2019,
+        "qid": "Q85971927",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Caribbean Gold",
+        "year": 1952,
+        "qid": "Q3227907",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Clothes Make the Pirate",
+        "year": 1925,
+        "qid": "Q5135553",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Craig Before the Creek",
+        "year": 2023,
+        "qid": "Q123749606",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "CrossBones",
+        "year": 2005,
+        "qid": "Q5188212",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Daffy Duck's Fantastic Island",
+        "year": 1983,
+        "qid": "Q5208329",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Dancing Pirate",
+        "year": 1936,
+        "qid": "Q518414",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Daphne and the Pirate",
+        "year": 1916,
+        "qid": "Q780617",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Davy Crockett and the River Pirates",
+        "year": 1956,
+        "qid": "Q3019195",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Detective Conan: Jolly Roger in the Deep Azure",
+        "year": 2007,
+        "qid": "Q1300513",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Devara: Part 1",
+        "year": 2024,
+        "qid": "Q118502010",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Dogtanian and the Three Muskehounds",
+        "year": 2021,
+        "qid": "Q107354718",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Doraemon: Nobita's Great Adventure in the South Seas",
+        "year": 1998,
+        "qid": "Q1309600",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Double Crossbones",
+        "year": 1951,
+        "qid": "Q3037444",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Duel with Samurai",
+        "year": 1971,
+        "qid": "Q55610075",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Eco-Pirate: The Story of Paul Watson",
+        "year": 2011,
+        "qid": "Q5333080",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Fair Wind to Java",
+        "year": 1953,
+        "qid": "Q3535887",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Felix and the Treasure of Morg\u00e4a",
+        "year": 2021,
+        "qid": "Q106829520",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Final Voyage",
+        "year": 1999,
+        "qid": "Q3698173",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Fishing Without Nets",
+        "year": 2014,
+        "qid": "Q16740153",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Fortunes of Captain Blood",
+        "year": 1950,
+        "qid": "Q578729",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Frenchman's Creek",
+        "year": 1944,
+        "qid": "Q1167859",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "From Hare to Eternity",
+        "year": 1997,
+        "qid": "Q5505420",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Ghost in the Noonday Sun",
+        "year": 1973,
+        "qid": "Q5557257",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Giant of the Evil Island",
+        "year": 1965,
+        "qid": "Q5558482",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "God Loves Caviar",
+        "year": 2012,
+        "qid": "Q3027570",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Goutte d'Or",
+        "year": 2013,
+        "qid": "Q33536679",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Hawk of the Caribbean",
+        "year": 1962,
+        "qid": "Q27590486",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Hercules and the Black Pirates",
+        "year": 1964,
+        "qid": "Q1371709",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "His Majesty O'Keefe",
+        "year": 1954,
+        "qid": "Q3796124",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Hot Pursuit",
+        "year": 1987,
+        "qid": "Q1605983",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Huevitos congelados",
+        "year": 2022,
+        "qid": "Q115691961",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Ice Age: Continental Drift",
+        "year": 2012,
+        "qid": "Q35951",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "In Search of Santa",
+        "year": 2004,
+        "qid": "Q2499639",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Invention for Destruction",
+        "year": 1958,
+        "qid": "Q2353193",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Jolly Roger: Massacre at Cutter's Cove",
+        "year": 2005,
+        "qid": "Q6270115",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Jonah: A VeggieTales Movie",
+        "year": 2002,
+        "qid": "Q6271842",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Julius Caesar Against The Pirates",
+        "year": 1962,
+        "qid": "Q3769588",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "King Neptune",
+        "year": 1932,
+        "qid": "Q3197023",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Labou",
+        "year": 2008,
+        "qid": "Q6467349",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Last of the Buccaneers",
+        "year": 1950,
+        "qid": "Q1199358",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Lego Scooby-Doo! Blowout Beach Bash",
+        "year": 2017,
+        "qid": "Q30101324",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Little Savage",
+        "year": 1959,
+        "qid": "Q6651863",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Long John Silver",
+        "year": 1954,
+        "qid": "Q6672759",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Lootere",
+        "year": null,
+        "qid": "Q125358389",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Lord Jim",
+        "year": 1925,
+        "qid": "Q6679430",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Magic Island",
+        "year": 1995,
+        "qid": "Q582072",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "Marinos Kontaras",
+        "year": 1948,
+        "qid": "Q3293312",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "The Abrafaxe \u2013 Under The Black Flag",
+        "year": 2001,
+        "qid": "Q878626",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "The Adventurer of Tortuga",
+        "year": 1965,
+        "qid": "Q3818908",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "The Adventures of Tintin (film)",
+        "year": 2011,
+        "qid": "Q980041",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "The Air Pirates",
+        "year": 1920,
+        "qid": "Q60738015",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "The Beautiful Corsair",
+        "year": 1928,
+        "qid": "Q48967523",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "The Black Corsair",
+        "year": 1976,
+        "qid": "Q1056612",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "The Black Pirate",
+        "year": 1926,
+        "qid": "Q2377258",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "The Black Pirates",
+        "year": 1954,
+        "qid": "Q7718416",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "The Boy and the Pirates",
+        "year": 1960,
+        "qid": "Q3520078",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "The Buccaneer",
+        "year": 1938,
+        "qid": "Q1426953",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "The Buccaneer",
+        "year": 1958,
+        "qid": "Q1795982",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "The Captain and the Kids",
+        "year": null,
+        "qid": "Q7721289",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "The Crimson Permanent Assurance",
+        "year": 1983,
+        "qid": "Q2410591",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "The Crimson Pirate",
+        "year": 1952,
+        "qid": "Q1199536",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "The Demoniacs",
+        "year": 1974,
+        "qid": "Q3232228",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "The Devil-Ship Pirates",
+        "year": 1964,
+        "qid": "Q2253718",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "The Golden Hawk",
+        "year": 1952,
+        "qid": "Q7737050",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "The Goonies",
+        "year": 1985,
+        "qid": "Q636043",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "The Ice Pirates",
+        "year": 1984,
+        "qid": "Q1753863",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "The Island",
+        "year": 1980,
+        "qid": "Q1453852",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "The King's Pirate",
+        "year": 1967,
+        "qid": "Q3509204",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "The Life Aquatic with Steve Zissou",
+        "year": 2004,
+        "qid": "Q1151947",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "The Light at the Edge of the World",
+        "year": 1971,
+        "qid": "Q526272",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "The Masked Man Against the Pirates",
+        "year": 1964,
+        "qid": "Q5822116",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "The Master of Ballantrae",
+        "year": 1953,
+        "qid": "Q659930",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      },
+      {
+        "title": "list of pirate films",
+        "year": null,
+        "qid": "Q2052757",
+        "era": "Age of Exploration and Pirates",
+        "source": "wikipedia-category:Pirate films",
+        "reasons": [
+          "Pirate films was mapped to Age of Exploration; the category is broader than that era"
+        ]
+      }
+    ]
+  },
+  "spotCheck": [
+    {
+      "kind": "era",
+      "title": "Blade Runner 2049",
+      "year": 2017,
+      "qid": "Q21500755",
+      "link": "near-future",
+      "role": null,
+      "source": "wikidata:P2408:Q49924:year:2049",
+      "verdict": "supported",
+      "detail": "P2408 still points at Q49924."
+    },
+    {
+      "kind": "era",
+      "title": "The Dancer Upstairs",
+      "year": 2002,
+      "qid": "Q1113039",
+      "link": "cold-war",
+      "role": null,
+      "source": "wikipedia-category:Cold War films",
+      "verdict": "supported",
+      "detail": "English Wikipedia still lists Category:Cold War films."
+    },
+    {
+      "kind": "era",
+      "title": "Dark Star",
+      "year": 1974,
+      "qid": "Q506580",
+      "link": "far-future",
+      "role": null,
+      "source": "wikipedia-category:Films set in the 22nd century",
+      "verdict": "supported",
+      "detail": "English Wikipedia still lists Category:Films set in the 22nd century."
+    },
+    {
+      "kind": "era",
+      "title": "Search Out",
+      "year": 2020,
+      "qid": "Q89175873",
+      "link": "technology",
+      "role": null,
+      "source": "wikipedia-category:Films about the Internet",
+      "verdict": "supported",
+      "detail": "English Wikipedia still lists Category:Films about the Internet."
+    },
+    {
+      "kind": "era",
+      "title": "Battle of Blood Island",
+      "year": 1960,
+      "qid": "Q3636862",
+      "link": "ww2-pacific",
+      "role": null,
+      "source": "wikipedia-category:Pacific War films",
+      "verdict": "supported",
+      "detail": "English Wikipedia still lists Category:Pacific War films."
+    },
+    {
+      "kind": "era",
+      "title": "The Birth of a Nation",
+      "year": 1915,
+      "qid": "Q220394",
+      "link": "civil-war",
+      "role": null,
+      "source": "wikipedia-category:American Civil War films",
+      "verdict": "supported",
+      "detail": "English Wikipedia still lists Category:American Civil War films."
+    },
+    {
+      "kind": "era",
+      "title": "Anonymously Yours",
+      "year": 2021,
+      "qid": "Q110173645",
+      "link": "social-media",
+      "role": null,
+      "source": "wikipedia-category:Films about social media",
+      "verdict": "supported",
+      "detail": "English Wikipedia still lists Category:Films about social media."
+    },
+    {
+      "kind": "era",
+      "title": "Game for Vultures",
+      "year": 1979,
+      "qid": "Q5519938",
+      "link": "cold-war",
+      "role": null,
+      "source": "wikipedia-category:Cold War films",
+      "verdict": "supported",
+      "detail": "English Wikipedia still lists Category:Cold War films."
+    },
+    {
+      "kind": "era",
+      "title": "The Steel Helmet",
+      "year": 1951,
+      "qid": "Q562586",
+      "link": "korean-war",
+      "role": null,
+      "source": "wikipedia-category:Korean War films",
+      "verdict": "supported",
+      "detail": "English Wikipedia still lists Category:Korean War films."
+    },
+    {
+      "kind": "era",
+      "title": "Fair Wind to Java",
+      "year": 1953,
+      "qid": "Q3535887",
+      "link": "exploration",
+      "role": null,
+      "source": "wikipedia-category:Pirate films",
+      "verdict": "supported",
+      "detail": "English Wikipedia still lists Category:Pirate films."
+    },
+    {
+      "kind": "country",
+      "title": "1917",
+      "year": 2019,
+      "qid": "Q62721520",
+      "link": "country:FR",
+      "role": "setting",
+      "source": "wikidata:P840:Q142",
+      "verdict": "supported",
+      "detail": "P840 still points at Q142. That item's country code is FR."
+    },
+    {
+      "kind": "country",
+      "title": "Anthony of Padua",
+      "year": 1949,
+      "qid": "Q16975105",
+      "link": "country:IT",
+      "role": "setting",
+      "source": "wikidata:P840:Q38",
+      "verdict": "supported",
+      "detail": "P840 still points at Q38. That item's country code is IT."
+    },
+    {
+      "kind": "country",
+      "title": "After the War",
+      "year": 2017,
+      "qid": "Q29401688",
+      "link": "country:FR",
+      "role": "origin",
+      "source": "wikidata:P495:Q142",
+      "verdict": "supported",
+      "detail": "P495 still points at Q142. That item's country code is FR."
+    },
+    {
+      "kind": "country",
+      "title": "Calvary",
+      "year": 2014,
+      "qid": "Q5024134",
+      "link": "country:IE",
+      "role": "origin",
+      "source": "wikidata:P495:Q27",
+      "verdict": "supported",
+      "detail": "P495 still points at Q27. That item's country code is IE."
+    },
+    {
+      "kind": "country",
+      "title": "Iyore",
+      "year": 2014,
+      "qid": "Q18170091",
+      "link": "country:NG",
+      "role": "setting",
+      "source": "wikipedia-category:Films set in Nigeria",
+      "verdict": "supported",
+      "detail": "English Wikipedia still lists Category:Films set in Nigeria."
+    },
+    {
+      "kind": "country",
+      "title": "Fantastic Four: Rise of the Silver Surfer",
+      "year": 2007,
+      "qid": "Q390063",
+      "link": "country:GB",
+      "role": "setting",
+      "source": "wikidata:P840:Q84",
+      "verdict": "supported",
+      "detail": "P840 still points at Q84. The country code could not be read from Wikidata, so the rollup was not rechecked."
+    },
+    {
+      "kind": "country",
+      "title": "Carry On... Up the Khyber",
+      "year": 1968,
+      "qid": "Q448090",
+      "link": "country:IN",
+      "role": "setting",
+      "source": "wikidata:P840:Q668",
+      "verdict": "supported",
+      "detail": "P840 still points at Q668. That item's country code is IN."
+    },
+    {
+      "kind": "country",
+      "title": "Campfire Tales",
+      "year": 1991,
+      "qid": "Q5028341",
+      "link": "country:US",
+      "role": "origin",
+      "source": "wikidata:P495:Q30",
+      "verdict": "supported",
+      "detail": "P495 still points at Q30. That item's country code is US."
+    },
+    {
+      "kind": "country",
+      "title": "Back Street",
+      "year": 1941,
+      "qid": "Q4839171",
+      "link": "country:US",
+      "role": "origin",
+      "source": "wikidata:P495:Q30",
+      "verdict": "supported",
+      "detail": "P495 still points at Q30. That item's country code is US."
+    },
+    {
+      "kind": "country",
+      "title": "Napoleon",
+      "year": 2023,
+      "qid": "Q105806948",
+      "link": "country:GB",
+      "role": "origin",
+      "source": "wikidata:P495:Q145",
+      "verdict": "supported",
+      "detail": "P495 still points at Q145. That item's country code is GB."
+    }
+  ],
+  "soccer": {
+    "window": [
+      "2026-12-10",
+      "2026-12-16"
+    ],
+    "timezone": "America/Chicago",
+    "leagues": [
+      {
+        "id": "eng.1",
+        "name": "Premier League",
+        "fixtures": 10,
+        "sample": [
+          "Brentford at Fulham",
+          "Newcastle United at Ipswich Town",
+          "Leeds United at Liverpool"
+        ],
+        "errors": []
+      },
+      {
+        "id": "eng.2",
+        "name": "Championship",
+        "fixtures": 12,
+        "sample": [
+          "Wrexham at Bolton Wanderers",
+          "Middlesbrough at Preston North End",
+          "Watford at Queens Park Rangers"
+        ],
+        "errors": []
+      },
+      {
+        "id": "uefa.champions",
+        "name": "Champions League",
+        "fixtures": 0,
+        "sample": [],
+        "errors": []
+      },
+      {
+        "id": "uefa.europa",
+        "name": "Europa League",
+        "fixtures": 18,
+        "sample": [
+          "TSG Hoffenheim at Anderlecht",
+          "NEC Nijmegen at Ararat-Armenia",
+          "SK Sturm Graz at AZ Alkmaar"
+        ],
+        "errors": []
+      },
+      {
+        "id": "eng.fa",
+        "name": "FA Cup",
+        "fixtures": 0,
+        "sample": [],
+        "errors": []
+      },
+      {
+        "id": "eng.league_cup",
+        "name": "Carabao Cup",
+        "fixtures": 3,
+        "sample": [
+          "Bradford City at Manchester City",
+          "Sunderland at Crystal Palace",
+          "AFC Bournemouth at Liverpool"
+        ],
+        "errors": []
+      },
+      {
+        "id": "esp.1",
+        "name": "La Liga",
+        "fixtures": 10,
+        "sample": [
+          "Sevilla at Elche",
+          "Alav\u00e9s at Levante",
+          "Rayo Vallecano at Villarreal"
+        ],
+        "errors": []
+      },
+      {
+        "id": "ita.1",
+        "name": "Serie A",
+        "fixtures": 10,
+        "sample": [
+          "Frosinone at Udinese",
+          "Venezia at Cagliari",
+          "Sassuolo at Lecce"
+        ],
+        "errors": []
+      },
+      {
+        "id": "ger.1",
+        "name": "Bundesliga",
+        "fixtures": 9,
+        "sample": [
+          "Schalke 04 at Hamburg SV",
+          "FC Augsburg at Borussia Dortmund",
+          "RB Leipzig at FC Cologne"
+        ],
+        "errors": []
+      },
+      {
+        "id": "fra.1",
+        "name": "Ligue 1",
+        "fixtures": 9,
+        "sample": [
+          "Toulouse at AJ Auxerre",
+          "Paris FC at Paris Saint-Germain",
+          "Strasbourg at Angers"
+        ],
+        "errors": []
+      },
+      {
+        "id": "usa.1",
+        "name": "MLS",
+        "fixtures": 2,
+        "sample": [
+          "Charlotte FC at New England Revolution",
+          "St. Louis CITY SC at Vancouver Whitecaps"
+        ],
+        "errors": []
+      }
+    ],
+    "crestSides": 166,
+    "crests": 166,
+    "crestPercent": 100.0
+  },
+  "artwork": {
+    "datasetTitles": 4301,
+    "withPoster": 1166,
+    "withBackdrop": 77,
+    "posterPercent": 27.1,
+    "backdropPercent": 1.8,
+    "postersFromCatalog": 668,
+    "postersFromCommons": 608,
+    "commonsKept": 806,
+    "commonsRejected": 4,
+    "checked": 1143,
+    "onVsee": 672,
+    "onVseeWithPoster": 672,
+    "onVseeWithBackdrop": 0,
+    "onVseePosterPercent": 100.0,
+    "onVseeBackdropPercent": 0.0,
+    "matchComplete": true
+  },
+  "vsee": {
+    "ok": true,
+    "meta": {
+      "catalog_updated": "2026-12-10 15:12",
+      "live_updated": "2026-12-10 15:15",
+      "movies": 76258,
+      "shows": 30299,
+      "apps": [
+        {
+          "key": "heatvod",
+          "name": "Heat VOD",
+          "titles": 67108
+        },
+        {
+          "key": "heatvod_ultra",
+          "name": "VOD Ultra",
+          "titles": 68106
+        }
+      ],
+      "tracking_added_since": "2026-11-14"
+    },
+    "liveTotal": 2992,
+    "liveKeys": [
+      "now",
+      "page",
+      "per_page",
+      "results",
+      "total"
+    ],
+    "sampleChannel": {
+      "number": 1,
+      "name": "A&E",
+      "slug": "a-and-e",
+      "keys": [
+        "app",
+        "app_name",
+        "call_sign",
+        "catch_up",
+        "category",
+        "market",
+        "name",
+        "network",
+        "number",
+        "slug",
+        "url"
+      ]
+    },
+    "channelNumberPresent": true,
+    "categoryTotals": {
+      "sports": 686,
+      "movies": 93,
+      "news": 48,
+      "uk": 25
+    }
+  }
+}

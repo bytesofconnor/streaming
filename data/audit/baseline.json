@@ -1,0 +1,33 @@
+{
+  "note": "Floors enforced by tests/data.test.mts. A pull request that lowers one of these numbers has to change this file and show the DATA_AUDIT.md diff.",
+  "awards": {
+    "films": 746,
+    "entries": 1849,
+    "winners": 518,
+    "withImdb": 623,
+    "withQid": 627
+  },
+  "graph": {
+    "titles": 4194,
+    "eraTags": 3004,
+    "geoTags": 11098,
+    "countriesWith1": 115,
+    "countriesWith10": 42,
+    "countriesWith50": 19,
+    "perEra": {
+      "twentieth": 576,
+      "war-on-terror": 104,
+      "american-revolution": 5,
+      "space-race": 3,
+      "space-colonization": 2,
+      "ancient-world": 1,
+      "biblical": 1,
+      "dot-com": 1
+    },
+    "pirateExplorationTags": 0
+  },
+  "matches": {
+    "rows": 1145,
+    "onVsee": 671
+  }
+}
