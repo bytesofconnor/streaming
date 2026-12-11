@@ -7,9 +7,11 @@ import { useId, useMemo, useState, type KeyboardEvent } from "react";
 export function DirectorFilter({
   directors,
   value,
+  className = "mt-4",
 }: {
   directors: { slug: string; name: string }[];
   value?: string;
+  className?: string;
 }) {
   const params = useSearchParams();
   const pathname = usePathname();
@@ -69,7 +71,7 @@ export function DirectorFilter({
   }
 
   return (
-    <div className="relative mt-4 max-w-xl">
+    <div className={`relative max-w-xl ${className}`}>
       <label id={labelId} htmlFor={`${listId}-input`} className="text-base text-[#d7c4a3]">
         Director
       </label>

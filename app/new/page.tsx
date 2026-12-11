@@ -5,6 +5,7 @@ import { SortLinks } from "@/components/SortLinks";
 import { WatchCard } from "@/components/WatchCard";
 import { getReleases, ratingForImdb } from "@/lib/data/store";
 import { compareByRating } from "@/lib/ratings/format";
+import { releasePreview } from "@/lib/films/preview";
 import { currentReleases, releasedLabel } from "@/lib/releases/select";
 
 export default function NewReleasesPage({
@@ -59,6 +60,7 @@ async function NewBody({
               lines={[releasedLabel(title.releaseDate, title.precision) || ""].filter(Boolean)}
               rating={rating}
               quality={title.quality}
+              preview={releasePreview(title)}
             />
           </li>
         ))}

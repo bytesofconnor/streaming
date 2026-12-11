@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
 import { decadeChoices, filterBrowse, titleCount, type BrowseCard } from "../lib/awards/browse.ts";
-import { collapseCards, type PresentEntry, type PresentFilm } from "../lib/awards/present.ts";
+import { ceremonyStamp, collapseCards, prizeLine, type PresentEntry, type PresentFilm } from "../lib/awards/present.ts";
 
 function card(partial: Partial<BrowseCard> & Pick<BrowseCard, "filmId" | "bodyId" | "bodyRegion" | "ceremonyYear">): BrowseCard {
   return {
@@ -11,6 +11,8 @@ function card(partial: Partial<BrowseCard> & Pick<BrowseCard, "filmId" | "bodyId
     filmYear: partial.filmYear ?? 2024,
     bodyName: partial.bodyName || partial.bodyId,
     heading: partial.heading || String(partial.ceremonyYear),
+    prizeLabel: partial.prizeLabel || `${partial.bodyName || partial.bodyId} · 1 win`,
+    ceremonyLabel: partial.ceremonyLabel || `${partial.filmYear ?? 2024} · ${partial.bodyName || partial.bodyId}`,
     categories: partial.categories || [{ category: "Best Picture", result: "winner" }],
     posterUrl: partial.posterUrl ?? "https://example.test/poster.jpg",
     href: partial.href || "/awards",
@@ -61,6 +63,8 @@ test("on-box Hollywood ceremonies are not the same list as the Oscars", () => {
     bodyName: card.bodyName,
     bodyRegion: regions.get(card.bodyId) || "",
     heading: card.heading,
+    prizeLabel: prizeLine(card.bodyName, card.categories),
+    ceremonyLabel: ceremonyStamp(card.filmYear, card.bodyName, card.ceremonyYear, []),
     categories: card.categories,
     posterUrl: posters.get(card.filmId) || null,
     href: "/awards",

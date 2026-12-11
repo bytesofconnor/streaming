@@ -160,6 +160,18 @@ Ten tags drawn with seed 20261211 from the tags that survived this pass were che
 | Home on the Range | 2004 | Wild West | Wikidata P921 is the American frontier (Q190267) |
 | The Other Boleyn Girl | 2008 | Renaissance and Tudor | Wikidata P674 includes Henry VIII (Q38370) |
 
+## Film synopses
+
+Card previews copy the English Wikipedia REST page summary. The join is the Wikidata `enwiki` sitelink. The extract is stored as returned, with `source` set to `wikipedia-rest-summary`. Films with no sitelink or no extract have no synopsis on the card.
+
+| | Count |
+| --- | ---: |
+| Requested (on-box award films and new releases with a Wikidata id) | 1,239 |
+| English Wikipedia sitelink | 1,077 |
+| Extract cached | 1,077 |
+
+Captured 2026-12-11. Refresh with `npm run refresh:synopses`.
+
 ## Wikidata and festival pass
 
 These are the counts after filling thin eras from Wikidata, dropping the pirate-genre mapping, and adding festival winners that an official page or a press report named. The sections further down are the earlier snapshot.

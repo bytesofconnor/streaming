@@ -500,3 +500,24 @@ test("new releases are on-box titles with a month or day, not a guessed year", (
     if (title.poster) assert.ok(title.poster.startsWith("https://"));
   }
 });
+
+test("film synopses are copied Wikipedia extracts and coverage is reported", () => {
+  const doc = read("data/synopses/synopses.json") as {
+    source: string;
+    coverage: { requested: number; withSitelink: number; withExtract: number };
+    byQid: Record<string, { qid: string; extract: string; url: string; source: string; capturedAt: string }>;
+  };
+  assert.equal(doc.source, "https://en.wikipedia.org/api/rest_v1/page/summary/");
+  assert.ok(doc.coverage.requested > 0);
+  assert.ok(doc.coverage.withExtract > 0);
+  assert.ok(doc.coverage.withSitelink >= doc.coverage.withExtract);
+  assert.ok(doc.coverage.requested >= doc.coverage.withSitelink);
+  assert.equal(Object.keys(doc.byQid).length, doc.coverage.withExtract);
+  for (const [qid, row] of Object.entries(doc.byQid)) {
+    assert.equal(row.qid, qid);
+    assert.ok(row.extract.trim().length > 0);
+    assert.ok(row.url.startsWith("https://en.wikipedia.org/"));
+    assert.equal(row.source, "wikipedia-rest-summary");
+    assert.match(row.capturedAt, /^\d{4}-\d{2}-\d{2}$/);
+  }
+});
