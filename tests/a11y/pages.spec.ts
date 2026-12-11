@@ -11,7 +11,20 @@ function personPath(): string {
   return `/person/${director.slug}`;
 }
 
-const PATHS = ["/", "/soccer", "/history", "/awards", "/awards/oscars-2027", "/world", "/live", "/directors", "/film/coda-2021", personPath()];
+const PATHS = [
+  "/",
+  "/soccer",
+  "/history",
+  "/awards",
+  "/awards/oscars-2027",
+  "/world",
+  "/live",
+  "/directors",
+  "/film/coda-2021",
+  "/film/the-hand-of-god-2021",
+  "/show/the-boys-2019",
+  personPath(),
+];
 
 test("home and soccer leave the skeleton with matches or an explicit state", async ({ page }) => {
   test.setTimeout(45_000);
@@ -55,6 +68,31 @@ test("a title card hover preview is reachable and Escape dismisses it", async ({
   expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
   await page.keyboard.press("Escape");
   await expect(preview).toBeHidden();
+});
+
+test("a trailer stays a thumbnail until the play button is used", async ({ page }) => {
+  test.setTimeout(60_000);
+  await page.goto("/film/the-hand-of-god-2021", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("iframe")).toHaveCount(0);
+  const button = page.getByRole("button", { name: "Play trailer for The Hand of God" });
+  await expect(button).toBeVisible();
+  await expect(button.locator("img")).toHaveAttribute("src", /i\.ytimg\.com\/vi\/[A-Za-z0-9_-]{11}\/hqdefault\.jpg/);
+  await button.click();
+  const frame = page.locator("iframe");
+  await expect(frame).toHaveCount(1);
+  await expect(frame).toHaveAttribute("title", "Trailer for The Hand of God");
+  await expect(frame).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]{11}\?autoplay=1&cc_load_policy=1$/);
+  await expect(page.getByRole("link", { name: "Open on YouTube" })).toHaveAttribute("href", /youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/);
+});
+
+test("a title without a verified trailer links to a YouTube search", async ({ page }) => {
+  test.setTimeout(60_000);
+  await page.goto("/show/the-boys-2019", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("heading", { level: 1, name: "The Boys" })).toBeVisible();
+  const link = page.getByRole("link", { name: "Search trailer on YouTube" });
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute("href", "https://www.youtube.com/results?search_query=The%20Boys%202019%20trailer");
+  await expect(page.locator("iframe")).toHaveCount(0);
 });
 
 test("clicking a title card opens its detail page", async ({ page }) => {
