@@ -103,22 +103,42 @@ def awards_section(awards, matches):
     for entry in awards.get("entries", []):
         if entry.get("result") == "winner":
             grouped[(entry["bodyId"], entry["year"])].append(entry)
+    grouped_all = defaultdict(list)
+    for entry in awards.get("entries", []):
+        grouped_all[(entry["bodyId"], entry["year"])].append(entry)
     for body_id, name in bodies.items():
-        for year in range(2022, 2027):
+        for year in range(2011, 2027):
             winners = grouped.get((body_id, year), [])
-            film_ids = sorted({row["filmId"] for row in winners})
+            year_rows = grouped_all.get((body_id, year), [])
+            nominees = [row for row in year_rows if row.get("result") == "nominee"]
+            competition = [row for row in year_rows if row.get("result") == "competition"]
+            film_ids = sorted({row["filmId"] for row in year_rows})
+            winner_ids = sorted({row["filmId"] for row in winners})
             checked = [film_id for film_id in film_ids if by_match.get(film_id, {}).get("checked")]
             on = [film_id for film_id in checked if by_match.get(film_id, {}).get("onVsee")]
+            winner_on = [
+                film_id for film_id in winner_ids
+                if by_match.get(film_id, {}).get("checked") and by_match.get(film_id, {}).get("onVsee")
+            ]
+            on_box_ids = sorted({
+                row["filmId"] for row in year_rows if row.get("availability") == "on-vseebox"
+            })
             expected = EXPECTED_SLOTS.get(body_id)
             rows.append({
                 "bodyId": body_id,
                 "body": name,
                 "year": year,
+                "winners": len(winners),
+                "nominees": len(nominees),
+                "competition": len(competition),
                 "winnersFound": len(winners),
                 "expected": expected,
                 "uniqueFilms": len(film_ids),
+                "winnerFilms": len(winner_ids),
                 "checked": len(checked),
                 "onVsee": len(on),
+                "onBoxTitles": len(on_box_ids),
+                "winnerFilmsOnVsee": len(winner_on),
                 "matchPercentOfChecked": round(100 * len(on) / len(checked), 1) if checked else None,
                 "categories": sorted({row["category"] for row in winners}),
             })
