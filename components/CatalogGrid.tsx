@@ -21,10 +21,10 @@ export async function CatalogGrid({
   const cards = items.map((item) => cardForCatalog(item)).filter((card) => card !== null);
   return (
     <div>
-      {title ? <h1 className="font-[family-name:var(--font-fraunces)] text-3xl">{title}</h1> : null}
-      {error ? <p className="mt-4 text-base text-[#d7c4a3]">{error}</p> : null}
-      {!error && cards.length === 0 ? <p className="mt-4 text-base text-[#d7c4a3]">{empty || "Nothing in this list."}</p> : null}
-      <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+      {title ? <h1 className="page-title">{title}</h1> : null}
+      {error ? <p className="mt-4 text-base text-[#d7c4a3] lg:text-lg">{error}</p> : null}
+      {!error && cards.length === 0 ? <p className="mt-4 text-base text-[#d7c4a3] lg:text-lg">{empty || "Nothing in this list."}</p> : null}
+      <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 lg:gap-6">
         {cards.map((card) => (
           <TitleCard key={`${card.path}-${card.id}`} card={card} layout="grid" />
         ))}

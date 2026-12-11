@@ -62,6 +62,7 @@ export type LiveItem = {
   end?: string;
   description?: string;
   sports?: boolean;
+  catalog_title?: { type?: string; slug?: string; url?: string } | null;
 };
 
 export type LiveChannel = {

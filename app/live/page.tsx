@@ -1,55 +1,72 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { listOf, vsee, type LiveRow } from "@/lib/vsee";
+import { LiveChannels, LiveWorth } from "@/components/LiveGuide";
+import { loadChannelPage, loadCuratedGuide } from "@/lib/live-feed";
 
-const CATS = ["sports", "movies", "news", "entertainment", "uk", "kids"];
+const CATS = [
+  ["sports", "Sports"],
+  ["movies", "Movies"],
+  ["news", "News"],
+  ["entertainment", "Entertainment"],
+  ["uk", "UK"],
+  ["kids", "Kids"],
+] as const;
 
-export default function LivePage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
+export default function LivePage({ searchParams }: { searchParams: Promise<{ view?: string; category?: string; page?: string }> }) {
   return (
-    <Suspense fallback={<p className="text-base text-[#d7c4a3]">Loading the guide…</p>}>
+    <Suspense fallback={<p className="text-lg text-[#d7c4a3]">Loading the guide…</p>}>
       <LiveBody searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function LiveBody({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
-  const { category = "sports" } = await searchParams;
-  const selected = CATS.includes(category) ? category : "sports";
-  let rows: LiveRow[] = [];
+async function LiveBody({ searchParams }: { searchParams: Promise<{ view?: string; category?: string; page?: string }> }) {
+  const params = await searchParams;
+  const all = params.view === "all";
+  const category = CATS.some(([id]) => id === params.category) ? params.category || "sports" : "sports";
+  const page = Math.max(1, Number.parseInt(params.page || "1", 10) || 1);
+  return (
+    <div>
+      <h1 className="page-title">Live</h1>
+      <p className="lede">Games, movies, and news worth watching. Times are Central. Classics, infomercials, and empty listings stay in All channels.</p>
+      <nav aria-label="Guide" className="mt-4 flex flex-wrap gap-2">
+        <Link href="/live" className="chip" aria-current={all ? undefined : "page"}>
+          Worth watching
+        </Link>
+        <Link href="/live?view=all" className="chip" aria-current={all ? "page" : undefined}>
+          All channels
+        </Link>
+      </nav>
+      {all ? <ChannelView category={category} page={page} /> : <WorthView />}
+    </div>
+  );
+}
+
+async function WorthView() {
+  const { guide, error } = await loadCuratedGuide();
+  if (error) return <p className="mt-6 text-lg text-[#d7c4a3]">{error}</p>;
+  return <LiveWorth guide={guide} />;
+}
+
+async function ChannelView({ category, page }: { category: string; page: number }) {
+  let rows: Awaited<ReturnType<typeof loadChannelPage>> | null = null;
   let error = "";
   try {
-    rows = listOf<LiveRow>(await vsee(`live/now?category=${selected}&hours=4&per_page=40`));
+    rows = await loadChannelPage(category, page);
   } catch {
     error = "Live guide didn't respond.";
   }
   return (
     <div>
-      <h1 className="font-[family-name:var(--font-fraunces)] text-3xl">Live</h1>
-      <div className="mt-3 flex gap-2 overflow-x-auto pb-2">
-        {CATS.map((cat) => (
-          <Link
-            key={cat}
-            href={`/live?category=${cat}`}
-            className={`inline-flex min-h-11 items-center rounded-full px-4 text-base capitalize ${cat === selected ? "bg-[#f0b45a] text-[#1a140c]" : "border border-[#d7c4a3] text-[#d7c4a3]"}`}
-          >
-            {cat}
+      <nav aria-label="Channel category" className="mt-3 flex flex-wrap gap-2">
+        {CATS.map(([id, label]) => (
+          <Link key={id} href={`/live?view=all&category=${id}`} className="chip" aria-current={id === category ? "page" : undefined}>
+            {label}
           </Link>
         ))}
-      </div>
-      {error ? <p className="mt-4 text-base text-[#d7c4a3]">{error}</p> : null}
-      <ul className="mt-2 space-y-2">
-        {rows.map((row) => (
-          <li key={row.channel.slug}>
-            <Link href={`/ask?q=${encodeURIComponent(row.channel.name)}`} className="flex items-center gap-3 rounded-2xl border border-[#2e2a24] bg-[#191714] px-3 py-3">
-              <span className="w-16 font-[family-name:var(--font-fraunces)] text-3xl">{row.channel.number}</span>
-              <span className="min-w-0">
-                <span className="block truncate">{row.channel.name}</span>
-                <span className="block truncate text-base text-[#d7c4a3]">{row.on_now?.title || "On now"}</span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      </nav>
+      {error ? <p className="mt-6 text-lg text-[#d7c4a3]">{error}</p> : null}
+      {rows ? <LiveChannels rows={rows.rows} now={rows.now} category={category} page={page} hasMore={rows.hasMore} /> : null}
     </div>
   );
 }

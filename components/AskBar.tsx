@@ -150,23 +150,23 @@ export function AskBar({ initial = "", autoFocus = false }: { initial?: string; 
               if (value.trim()) setOpen(true);
             }}
             onKeyDown={onKeyDown}
-            placeholder="Games, channels, or titles"
-            className="h-14 w-full rounded-2xl border border-[#2e2a24] bg-[#191714] pr-16 pl-4 text-lg text-[#f6f1e7] outline-none placeholder:text-[#d7c4a3] focus:border-[#f0b45a] focus:ring-2 focus:ring-[#f0b45a]"
+            placeholder="Heat game, ESPN, Dune…"
+            className="h-14 w-full rounded-full border border-[#8a7d6c] bg-[#191714] pr-16 pl-5 text-lg text-[#f6f1e7] outline-none placeholder:text-[#d7c4a3] focus:border-[#f0b45a] focus:ring-2 focus:ring-[#f0b45a] lg:h-16 lg:text-xl"
           />
           <button
             type="button"
             onClick={toggleMic}
             aria-label={listening ? "Stop microphone" : "Speak"}
             aria-pressed={listening}
-            className={`absolute top-1.5 right-1.5 grid h-11 w-11 place-items-center rounded-xl ${listening ? "bg-[#ff5d3a] text-white" : "text-[#f0b45a]"}`}
+            className={`absolute top-1.5 right-1.5 grid h-11 w-11 place-items-center rounded-full lg:top-2.5 ${listening ? "bg-[#ff5d3a] text-[#1a140c]" : "bg-[#f0b45a] text-[#1a140c]"}`}
           >
             <MicIcon />
           </button>
         </div>
         <p className="sr-only" aria-live="polite">{status}</p>
         {show ? (
-          <div className="mt-3 min-h-0 flex-1 overflow-auto md:absolute md:top-full md:right-0 md:left-0 md:z-30 md:mt-2 md:max-h-[70vh] md:rounded-2xl md:border md:border-[#2e2a24] md:bg-[#191714] md:py-2">
-            {status && status !== "Searching" ? <p className="px-3 py-4 text-base text-[#d7c4a3]">{status}</p> : null}
+          <div className="mt-3 min-h-0 flex-1 overflow-auto md:absolute md:top-full md:right-0 md:left-0 md:z-30 md:mt-2 md:max-h-[70vh] md:rounded-2xl md:border md:border-[#8a7d6c] md:bg-[#191714] md:py-2">
+            {status && status !== "Searching" ? <p className="px-3 py-4 text-base text-[#d7c4a3] lg:text-lg">{status}</p> : null}
             {response ? <SearchResults groups={response.groups} activeId={activeId} onMove={setActiveId} idPrefix="drop" listbox listId={listId} /> : null}
             <button type="button" className="mt-2 min-h-11 px-3 text-base text-[#f0b45a] md:hidden" onClick={() => setOpen(false)}>
               Close

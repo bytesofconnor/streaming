@@ -16,37 +16,44 @@ export default function WorldPage() {
   const ranked = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 12);
   return (
     <div>
-      <h1 className="font-[family-name:var(--font-fraunces)] text-4xl">World</h1>
-      <p className="mt-2 text-base text-[#d7c4a3]">
+      <h1 className="page-title">World</h1>
+      <p className="lede">
         Set here and made here, from Wikidata narrative location and country of origin. Shade is how many titles we have.
       </p>
-      <div className="mt-4">
-        <MapExplorer geo={geo} counts={counts} />
+      <div className="mt-6 grid items-start gap-8 xl:grid-cols-[minmax(0,1.4fr)_minmax(18rem,0.7fr)]">
+        <div>
+          <div className="overflow-hidden rounded-3xl border border-[#8a7d6c]">
+            <MapExplorer geo={geo} counts={counts} />
+          </div>
+          <p className="mt-3 text-base leading-snug text-[#d7c4a3] lg:text-lg">
+            {graph.coverage.countriesWith1 || 0} countries with a title · {graph.coverage.countriesWith10 || 0} with 10 · {graph.coverage.countriesWith50 || 0} with 50
+          </p>
+        </div>
+        <div>
+          <h2 className="section-title">Most titles</h2>
+          <ul className="mt-3 divide-y divide-[#3a342c]">
+            {ranked.map(([iso, count]) => {
+              const place = graph.places.find((item) => item.iso2 === iso);
+              return (
+                <li key={iso}>
+                  <Link href={`/world/country:${iso}`} className="flex min-h-12 items-baseline justify-between gap-4 py-2 text-lg lg:text-xl">
+                    <span className="wrap">{place?.name || iso}</span>
+                    <span className="shrink-0 font-[family-name:var(--font-fraunces)] text-[#f0b45a] tabular-nums">{count}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
-      <p className="mt-2 text-base text-[#d7c4a3]">
-        {graph.coverage.countriesWith1 || 0} countries with a title · {graph.coverage.countriesWith10 || 0} with 10 · {graph.coverage.countriesWith50 || 0} with 50
-      </p>
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="mt-6 flex flex-wrap gap-2">
         {continents.map((place) => (
-          <Link key={place.id} href={`/world/${place.id}`} className="inline-flex min-h-11 items-center rounded-full border border-[#d7c4a3] px-4 text-base">{place.name}</Link>
+          <Link key={place.id} href={`/world/${place.id}`} className="chip">{place.name}</Link>
         ))}
         {thematic.map((place) => (
-          <Link key={place.id} href={`/world/${place.id}`} className="inline-flex min-h-11 items-center rounded-full border border-[#f0b45a] px-4 text-base text-[#f0b45a]">{place.name}</Link>
+          <Link key={place.id} href={`/world/${place.id}`} className="chip text-[#f0b45a]">{place.name}</Link>
         ))}
       </div>
-      <ul className="mt-4 space-y-1">
-        {ranked.map(([iso, count]) => {
-          const place = graph.places.find((item) => item.iso2 === iso);
-          return (
-            <li key={iso}>
-              <Link href={`/world/country:${iso}`} className="flex min-h-11 items-center justify-between text-base">
-                <span>{place?.name || iso}</span>
-                <span className="text-[#d7c4a3]">{count}</span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
     </div>
   );
 }

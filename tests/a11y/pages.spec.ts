@@ -11,7 +11,7 @@ function personPath(): string {
   return `/person/${director.slug}`;
 }
 
-const PATHS = ["/", "/soccer", "/history", "/awards", "/world", "/directors", "/film/coda-2021", personPath()];
+const PATHS = ["/", "/soccer", "/history", "/awards", "/world", "/live", "/directors", "/film/coda-2021", personPath()];
 
 test("home and soccer leave the skeleton with matches or an explicit state", async ({ page }) => {
   test.setTimeout(45_000);
