@@ -6,6 +6,7 @@ import { EraList } from "@/components/history/EraList";
 import { Swimlane, type PlacedEra } from "@/components/history/Swimlane";
 import { Thumb } from "@/components/history/Thumb";
 import { BANDS, erasOnTimeline } from "@/lib/timeline/bands";
+import { packByInterval } from "@/lib/timeline/layout";
 import { neighborPeriod, periodIndexNear, periodsFor, stepControlName, yearOnPeriod } from "@/lib/timeline/periods";
 import { placeBar } from "@/lib/timeline/place";
 import {
@@ -122,21 +123,13 @@ export function Timeline({
     return BANDS.flatMap((item) => {
       const members = placed.filter((era) => era.band === item.id);
       if (members.length === 0) return [];
-      const rows = new Map<number, PlacedEra[]>();
-      for (const era of members) {
-        const list = rows.get(era.lane) ?? [];
-        list.push(era);
-        rows.set(era.lane, list);
-      }
       return [{
         id: item.id,
         label: item.label,
-        lanes: [...rows.entries()]
-          .sort((a, b) => a[0] - b[0])
-          .map(([, list]) => list.sort((a, b) => a.start - b.start)),
+        lanes: packByInterval(members, 1 / Math.max(track, 1)),
       }];
     });
-  }, [placed]);
+  }, [placed, track]);
 
   const listGroups = useMemo(() => {
     return BANDS.flatMap((item) => {

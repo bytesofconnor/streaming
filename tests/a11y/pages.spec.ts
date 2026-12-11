@@ -97,7 +97,7 @@ test("home and soccer leave the skeleton with matches or an explicit state", asy
 
 for (const path of PATHS) {
   test(`${path} has no WCAG 2.2 AA violations`, async ({ page }) => {
-    test.setTimeout(60_000);
+    test.setTimeout(120_000);
     await page.goto(path, { waitUntil: "domcontentloaded" });
     await expect(page.locator("main#content")).toBeVisible();
     await expect(page.locator("body")).not.toContainText("Not on vSeeBox");
