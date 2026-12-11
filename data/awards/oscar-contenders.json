@@ -1,0 +1,5153 @@
+{
+  "version": 1,
+  "status": "contenders",
+  "season": "2026-27",
+  "ceremony": "99th Academy Awards",
+  "filmsYear": 2026,
+  "asOf": "2026-12-11",
+  "generatedAt": "2026-12-11T02:50:42Z",
+  "notes": [
+    "status stays contenders until the Academy announces nominations. Set status to nominees and replace these rows with the official nomination list after that announcement.",
+    "A film is stored only when a fetched page names it. Empty sources are listed in omissions.",
+    "vsee.onVsee is a catalog search of movies: the normalized title matches and the year is within one. Series are not a match. The guide shows a title only when that flag is true and the catalog returned a poster URL."
+  ],
+  "omissions": [
+    {
+      "id": "afi",
+      "url": "https://www.afi.com/press/afi-awards-2026-honorees-announced/",
+      "reason": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "tiff-official",
+      "url": "https://tiff.net/press/news/tiff-announces-2026-award-winners",
+      "reason": "page was blocked or too short (2480 bytes)"
+    },
+    {
+      "id": "sag",
+      "url": "https://www.actorawards.org/awards/calendar",
+      "reason": "The Actor Awards calendar lists nominations for January 6, 2027. No nominee list is published yet, so SAG/Actor rows are omitted."
+    }
+  ],
+  "categories": [
+    {
+      "id": "picture",
+      "name": "Best Picture"
+    },
+    {
+      "id": "director",
+      "name": "Directing"
+    },
+    {
+      "id": "actor",
+      "name": "Actor"
+    },
+    {
+      "id": "actress",
+      "name": "Actress"
+    },
+    {
+      "id": "supporting",
+      "name": "Supporting"
+    },
+    {
+      "id": "international",
+      "name": "International Feature"
+    },
+    {
+      "id": "animated",
+      "name": "Animated Feature"
+    },
+    {
+      "id": "documentary",
+      "name": "Documentary Feature"
+    }
+  ],
+  "films": [
+    {
+      "id": "possible-love-2026",
+      "title": "Possible Love",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-picture-nominee-best-motion-picture-drama-possible-love-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Motion Picture – Drama",
+          "categoryId": "picture",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-international-nominee-best-motion-picture-non-english--possible-love-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Motion Picture – Non-English Language",
+          "categoryId": "international",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-actress-nominee-best-female-actor-drama-possible-love-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Female Actor – Drama",
+          "categoryId": "actress",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-picture-nominee-best-picture-possible-love-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Picture",
+          "categoryId": "picture",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-actress-nominee-best-actress-possible-love-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Actress",
+          "categoryId": "actress",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-international-nominee-best-foreign-language-film-possible-love-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Foreign Language Film",
+          "categoryId": "international",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-international-nominee-international-possible-love-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "international",
+          "categoryId": "international",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-international-winner-best-international-feature-possible-love-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "winner",
+          "label": "Gotham winner",
+          "prize": "Best International Feature",
+          "categoryId": "international",
+          "source": "https://thegotham.org/press/winners-36th-edition-of-the-gothams/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nbr-international-honoree-top-5-international-films-possible-love-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "honoree",
+          "label": "NBR top international film",
+          "prize": "Top 5 International Films",
+          "categoryId": "international",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nyfcc-actress-winner-best-actress-possible-love-2026",
+          "body": "New York Film Critics Circle",
+          "bodyId": "nyfcc",
+          "result": "winner",
+          "label": "NYFCC Best Actress",
+          "prize": "Best Actress",
+          "categoryId": "actress",
+          "source": "https://www.nyfcc.com/awards/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "lafca-picture-winner-winner-possible-love-2026",
+          "body": "Los Angeles Film Critics Association",
+          "bodyId": "lafca",
+          "result": "winner",
+          "label": "LAFCA winner",
+          "prize": "Winner",
+          "categoryId": "picture",
+          "source": "https://deadline.com/2026/12/los-angeles-film-critics-association-2026-awards-winners-list-1237241916/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "lafca-director-runner-up-runner-up-possible-love-2026",
+          "body": "Los Angeles Film Critics Association",
+          "bodyId": "lafca",
+          "result": "runner-up",
+          "label": "LAFCA runner-up",
+          "prize": "Runner-up",
+          "categoryId": "director",
+          "source": "https://deadline.com/2026/12/los-angeles-film-critics-association-2026-awards-winners-list-1237241916/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "lafca-other-winner-winners-possible-love-2026",
+          "body": "Los Angeles Film Critics Association",
+          "bodyId": "lafca",
+          "result": "winner",
+          "label": "LAFCA winner",
+          "prize": "Winners",
+          "categoryId": null,
+          "source": "https://deadline.com/2026/12/los-angeles-film-critics-association-2026-awards-winners-list-1237241916/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "venice-picture-winner-venice-grand-jury-prize-possible-love-2026",
+          "body": "Venice Film Festival",
+          "bodyId": "venice",
+          "result": "winner",
+          "label": "Venice Grand Jury Prize",
+          "prize": "Venice Grand Jury Prize",
+          "categoryId": "picture",
+          "source": "https://www.labiennale.org/en/news/official-awards-83rd-venice-international-film-festival",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-picture-prediction-predicted-nominee-possible-love-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "picture",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-actress-prediction-predicted-nominee-possible-love-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "actress",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-international-prediction-predicted-nominee-possible-love-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "international",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "goldderby-picture-prediction-combined-odds-47-0-possible-love-2026",
+          "body": "Gold Derby",
+          "bodyId": "goldderby",
+          "result": "prediction",
+          "label": "Gold Derby combined odds #11",
+          "prize": "combined odds 47.0%",
+          "categoryId": "picture",
+          "source": "https://www.goldderby.com/film/2026/oscars-2027-predictions-possible-love-project-hail-mary/",
+          "captured": "2026-12-11",
+          "rank": 11
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "possible-love-2026",
+        "type": "movie",
+        "title": "Possible Love",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/1ERGPNiKtnEcsvJS1ywsmqmcIDO.jpg",
+        "quality": null,
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "the-invite-2026",
+      "title": "The Invite",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-picture-nominee-best-motion-picture-musical-or-c-the-invite-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Motion Picture – Musical or Comedy",
+          "categoryId": "picture",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-actress-nominee-best-female-actor-musical-or-com-the-invite-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Female Actor – Musical or Comedy",
+          "categoryId": "actress",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-actor-nominee-best-male-actor-musical-or-comed-the-invite-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Male Actor – Musical or Comedy",
+          "categoryId": "actor",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-supporting-nominee-best-supporting-female-actor-the-invite-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Supporting Female Actor",
+          "categoryId": "supporting",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-supporting-nominee-best-supporting-male-actor-the-invite-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Supporting Male Actor",
+          "categoryId": "supporting",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-director-nominee-best-director-the-invite-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Director",
+          "categoryId": "director",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-picture-nominee-best-picture-the-invite-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Picture",
+          "categoryId": "picture",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-actress-nominee-best-actress-the-invite-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Actress",
+          "categoryId": "actress",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-supporting-nominee-best-supporting-actress-the-invite-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Supporting Actress",
+          "categoryId": "supporting",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-director-nominee-best-director-the-invite-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Director",
+          "categoryId": "director",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-picture-nominee-picture-the-invite-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "picture",
+          "categoryId": "picture",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-supporting-nominee-nomination-the-invite-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "nomination",
+          "categoryId": "supporting",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-supporting-winner-outstanding-supporting-performan-the-invite-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "winner",
+          "label": "Gotham winner",
+          "prize": "Outstanding Supporting Performance",
+          "categoryId": "supporting",
+          "source": "https://thegotham.org/press/winners-36th-edition-of-the-gothams/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-picture-prediction-predicted-nominee-the-invite-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "picture",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-director-prediction-predicted-nominee-the-invite-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "director",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-actress-prediction-predicted-nominee-the-invite-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "actress",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-supporting-prediction-predicted-winner-the-invite-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted winner",
+          "prize": "predicted winner",
+          "categoryId": "supporting",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": 1
+        },
+        {
+          "id": "goldderby-picture-prediction-combined-odds-93-7-the-invite-2026",
+          "body": "Gold Derby",
+          "bodyId": "goldderby",
+          "result": "prediction",
+          "label": "Gold Derby combined odds #6",
+          "prize": "combined odds 93.7%",
+          "categoryId": "picture",
+          "source": "https://www.goldderby.com/film/2026/oscars-2027-predictions-possible-love-project-hail-mary/",
+          "captured": "2026-12-11",
+          "rank": 6
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "the-invite-2026",
+        "type": "movie",
+        "title": "The Invite",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/b7Dr8Chzse8VagexAporUu2RtLx.jpg",
+        "quality": "1080p",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "the-odyssey-2026",
+      "title": "The Odyssey",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-picture-nominee-best-motion-picture-drama-the-odyssey-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Motion Picture – Drama",
+          "categoryId": "picture",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-actor-nominee-best-male-actor-drama-the-odyssey-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Male Actor – Drama",
+          "categoryId": "actor",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-supporting-nominee-best-supporting-female-actor-the-odyssey-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Supporting Female Actor",
+          "categoryId": "supporting",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-supporting-nominee-best-supporting-male-actor-the-odyssey-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Supporting Male Actor",
+          "categoryId": "supporting",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-director-nominee-best-director-the-odyssey-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Director",
+          "categoryId": "director",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-picture-nominee-best-picture-the-odyssey-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Picture",
+          "categoryId": "picture",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-actor-nominee-best-actor-the-odyssey-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Actor",
+          "categoryId": "actor",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-supporting-nominee-best-supporting-actor-the-odyssey-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Supporting Actor",
+          "categoryId": "supporting",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-supporting-nominee-best-supporting-actress-the-odyssey-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Supporting Actress",
+          "categoryId": "supporting",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-director-nominee-best-director-the-odyssey-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Director",
+          "categoryId": "director",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nbr-picture-honoree-top-films-the-odyssey-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "honoree",
+          "label": "NBR top film",
+          "prize": "Top Films",
+          "categoryId": "picture",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "lafca-supporting-runner-up-runners-up-the-odyssey-2026",
+          "body": "Los Angeles Film Critics Association",
+          "bodyId": "lafca",
+          "result": "runner-up",
+          "label": "LAFCA runner-up",
+          "prize": "Runners-up",
+          "categoryId": "supporting",
+          "source": "https://deadline.com/2026/12/los-angeles-film-critics-association-2026-awards-winners-list-1237241916/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-picture-prediction-predicted-winner-the-odyssey-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted winner",
+          "prize": "predicted winner",
+          "categoryId": "picture",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": 1
+        },
+        {
+          "id": "variety-director-prediction-predicted-winner-the-odyssey-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted winner",
+          "prize": "predicted winner",
+          "categoryId": "director",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": 1
+        },
+        {
+          "id": "variety-actor-prediction-predicted-nominee-the-odyssey-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "actor",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-supporting-prediction-predicted-winner-the-odyssey-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted winner",
+          "prize": "predicted winner",
+          "categoryId": "supporting",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": 1
+        },
+        {
+          "id": "variety-supporting-prediction-predicted-nominee-the-odyssey-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "supporting",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "goldderby-picture-prediction-combined-odds-97-3-the-odyssey-2026",
+          "body": "Gold Derby",
+          "bodyId": "goldderby",
+          "result": "prediction",
+          "label": "Gold Derby combined odds #1",
+          "prize": "combined odds 97.3%",
+          "categoryId": "picture",
+          "source": "https://www.goldderby.com/film/2026/oscars-2027-predictions-possible-love-project-hail-mary/",
+          "captured": "2026-12-11",
+          "rank": 1
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "the-odyssey-2026-2",
+        "type": "movie",
+        "title": "The Odyssey",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
+        "quality": "HD",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "wild-horse-nine-2026",
+      "title": "Wild Horse Nine",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-picture-nominee-best-motion-picture-musical-or-c-wild-horse-nine-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Motion Picture – Musical or Comedy",
+          "categoryId": "picture",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-actor-nominee-best-male-actor-musical-or-comed-wild-horse-nine-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Male Actor – Musical or Comedy",
+          "categoryId": "actor",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-supporting-nominee-best-supporting-male-actor-wild-horse-nine-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Supporting Male Actor",
+          "categoryId": "supporting",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-director-nominee-best-director-wild-horse-nine-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Director",
+          "categoryId": "director",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-picture-nominee-best-picture-wild-horse-nine-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Picture",
+          "categoryId": "picture",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-actor-nominee-best-actor-wild-horse-nine-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Actor",
+          "categoryId": "actor",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-supporting-nominee-best-supporting-actor-wild-horse-nine-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Supporting Actor",
+          "categoryId": "supporting",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-director-nominee-best-director-wild-horse-nine-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Director",
+          "categoryId": "director",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-other-winner-outstanding-lead-performance-wild-horse-nine-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "winner",
+          "label": "Gotham winner",
+          "prize": "Outstanding Lead Performance",
+          "categoryId": null,
+          "source": "https://thegotham.org/press/winners-36th-edition-of-the-gothams/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nbr-actor-winner-best-actor-wild-horse-nine-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "winner",
+          "label": "NBR Best Actor",
+          "prize": "Best Actor",
+          "categoryId": "actor",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nbr-supporting-winner-best-supporting-actor-wild-horse-nine-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "winner",
+          "label": "NBR supporting winner",
+          "prize": "Best Supporting Actor",
+          "categoryId": "supporting",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nbr-picture-honoree-top-films-wild-horse-nine-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "honoree",
+          "label": "NBR top film",
+          "prize": "Top Films",
+          "categoryId": "picture",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "venice-actor-winner-venice-volpi-cup-wild-horse-nine-2026",
+          "body": "Venice Film Festival",
+          "bodyId": "venice",
+          "result": "winner",
+          "label": "Venice Volpi Cup",
+          "prize": "Venice Volpi Cup",
+          "categoryId": "actor",
+          "source": "https://www.labiennale.org/en/news/official-awards-83rd-venice-international-film-festival",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-picture-prediction-predicted-nominee-wild-horse-nine-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "picture",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-director-prediction-predicted-nominee-wild-horse-nine-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "director",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-actor-prediction-predicted-winner-wild-horse-nine-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted winner",
+          "prize": "predicted winner",
+          "categoryId": "actor",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": 1
+        },
+        {
+          "id": "variety-supporting-prediction-predicted-nominee-wild-horse-nine-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "supporting",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "goldderby-picture-prediction-combined-odds-95-9-wild-horse-nine-2026",
+          "body": "Gold Derby",
+          "bodyId": "goldderby",
+          "result": "prediction",
+          "label": "Gold Derby combined odds #3",
+          "prize": "combined odds 95.9%",
+          "categoryId": "picture",
+          "source": "https://www.goldderby.com/film/2026/oscars-2027-predictions-possible-love-project-hail-mary/",
+          "captured": "2026-12-11",
+          "rank": 3
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "wild-horse-nine-2026",
+        "type": "movie",
+        "title": "Wild Horse Nine",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/dNJFRtVg3xLQ7dbNIQ55cmmIniD.jpg",
+        "quality": "CAM",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "all-of-a-sudden-2026",
+      "title": "All of a Sudden",
+      "year": 2026,
+      "altTitles": [
+        "Soudain"
+      ],
+      "signals": [
+        {
+          "id": "globes-picture-nominee-best-motion-picture-drama-all-of-a-sudden-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Motion Picture – Drama",
+          "categoryId": "picture",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-international-nominee-best-motion-picture-non-english--all-of-a-sudden-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Motion Picture – Non-English Language",
+          "categoryId": "international",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-actress-nominee-best-female-actor-drama-all-of-a-sudden-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Female Actor – Drama",
+          "categoryId": "actress",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-supporting-nominee-best-supporting-female-actor-all-of-a-sudden-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Supporting Female Actor",
+          "categoryId": "supporting",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-supporting-nominee-best-supporting-actress-all-of-a-sudden-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Supporting Actress",
+          "categoryId": "supporting",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-international-nominee-best-foreign-language-film-all-of-a-sudden-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Foreign Language Film",
+          "categoryId": "international",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-international-nominee-international-all-of-a-sudden-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "international",
+          "categoryId": "international",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-director-nominee-nomination-all-of-a-sudden-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "nomination",
+          "categoryId": "director",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-supporting-nominee-nomination-all-of-a-sudden-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "nomination",
+          "categoryId": "supporting",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nyfcc-international-winner-best-international-film-all-of-a-sudden-2026",
+          "body": "New York Film Critics Circle",
+          "bodyId": "nyfcc",
+          "result": "winner",
+          "label": "NYFCC Best International Film",
+          "prize": "Best International Film",
+          "categoryId": "international",
+          "source": "https://www.nyfcc.com/awards/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "lafca-director-winner-winner-all-of-a-sudden-2026",
+          "body": "Los Angeles Film Critics Association",
+          "bodyId": "lafca",
+          "result": "winner",
+          "label": "LAFCA winner",
+          "prize": "Winner",
+          "categoryId": "director",
+          "source": "https://deadline.com/2026/12/los-angeles-film-critics-association-2026-awards-winners-list-1237241916/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "lafca-other-runner-up-runners-up-all-of-a-sudden-2026",
+          "body": "Los Angeles Film Critics Association",
+          "bodyId": "lafca",
+          "result": "runner-up",
+          "label": "LAFCA runner-up",
+          "prize": "Runners-up",
+          "categoryId": null,
+          "source": "https://deadline.com/2026/12/los-angeles-film-critics-association-2026-awards-winners-list-1237241916/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "lafca-supporting-winner-winners-all-of-a-sudden-2026",
+          "body": "Los Angeles Film Critics Association",
+          "bodyId": "lafca",
+          "result": "winner",
+          "label": "LAFCA winner",
+          "prize": "Winners",
+          "categoryId": "supporting",
+          "source": "https://deadline.com/2026/12/los-angeles-film-critics-association-2026-awards-winners-list-1237241916/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "lafca-international-runner-up-runner-up-all-of-a-sudden-2026",
+          "body": "Los Angeles Film Critics Association",
+          "bodyId": "lafca",
+          "result": "runner-up",
+          "label": "LAFCA runner-up",
+          "prize": "Runner-up",
+          "categoryId": "international",
+          "source": "https://deadline.com/2026/12/los-angeles-film-critics-association-2026-awards-winners-list-1237241916/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "cannes-actress-winner-cannes-best-actress-all-of-a-sudden-2026",
+          "body": "Cannes Film Festival",
+          "bodyId": "cannes",
+          "result": "winner",
+          "label": "Cannes Best Actress",
+          "prize": "Cannes Best Actress",
+          "categoryId": "actress",
+          "source": "https://www.festival-cannes.com/en/press/press-releases/the-79th-festival-de-cannes-winners-list/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-international-prediction-predicted-nominee-all-of-a-sudden-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "international",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "goldderby-picture-prediction-combined-odds-53-1-all-of-a-sudden-2026",
+          "body": "Gold Derby",
+          "bodyId": "goldderby",
+          "result": "prediction",
+          "label": "Gold Derby combined odds #9",
+          "prize": "combined odds 53.1%",
+          "categoryId": "picture",
+          "source": "https://www.goldderby.com/film/2026/oscars-2027-predictions-possible-love-project-hail-mary/",
+          "captured": "2026-12-11",
+          "rank": 9
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "la-bola-negra-2026",
+      "title": "La Bola Negra",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-picture-nominee-best-motion-picture-drama-la-bola-negra-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Motion Picture – Drama",
+          "categoryId": "picture",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-international-nominee-best-motion-picture-non-english--la-bola-negra-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Motion Picture – Non-English Language",
+          "categoryId": "international",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-supporting-nominee-best-supporting-male-actor-la-bola-negra-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Supporting Male Actor",
+          "categoryId": "supporting",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-director-nominee-best-director-la-bola-negra-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Director",
+          "categoryId": "director",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-picture-nominee-best-picture-la-bola-negra-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Picture",
+          "categoryId": "picture",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-supporting-nominee-best-supporting-actor-la-bola-negra-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Supporting Actor",
+          "categoryId": "supporting",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-director-nominee-best-director-la-bola-negra-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Director",
+          "categoryId": "director",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-international-nominee-best-foreign-language-film-la-bola-negra-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Foreign Language Film",
+          "categoryId": "international",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-picture-nominee-picture-la-bola-negra-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "picture",
+          "categoryId": "picture",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-picture-winner-audience-award-la-bola-negra-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "winner",
+          "label": "Gotham winner",
+          "prize": "Audience Award",
+          "categoryId": "picture",
+          "source": "https://thegotham.org/press/winners-36th-edition-of-the-gothams/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "cannes-director-winner-cannes-best-director-la-bola-negra-2026",
+          "body": "Cannes Film Festival",
+          "bodyId": "cannes",
+          "result": "winner",
+          "label": "Cannes Best Director",
+          "prize": "Cannes Best Director",
+          "categoryId": "director",
+          "source": "https://www.festival-cannes.com/en/press/press-releases/the-79th-festival-de-cannes-winners-list/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "tiff-picture-winner-people-s-choice-la-bola-negra-2026",
+          "body": "Toronto International Film Festival",
+          "bodyId": "tiff",
+          "result": "winner",
+          "label": "TIFF People's Choice",
+          "prize": "People's Choice",
+          "categoryId": "picture",
+          "source": "https://www.theguardian.com/film/2026/sep/20/la-bola-negra-toronto-film-festival",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-picture-prediction-predicted-nominee-la-bola-negra-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "picture",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-director-prediction-predicted-nominee-la-bola-negra-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "director",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-supporting-prediction-predicted-nominee-la-bola-negra-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "supporting",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-international-prediction-predicted-winner-la-bola-negra-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted winner",
+          "prize": "predicted winner",
+          "categoryId": "international",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": 1
+        },
+        {
+          "id": "goldderby-picture-prediction-combined-odds-96-4-la-bola-negra-2026",
+          "body": "Gold Derby",
+          "bodyId": "goldderby",
+          "result": "prediction",
+          "label": "Gold Derby combined odds #2",
+          "prize": "combined odds 96.4%",
+          "categoryId": "picture",
+          "source": "https://www.goldderby.com/film/2026/oscars-2027-predictions-possible-love-project-hail-mary/",
+          "captured": "2026-12-11",
+          "rank": 2
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "la-bola-negra-2026",
+        "type": "movie",
+        "title": "LA BOLA NEGRA",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/7HwFQTMghL6HOvzEnXYUvyuZXeh.jpg",
+        "quality": null,
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "you-can-see-everything-2026",
+      "title": "You Can See Everything",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "critics-picture-nominee-best-picture-you-can-see-everything-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Picture",
+          "categoryId": "picture",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-supporting-nominee-best-supporting-actress-you-can-see-everything-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Supporting Actress",
+          "categoryId": "supporting",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-director-nominee-best-director-you-can-see-everything-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Director",
+          "categoryId": "director",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-documentary-nominee-documentary-you-can-see-everything-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "documentary",
+          "categoryId": "documentary",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-picture-nominee-picture-you-can-see-everything-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "picture",
+          "categoryId": "picture",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nbr-picture-honoree-top-films-you-can-see-everything-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "honoree",
+          "label": "NBR top film",
+          "prize": "Top Films",
+          "categoryId": "picture",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nyfcc-picture-winner-best-film-you-can-see-everything-2026",
+          "body": "New York Film Critics Circle",
+          "bodyId": "nyfcc",
+          "result": "winner",
+          "label": "NYFCC Best Film",
+          "prize": "Best Film",
+          "categoryId": "picture",
+          "source": "https://www.nyfcc.com/awards/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "lafca-picture-runner-up-runner-up-you-can-see-everything-2026",
+          "body": "Los Angeles Film Critics Association",
+          "bodyId": "lafca",
+          "result": "runner-up",
+          "label": "LAFCA runner-up",
+          "prize": "Runner-up",
+          "categoryId": "picture",
+          "source": "https://deadline.com/2026/12/los-angeles-film-critics-association-2026-awards-winners-list-1237241916/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "lafca-supporting-runner-up-award-you-can-see-everything-2026",
+          "body": "Los Angeles Film Critics Association",
+          "bodyId": "lafca",
+          "result": "runner-up",
+          "label": "LAFCA runner-up",
+          "prize": "award",
+          "categoryId": "supporting",
+          "source": "https://deadline.com/2026/12/los-angeles-film-critics-association-2026-awards-winners-list-1237241916/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "lafca-documentary-winner-winner-you-can-see-everything-2026",
+          "body": "Los Angeles Film Critics Association",
+          "bodyId": "lafca",
+          "result": "winner",
+          "label": "LAFCA winner",
+          "prize": "Winner",
+          "categoryId": "documentary",
+          "source": "https://deadline.com/2026/12/los-angeles-film-critics-association-2026-awards-winners-list-1237241916/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-picture-prediction-predicted-nominee-you-can-see-everything-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "picture",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-director-prediction-predicted-nominee-you-can-see-everything-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "director",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-supporting-prediction-predicted-nominee-you-can-see-everything-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "supporting",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-documentary-prediction-predicted-winner-you-can-see-everything-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted winner",
+          "prize": "predicted winner",
+          "categoryId": "documentary",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": 1
+        },
+        {
+          "id": "goldderby-picture-prediction-combined-odds-94-4-you-can-see-everything-2026",
+          "body": "Gold Derby",
+          "bodyId": "goldderby",
+          "result": "prediction",
+          "label": "Gold Derby combined odds #5",
+          "prize": "combined odds 94.4%",
+          "categoryId": "picture",
+          "source": "https://www.goldderby.com/film/2026/oscars-2027-predictions-possible-love-project-hail-mary/",
+          "captured": "2026-12-11",
+          "rank": 5
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "you-can-see-everything-2026",
+        "type": "movie",
+        "title": "You Can See Everything",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/Ap8QwmKfSjYbWC4XIP8w9pdn72O.jpg",
+        "quality": "CAM",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "the-debut-2026",
+      "title": "The Debut",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-picture-nominee-best-motion-picture-musical-or-c-the-debut-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Motion Picture – Musical or Comedy",
+          "categoryId": "picture",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-actress-nominee-best-female-actor-musical-or-com-the-debut-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Female Actor – Musical or Comedy",
+          "categoryId": "actress",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-supporting-nominee-best-supporting-male-actor-the-debut-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Supporting Male Actor",
+          "categoryId": "supporting",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-director-nominee-best-director-the-debut-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Director",
+          "categoryId": "director",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-actress-nominee-best-actress-the-debut-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Actress",
+          "categoryId": "actress",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-supporting-nominee-best-supporting-actor-the-debut-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Supporting Actor",
+          "categoryId": "supporting",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-picture-nominee-picture-the-debut-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "picture",
+          "categoryId": "picture",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-other-winner-outstanding-lead-performance-the-debut-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "winner",
+          "label": "Gotham winner",
+          "prize": "Outstanding Lead Performance",
+          "categoryId": null,
+          "source": "https://thegotham.org/press/winners-36th-edition-of-the-gothams/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "lafca-other-runner-up-award-the-debut-2026",
+          "body": "Los Angeles Film Critics Association",
+          "bodyId": "lafca",
+          "result": "runner-up",
+          "label": "LAFCA runner-up",
+          "prize": "award",
+          "categoryId": null,
+          "source": "https://deadline.com/2026/12/los-angeles-film-critics-association-2026-awards-winners-list-1237241916/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-picture-prediction-predicted-nominee-the-debut-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "picture",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-actress-prediction-predicted-winner-the-debut-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted winner",
+          "prize": "predicted winner",
+          "categoryId": "actress",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": 1
+        },
+        {
+          "id": "variety-supporting-prediction-predicted-nominee-the-debut-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "supporting",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "goldderby-picture-prediction-combined-odds-75-5-the-debut-2026",
+          "body": "Gold Derby",
+          "bodyId": "goldderby",
+          "result": "prediction",
+          "label": "Gold Derby combined odds #7",
+          "prize": "combined odds 75.5%",
+          "categoryId": "picture",
+          "source": "https://www.goldderby.com/film/2026/oscars-2027-predictions-possible-love-project-hail-mary/",
+          "captured": "2026-12-11",
+          "rank": 7
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "i-play-rocky-2026",
+      "title": "I Play Rocky",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-picture-nominee-best-motion-picture-musical-or-c-i-play-rocky-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Motion Picture – Musical or Comedy",
+          "categoryId": "picture",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-actor-nominee-best-male-actor-musical-or-comed-i-play-rocky-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Male Actor – Musical or Comedy",
+          "categoryId": "actor",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-picture-nominee-best-picture-i-play-rocky-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Picture",
+          "categoryId": "picture",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-actor-nominee-best-actor-i-play-rocky-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Actor",
+          "categoryId": "actor",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nbr-other-winner-breakthrough-performance-i-play-rocky-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "winner",
+          "label": "NBR breakthrough performance",
+          "prize": "Breakthrough Performance",
+          "categoryId": null,
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nbr-picture-honoree-top-films-i-play-rocky-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "honoree",
+          "label": "NBR top film",
+          "prize": "Top Films",
+          "categoryId": "picture",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "tiff-picture-runner-up-people-s-choice-runner-up-i-play-rocky-2026",
+          "body": "Toronto International Film Festival",
+          "bodyId": "tiff",
+          "result": "runner-up",
+          "label": "TIFF People's Choice runner-up",
+          "prize": "People's Choice runner-up",
+          "categoryId": "picture",
+          "source": "https://www.theguardian.com/film/2026/sep/20/la-bola-negra-toronto-film-festival",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-picture-prediction-predicted-nominee-i-play-rocky-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "picture",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-actor-prediction-predicted-nominee-i-play-rocky-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "actor",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "goldderby-picture-prediction-combined-odds-49-4-i-play-rocky-2026",
+          "body": "Gold Derby",
+          "bodyId": "goldderby",
+          "result": "prediction",
+          "label": "Gold Derby combined odds #10",
+          "prize": "combined odds 49.4%",
+          "categoryId": "picture",
+          "source": "https://www.goldderby.com/film/2026/oscars-2027-predictions-possible-love-project-hail-mary/",
+          "captured": "2026-12-11",
+          "rank": 10
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "i-play-rocky-2026",
+        "type": "movie",
+        "title": "I Play Rocky",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/xE5tY3lppZUyG7WKKThsuYHuAHr.jpg",
+        "quality": null,
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "project-hail-mary-2026",
+      "title": "Project Hail Mary",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-picture-nominee-best-motion-picture-musical-or-c-project-hail-mary-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Motion Picture – Musical or Comedy",
+          "categoryId": "picture",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-actor-nominee-best-male-actor-musical-or-comed-project-hail-mary-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Male Actor – Musical or Comedy",
+          "categoryId": "actor",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-picture-nominee-best-picture-project-hail-mary-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Picture",
+          "categoryId": "picture",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-actor-nominee-best-actor-project-hail-mary-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Actor",
+          "categoryId": "actor",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-picture-nominee-picture-project-hail-mary-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "picture",
+          "categoryId": "picture",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nbr-picture-winner-best-film-project-hail-mary-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "winner",
+          "label": "NBR Best Film",
+          "prize": "Best Film",
+          "categoryId": "picture",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nbr-director-winner-best-director-project-hail-mary-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "winner",
+          "label": "NBR Best Director",
+          "prize": "Best Director",
+          "categoryId": "director",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-picture-prediction-predicted-nominee-project-hail-mary-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "picture",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "goldderby-picture-prediction-combined-odds-94-8-project-hail-mary-2026",
+          "body": "Gold Derby",
+          "bodyId": "goldderby",
+          "result": "prediction",
+          "label": "Gold Derby combined odds #4",
+          "prize": "combined odds 94.8%",
+          "categoryId": "picture",
+          "source": "https://www.goldderby.com/film/2026/oscars-2027-predictions-possible-love-project-hail-mary/",
+          "captured": "2026-12-11",
+          "rank": 4
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "project-hail-mary-2026",
+        "type": "movie",
+        "title": "Project Hail Mary",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/huVzcVrlK8aiLd240ienleODvWl.jpg",
+        "quality": null,
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "minotaur-2026",
+      "title": "Minotaur",
+      "year": 2026,
+      "altTitles": [
+        "Minotaure"
+      ],
+      "signals": [
+        {
+          "id": "globes-international-nominee-best-motion-picture-non-english--minotaur-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Motion Picture – Non-English Language",
+          "categoryId": "international",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-international-nominee-best-foreign-language-film-minotaur-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Foreign Language Film",
+          "categoryId": "international",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-international-nominee-international-minotaur-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "international",
+          "categoryId": "international",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-director-nominee-nomination-minotaur-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "nomination",
+          "categoryId": "director",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-director-winner-best-director-minotaur-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "winner",
+          "label": "Gotham winner",
+          "prize": "Best Director",
+          "categoryId": "director",
+          "source": "https://thegotham.org/press/winners-36th-edition-of-the-gothams/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nbr-international-winner-best-international-film-minotaur-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "winner",
+          "label": "NBR Best International Film",
+          "prize": "Best International Film",
+          "categoryId": "international",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "cannes-picture-winner-cannes-grand-prix-minotaur-2026",
+          "body": "Cannes Film Festival",
+          "bodyId": "cannes",
+          "result": "winner",
+          "label": "Cannes Grand Prix",
+          "prize": "Cannes Grand Prix",
+          "categoryId": "picture",
+          "source": "https://www.festival-cannes.com/en/press/press-releases/the-79th-festival-de-cannes-winners-list/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-international-prediction-predicted-nominee-minotaur-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "international",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "elsinore-2026",
+      "title": "Elsinore",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-actor-nominee-best-male-actor-drama-elsinore-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Male Actor – Drama",
+          "categoryId": "actor",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-picture-nominee-best-picture-elsinore-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Picture",
+          "categoryId": "picture",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-actor-nominee-best-actor-elsinore-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Actor",
+          "categoryId": "actor",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "lafca-other-winner-award-elsinore-2026",
+          "body": "Los Angeles Film Critics Association",
+          "bodyId": "lafca",
+          "result": "winner",
+          "label": "LAFCA winner",
+          "prize": "award",
+          "categoryId": null,
+          "source": "https://deadline.com/2026/12/los-angeles-film-critics-association-2026-awards-winners-list-1237241916/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "tiff-international-winner-international-people-s-choice-elsinore-2026",
+          "body": "Toronto International Film Festival",
+          "bodyId": "tiff",
+          "result": "winner",
+          "label": "TIFF International People's Choice",
+          "prize": "International People's Choice",
+          "categoryId": "international",
+          "source": "https://www.theguardian.com/film/2026/sep/20/la-bola-negra-toronto-film-festival",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-actor-prediction-predicted-nominee-elsinore-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "actor",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "goldderby-picture-prediction-combined-odds-19-3-elsinore-2026",
+          "body": "Gold Derby",
+          "bodyId": "goldderby",
+          "result": "prediction",
+          "label": "Gold Derby combined odds #14",
+          "prize": "combined odds 19.3%",
+          "categoryId": "picture",
+          "source": "https://www.goldderby.com/film/2026/oscars-2027-predictions-possible-love-project-hail-mary/",
+          "captured": "2026-12-11",
+          "rank": 14
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "elsinore-2026",
+        "type": "movie",
+        "title": "Elsinore",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/kohUtEueIVyDXC30MaOdi36aAwn.jpg",
+        "quality": null,
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "fjord-2026",
+      "title": "Fjord",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-picture-nominee-best-motion-picture-drama-fjord-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Motion Picture – Drama",
+          "categoryId": "picture",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-international-nominee-best-motion-picture-non-english--fjord-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Motion Picture – Non-English Language",
+          "categoryId": "international",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-actress-nominee-best-female-actor-drama-fjord-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Female Actor – Drama",
+          "categoryId": "actress",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-actor-nominee-best-male-actor-drama-fjord-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Male Actor – Drama",
+          "categoryId": "actor",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-international-nominee-best-foreign-language-film-fjord-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Foreign Language Film",
+          "categoryId": "international",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "cannes-picture-winner-cannes-palme-d-or-fjord-2026",
+          "body": "Cannes Film Festival",
+          "bodyId": "cannes",
+          "result": "winner",
+          "label": "Cannes Palme d'Or",
+          "prize": "Cannes Palme d'Or",
+          "categoryId": "picture",
+          "source": "https://www.festival-cannes.com/en/press/press-releases/the-79th-festival-de-cannes-winners-list/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-international-prediction-predicted-nominee-fjord-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "international",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "fjord-2026",
+        "type": "movie",
+        "title": "Fjord",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/3PPPIeSdeivjUn3O9RahGiaJ9b8.jpg",
+        "quality": null,
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "artificial-2026",
+      "title": "Artificial",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-actor-nominee-best-male-actor-musical-or-comed-artificial-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Male Actor – Musical or Comedy",
+          "categoryId": "actor",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-supporting-nominee-best-supporting-male-actor-artificial-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Supporting Male Actor",
+          "categoryId": "supporting",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-supporting-nominee-best-supporting-actor-artificial-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Supporting Actor",
+          "categoryId": "supporting",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-supporting-nominee-nomination-artificial-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "nomination",
+          "categoryId": "supporting",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-supporting-prediction-predicted-nominee-artificial-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "supporting",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "goldderby-picture-prediction-combined-odds-26-7-artificial-2026",
+          "body": "Gold Derby",
+          "bodyId": "goldderby",
+          "result": "prediction",
+          "label": "Gold Derby combined odds #13",
+          "prize": "combined odds 26.7%",
+          "categoryId": "picture",
+          "source": "https://www.goldderby.com/film/2026/oscars-2027-predictions-possible-love-project-hail-mary/",
+          "captured": "2026-12-11",
+          "rank": 13
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "club-kid-2026",
+      "title": "Club Kid",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-picture-nominee-best-motion-picture-drama-club-kid-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Motion Picture – Drama",
+          "categoryId": "picture",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-picture-nominee-picture-club-kid-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "picture",
+          "categoryId": "picture",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-director-nominee-nomination-club-kid-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "nomination",
+          "categoryId": "director",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nbr-director-winner-best-directorial-debut-club-kid-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "winner",
+          "label": "NBR directorial debut",
+          "prize": "Best Directorial Debut",
+          "categoryId": "director",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nbr-picture-honoree-top-films-club-kid-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "honoree",
+          "label": "NBR top film",
+          "prize": "Top Films",
+          "categoryId": "picture",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "goldderby-picture-prediction-combined-odds-6-7-club-kid-2026",
+          "body": "Gold Derby",
+          "bodyId": "goldderby",
+          "result": "prediction",
+          "label": "Gold Derby combined odds #15",
+          "prize": "combined odds 6.7%",
+          "categoryId": "picture",
+          "source": "https://www.goldderby.com/film/2026/oscars-2027-predictions-possible-love-project-hail-mary/",
+          "captured": "2026-12-11",
+          "rank": 15
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "club-kid-2026",
+        "type": "movie",
+        "title": "Club Kid",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/o1qMU0ZB5XDX8IXJFFu3AkhOqjh.jpg",
+        "quality": null,
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "fatherland-2026",
+      "title": "Fatherland",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-international-nominee-best-motion-picture-non-english--fatherland-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Motion Picture – Non-English Language",
+          "categoryId": "international",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-supporting-nominee-best-supporting-female-actor-fatherland-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Supporting Female Actor",
+          "categoryId": "supporting",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-international-nominee-best-foreign-language-film-fatherland-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Foreign Language Film",
+          "categoryId": "international",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-international-nominee-international-fatherland-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "international",
+          "categoryId": "international",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-supporting-nominee-nomination-fatherland-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "nomination",
+          "categoryId": "supporting",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "cannes-director-winner-cannes-best-director-fatherland-2026",
+          "body": "Cannes Film Festival",
+          "bodyId": "cannes",
+          "result": "winner",
+          "label": "Cannes Best Director",
+          "prize": "Cannes Best Director",
+          "categoryId": "director",
+          "source": "https://www.festival-cannes.com/en/press/press-releases/the-79th-festival-de-cannes-winners-list/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "obsession-2026",
+      "title": "Obsession",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-picture-nominee-best-motion-picture-musical-or-c-obsession-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Motion Picture – Musical or Comedy",
+          "categoryId": "picture",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-actress-nominee-best-female-actor-musical-or-com-obsession-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Female Actor – Musical or Comedy",
+          "categoryId": "actress",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-actress-nominee-best-actress-obsession-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Actress",
+          "categoryId": "actress",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-picture-nominee-picture-obsession-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "picture",
+          "categoryId": "picture",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-actress-prediction-predicted-nominee-obsession-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "actress",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "goldderby-picture-prediction-combined-odds-28-8-obsession-2026",
+          "body": "Gold Derby",
+          "bodyId": "goldderby",
+          "result": "prediction",
+          "label": "Gold Derby combined odds #12",
+          "prize": "combined odds 28.8%",
+          "categoryId": "picture",
+          "source": "https://www.goldderby.com/film/2026/oscars-2027-predictions-possible-love-project-hail-mary/",
+          "captured": "2026-12-11",
+          "rank": 12
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "obsession-2026",
+        "type": "movie",
+        "title": "Obsession",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/40I66L7QKguTFDPvcLcdiTbAD7I.jpg",
+        "quality": "HD",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "mouse-2026",
+      "title": "Mouse",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "critics-supporting-nominee-best-supporting-actress-mouse-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Supporting Actress",
+          "categoryId": "supporting",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-picture-nominee-picture-mouse-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "picture",
+          "categoryId": "picture",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nyfcc-supporting-winner-best-supporting-actress-mouse-2026",
+          "body": "New York Film Critics Circle",
+          "bodyId": "nyfcc",
+          "result": "winner",
+          "label": "NYFCC supporting winner",
+          "prize": "Best Supporting Actress",
+          "categoryId": "supporting",
+          "source": "https://www.nyfcc.com/awards/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "lafca-supporting-winner-award-mouse-2026",
+          "body": "Los Angeles Film Critics Association",
+          "bodyId": "lafca",
+          "result": "winner",
+          "label": "LAFCA winner",
+          "prize": "award",
+          "categoryId": "supporting",
+          "source": "https://deadline.com/2026/12/los-angeles-film-critics-association-2026-awards-winners-list-1237241916/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-supporting-prediction-predicted-nominee-mouse-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "supporting",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "once-upon-a-time-in-harlem-2026",
+      "title": "Once Upon a Time in Harlem",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "gotham-documentary-nominee-documentary-once-upon-a-time-in-harlem-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "documentary",
+          "categoryId": "documentary",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nbr-documentary-winner-best-documentary-once-upon-a-time-in-harlem-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "winner",
+          "label": "NBR Best Documentary",
+          "prize": "Best Documentary",
+          "categoryId": "documentary",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nyfcc-documentary-winner-best-non-fiction-film-once-upon-a-time-in-harlem-2026",
+          "body": "New York Film Critics Circle",
+          "bodyId": "nyfcc",
+          "result": "winner",
+          "label": "NYFCC Best Documentary",
+          "prize": "Best Non-Fiction Film",
+          "categoryId": "documentary",
+          "source": "https://www.nyfcc.com/awards/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "lafca-documentary-runner-up-runner-up-once-upon-a-time-in-harlem-2026",
+          "body": "Los Angeles Film Critics Association",
+          "bodyId": "lafca",
+          "result": "runner-up",
+          "label": "LAFCA runner-up",
+          "prize": "Runner-up",
+          "categoryId": "documentary",
+          "source": "https://deadline.com/2026/12/los-angeles-film-critics-association-2026-awards-winners-list-1237241916/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-documentary-prediction-predicted-nominee-once-upon-a-time-in-harlem-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "documentary",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "paper-tiger-2026",
+      "title": "Paper Tiger",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "gotham-picture-nominee-picture-paper-tiger-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "picture",
+          "categoryId": "picture",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-supporting-nominee-nomination-paper-tiger-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "nomination",
+          "categoryId": "supporting",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nbr-supporting-winner-best-supporting-actress-paper-tiger-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "winner",
+          "label": "NBR supporting winner",
+          "prize": "Best Supporting Actress",
+          "categoryId": "supporting",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nbr-picture-honoree-top-films-paper-tiger-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "honoree",
+          "label": "NBR top film",
+          "prize": "Top Films",
+          "categoryId": "picture",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nyfcc-director-winner-best-director-paper-tiger-2026",
+          "body": "New York Film Critics Circle",
+          "bodyId": "nyfcc",
+          "result": "winner",
+          "label": "NYFCC Best Director",
+          "prize": "Best Director",
+          "categoryId": "director",
+          "source": "https://www.nyfcc.com/awards/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "paper-tiger-2026",
+        "type": "movie",
+        "title": "Paper Tiger",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/p6oLmq5KmuWY6uRXBQBL2q30jia.jpg",
+        "quality": "CAM",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "tender-loving-care-2026",
+      "title": "Tender Loving Care",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-supporting-nominee-best-supporting-female-actor-tender-loving-care-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Supporting Female Actor",
+          "categoryId": "supporting",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-international-nominee-international-tender-loving-care-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "international",
+          "categoryId": "international",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-director-nominee-nomination-tender-loving-care-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "nomination",
+          "categoryId": "director",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-supporting-nominee-nomination-tender-loving-care-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "nomination",
+          "categoryId": "supporting",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nbr-picture-honoree-top-films-tender-loving-care-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "honoree",
+          "label": "NBR top film",
+          "prize": "Top Films",
+          "categoryId": "picture",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "wildwood-2026",
+      "title": "Wildwood",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-animated-nominee-best-motion-picture-animated-wildwood-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Motion Picture – Animated",
+          "categoryId": "animated",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-animated-nominee-best-animated-feature-wildwood-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Animated Feature",
+          "categoryId": "animated",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nbr-animated-winner-best-animated-feature-wildwood-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "winner",
+          "label": "NBR Best Animated Feature",
+          "prize": "Best Animated Feature",
+          "categoryId": "animated",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "lafca-animated-runner-up-runner-up-wildwood-2026",
+          "body": "Los Angeles Film Critics Association",
+          "bodyId": "lafca",
+          "result": "runner-up",
+          "label": "LAFCA runner-up",
+          "prize": "Runner-up",
+          "categoryId": "animated",
+          "source": "https://deadline.com/2026/12/los-angeles-film-critics-association-2026-awards-winners-list-1237241916/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-animated-prediction-predicted-winner-wildwood-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted winner",
+          "prize": "predicted winner",
+          "categoryId": "animated",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": 1
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "wildwood-2026",
+        "type": "movie",
+        "title": "Wildwood",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/8g7q6o54WfKWRmUQ0Ye8OskevUY.jpg",
+        "quality": "CAM",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "coyote-vs-acme-2026",
+      "title": "Coyote vs. Acme",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-animated-nominee-best-motion-picture-animated-coyote-vs-acme-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Motion Picture – Animated",
+          "categoryId": "animated",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-animated-nominee-best-animated-feature-coyote-vs-acme-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Animated Feature",
+          "categoryId": "animated",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nyfcc-animated-winner-best-animated-film-coyote-vs-acme-2026",
+          "body": "New York Film Critics Circle",
+          "bodyId": "nyfcc",
+          "result": "winner",
+          "label": "NYFCC Best Animated Film",
+          "prize": "Best Animated Film",
+          "categoryId": "animated",
+          "source": "https://www.nyfcc.com/awards/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-animated-prediction-predicted-nominee-coyote-vs-acme-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "animated",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "coyote-vs-acme-2026",
+        "type": "movie",
+        "title": "Coyote vs. Acme",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/orkLtdgMGiO9rTVMqJ1kKwrnup1.jpg",
+        "quality": null,
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "dune-part-three-2026",
+      "title": "Dune: Part Three",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "critics-picture-nominee-best-picture-dune-part-three-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Picture",
+          "categoryId": "picture",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-director-nominee-best-director-dune-part-three-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Director",
+          "categoryId": "director",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-picture-prediction-predicted-nominee-dune-part-three-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "picture",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "goldderby-picture-prediction-combined-odds-68-6-dune-part-three-2026",
+          "body": "Gold Derby",
+          "bodyId": "goldderby",
+          "result": "prediction",
+          "label": "Gold Derby combined odds #8",
+          "prize": "combined odds 68.6%",
+          "categoryId": "picture",
+          "source": "https://www.goldderby.com/film/2026/oscars-2027-predictions-possible-love-project-hail-mary/",
+          "captured": "2026-12-11",
+          "rank": 8
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "la-gradiva-2026",
+      "title": "La Gradiva",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "gotham-international-nominee-international-la-gradiva-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "international",
+          "categoryId": "international",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-director-nominee-nomination-la-gradiva-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "nomination",
+          "categoryId": "director",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nbr-international-honoree-top-5-international-films-la-gradiva-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "honoree",
+          "label": "NBR top international film",
+          "prize": "Top 5 International Films",
+          "categoryId": "international",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "lafca-international-winner-winner-la-gradiva-2026",
+          "body": "Los Angeles Film Critics Association",
+          "bodyId": "lafca",
+          "result": "winner",
+          "label": "LAFCA winner",
+          "prize": "Winner",
+          "categoryId": "international",
+          "source": "https://deadline.com/2026/12/los-angeles-film-critics-association-2026-awards-winners-list-1237241916/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "rose-2026",
+      "title": "Rose",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-actress-nominee-best-female-actor-drama-rose-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Female Actor – Drama",
+          "categoryId": "actress",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-actress-nominee-best-actress-rose-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Actress",
+          "categoryId": "actress",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nbr-actress-winner-best-actress-rose-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "winner",
+          "label": "NBR Best Actress",
+          "prize": "Best Actress",
+          "categoryId": "actress",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nbr-international-honoree-top-5-international-films-rose-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "honoree",
+          "label": "NBR top international film",
+          "prize": "Top 5 International Films",
+          "categoryId": "international",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "rose-2026",
+        "type": "movie",
+        "title": "Rose",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/bzP8uKQsVQlyEnfqa2f2nAgVjnI.jpg",
+        "quality": null,
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "teenage-sex-and-death-at-camp-miasma-2026",
+      "title": "Teenage Sex and Death at Camp Miasma",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-actress-nominee-best-female-actor-musical-or-com-teenage-sex-and-death-at-camp-miasma-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Female Actor – Musical or Comedy",
+          "categoryId": "actress",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-picture-nominee-picture-teenage-sex-and-death-at-camp-miasma-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "picture",
+          "categoryId": "picture",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-director-nominee-nomination-teenage-sex-and-death-at-camp-miasma-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "nomination",
+          "categoryId": "director",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-director-winner-best-director-teenage-sex-and-death-at-camp-miasma-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "winner",
+          "label": "Gotham winner",
+          "prize": "Best Director",
+          "categoryId": "director",
+          "source": "https://thegotham.org/press/winners-36th-edition-of-the-gothams/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "teenage-sex-and-death-at-camp-miasma-2026",
+        "type": "movie",
+        "title": "Teenage Sex and Death at Camp Miasma",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/5Cz1EJOKpZ8hqvBNZYF9C2zTB2T.jpg",
+        "quality": null,
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "the-only-living-pickpocket-in-new-york-2026",
+      "title": "The Only Living Pickpocket in New York",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-actor-nominee-best-male-actor-drama-the-only-living-pickpocket-in-new-york-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Male Actor – Drama",
+          "categoryId": "actor",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-actor-nominee-best-actor-the-only-living-pickpocket-in-new-york-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Actor",
+          "categoryId": "actor",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nyfcc-actor-winner-best-actor-the-only-living-pickpocket-in-new-york-2026",
+          "body": "New York Film Critics Circle",
+          "bodyId": "nyfcc",
+          "result": "winner",
+          "label": "NYFCC Best Actor",
+          "prize": "Best Actor",
+          "categoryId": "actor",
+          "source": "https://www.nyfcc.com/awards/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-actor-prediction-predicted-nominee-the-only-living-pickpocket-in-new-york-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "actor",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "the-only-living-pickpocket-in-new-york-2026",
+        "type": "movie",
+        "title": "The Only Living Pickpocket in New York",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/pNdB9va2AEPQe9UfhKAdIt8nus9.jpg",
+        "quality": "CAM",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "ben-imana-2026",
+      "title": "Ben'Imana",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "gotham-international-nominee-international-ben-imana-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "international",
+          "categoryId": "international",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-international-winner-best-international-feature-ben-imana-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "winner",
+          "label": "Gotham winner",
+          "prize": "Best International Feature",
+          "categoryId": "international",
+          "source": "https://thegotham.org/press/winners-36th-edition-of-the-gothams/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "cannes-other-winner-camera-d-or-ben-imana-2026",
+          "body": "Cannes Film Festival",
+          "bodyId": "cannes",
+          "result": "winner",
+          "label": "Cannes Caméra d'Or",
+          "prize": "Caméra d'Or",
+          "categoryId": null,
+          "source": "https://www.festival-cannes.com/en/press/press-releases/the-79th-festival-de-cannes-winners-list/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "disclosure-day-2026",
+      "title": "Disclosure Day",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-actress-nominee-best-female-actor-drama-disclosure-day-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Female Actor – Drama",
+          "categoryId": "actress",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-actress-nominee-best-actress-disclosure-day-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Actress",
+          "categoryId": "actress",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-actress-prediction-predicted-nominee-disclosure-day-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "actress",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "disclosure-day-2026",
+        "type": "movie",
+        "title": "Disclosure Day",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/3o5YPjDGDTcTDL5ftDA9NwN9dLd.jpg",
+        "quality": "HD",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "everytime-2026",
+      "title": "Everytime",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "gotham-international-nominee-international-everytime-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "international",
+          "categoryId": "international",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-director-nominee-nomination-everytime-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "nomination",
+          "categoryId": "director",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "nbr-international-honoree-top-5-international-films-everytime-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "honoree",
+          "label": "NBR top international film",
+          "prize": "Top 5 International Films",
+          "categoryId": "international",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "iron-boy-2026",
+      "title": "Iron Boy",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-animated-nominee-best-motion-picture-animated-iron-boy-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Motion Picture – Animated",
+          "categoryId": "animated",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "lafca-animated-winner-winner-iron-boy-2026",
+          "body": "Los Angeles Film Critics Association",
+          "bodyId": "lafca",
+          "result": "winner",
+          "label": "LAFCA winner",
+          "prize": "Winner",
+          "categoryId": "animated",
+          "source": "https://deadline.com/2026/12/los-angeles-film-critics-association-2026-awards-winners-list-1237241916/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-animated-prediction-predicted-nominee-iron-boy-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "animated",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "naza-2026",
+      "title": "Naza",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "gotham-documentary-nominee-documentary-naza-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "documentary",
+          "categoryId": "documentary",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "venice-picture-winner-venice-special-jury-prize-naza-2026",
+          "body": "Venice Film Festival",
+          "bodyId": "venice",
+          "result": "winner",
+          "label": "Venice Special Jury Prize",
+          "prize": "Venice Special Jury Prize",
+          "categoryId": "picture",
+          "source": "https://www.labiennale.org/en/news/official-awards-83rd-venice-international-film-festival",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-documentary-prediction-predicted-nominee-naza-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "documentary",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "naza-2026",
+        "type": "movie",
+        "title": "NAZA",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/cbxiZ1l21KUATu2KKQQ8J8fJhpe.jpg",
+        "quality": "CAM",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "primetime-2026",
+      "title": "Primetime",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-actor-nominee-best-male-actor-drama-primetime-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Male Actor – Drama",
+          "categoryId": "actor",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-picture-nominee-picture-primetime-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "picture",
+          "categoryId": "picture",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-supporting-nominee-nomination-primetime-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "nomination",
+          "categoryId": "supporting",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "primetime-2026",
+        "type": "movie",
+        "title": "Primetime",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/lmrulvLbmaejTix1YaMxo1oGhH1.jpg",
+        "quality": null,
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "tangles-2026",
+      "title": "Tangles",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-animated-nominee-best-motion-picture-animated-tangles-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Motion Picture – Animated",
+          "categoryId": "animated",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-animated-nominee-best-animated-feature-tangles-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Animated Feature",
+          "categoryId": "animated",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-animated-prediction-predicted-nominee-tangles-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "animated",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "toy-story-5-2026",
+      "title": "Toy Story 5",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-animated-nominee-best-motion-picture-animated-toy-story-5-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Motion Picture – Animated",
+          "categoryId": "animated",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-animated-nominee-best-animated-feature-toy-story-5-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Animated Feature",
+          "categoryId": "animated",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-animated-prediction-predicted-nominee-toy-story-5-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "animated",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "toy-story-5-2026",
+        "type": "movie",
+        "title": "Toy Story 5",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/a6H2U7pjibMia41TwyFVd1PVQw3.jpg",
+        "quality": "HD",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "a-fox-under-a-pink-moon-2026",
+      "title": "A Fox Under a Pink Moon",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "gotham-documentary-nominee-documentary-a-fox-under-a-pink-moon-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "documentary",
+          "categoryId": "documentary",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-documentary-winner-best-documentary-feature-a-fox-under-a-pink-moon-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "winner",
+          "label": "Gotham winner",
+          "prize": "Best Documentary Feature",
+          "categoryId": "documentary",
+          "source": "https://thegotham.org/press/winners-36th-edition-of-the-gothams/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "american-doctor-2026",
+      "title": "American Doctor",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "nbr-documentary-honoree-top-5-documentaries-american-doctor-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "honoree",
+          "label": "NBR top documentary",
+          "prize": "Top 5 Documentaries",
+          "categoryId": "documentary",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-documentary-prediction-predicted-nominee-american-doctor-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "documentary",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "blue-heron-2026",
+      "title": "Blue Heron",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "gotham-international-nominee-international-blue-heron-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "international",
+          "categoryId": "international",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-director-nominee-nomination-blue-heron-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "nomination",
+          "categoryId": "director",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "blue-heron-2026",
+        "type": "movie",
+        "title": "Blue Heron",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/4hfMbVbYc2gsMnSE1K8Oc9LQH4j.jpg",
+        "quality": "HD",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "digger-2026",
+      "title": "Digger",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-actor-nominee-best-male-actor-musical-or-comed-digger-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Male Actor – Musical or Comedy",
+          "categoryId": "actor",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "globes-director-nominee-best-director-digger-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Director",
+          "categoryId": "director",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "digger-2026",
+        "type": "movie",
+        "title": "Digger",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/1ATXKrIPJyKNwnJ6lcG088Sa6zi.jpg",
+        "quality": "CAM",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "josephine-2026",
+      "title": "Josephine",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "gotham-picture-nominee-picture-josephine-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "picture",
+          "categoryId": "picture",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-supporting-nominee-nomination-josephine-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "nomination",
+          "categoryId": "supporting",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "josephine-2026",
+        "type": "movie",
+        "title": "Josephine",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/6pUSCeInGp4Ut3rqgPNWUrmKBUi.jpg",
+        "quality": null,
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "queen-at-sea-2026",
+      "title": "Queen at Sea",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "gotham-supporting-nominee-nomination-queen-at-sea-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "nomination",
+          "categoryId": "supporting",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-supporting-winner-outstanding-supporting-performan-queen-at-sea-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "winner",
+          "label": "Gotham winner",
+          "prize": "Outstanding Supporting Performance",
+          "categoryId": "supporting",
+          "source": "https://thegotham.org/press/winners-36th-edition-of-the-gothams/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "queen-at-sea-2026",
+        "type": "movie",
+        "title": "Queen at Sea",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/ueYawr1nldKchzyP8Q9KJpn31SK.jpg",
+        "quality": null,
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "ray-gunn-2026",
+      "title": "Ray Gunn",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-animated-nominee-best-motion-picture-animated-ray-gunn-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Motion Picture – Animated",
+          "categoryId": "animated",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "critics-animated-nominee-best-animated-feature-ray-gunn-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Animated Feature",
+          "categoryId": "animated",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "rehearsals-for-a-revolution-2026",
+      "title": "Rehearsals for a Revolution",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "nbr-documentary-honoree-top-5-documentaries-rehearsals-for-a-revolution-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "honoree",
+          "label": "NBR top documentary",
+          "prize": "Top 5 Documentaries",
+          "categoryId": "documentary",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "variety-documentary-prediction-predicted-nominee-rehearsals-for-a-revolution-2026",
+          "body": "Variety",
+          "bodyId": "variety",
+          "result": "prediction",
+          "label": "Variety predicted nominee",
+          "prize": "predicted nominee",
+          "categoryId": "documentary",
+          "source": "https://variety.com/lists/2027-oscars-predictions/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "the-drama-2026",
+      "title": "The Drama",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-actress-nominee-best-female-actor-musical-or-com-the-drama-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Female Actor – Musical or Comedy",
+          "categoryId": "actress",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "gotham-picture-nominee-picture-the-drama-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "picture",
+          "categoryId": "picture",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "the-drama-2026",
+        "type": "movie",
+        "title": "The Drama",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/ikcNOWB6Qo1ER1H1BJL6Vf0W22s.jpg",
+        "quality": "1080p",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "the-dreamed-adventure-2026",
+      "title": "The Dreamed Adventure",
+      "year": 2026,
+      "altTitles": [
+        "Das Geträumte Abenteuer"
+      ],
+      "signals": [
+        {
+          "id": "nbr-international-honoree-top-5-international-films-the-dreamed-adventure-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "honoree",
+          "label": "NBR top international film",
+          "prize": "Top 5 International Films",
+          "categoryId": "international",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "cannes-picture-winner-cannes-jury-prize-the-dreamed-adventure-2026",
+          "body": "Cannes Film Festival",
+          "bodyId": "cannes",
+          "result": "winner",
+          "label": "Cannes Jury Prize",
+          "prize": "Cannes Jury Prize",
+          "categoryId": "picture",
+          "source": "https://www.festival-cannes.com/en/press/press-releases/the-79th-festival-de-cannes-winners-list/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "woman-unknown-2026",
+      "title": "Woman Unknown",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "venice-picture-winner-venice-golden-lion-woman-unknown-2026",
+          "body": "Venice Film Festival",
+          "bodyId": "venice",
+          "result": "winner",
+          "label": "Venice Golden Lion",
+          "prize": "Venice Golden Lion",
+          "categoryId": "picture",
+          "source": "https://www.labiennale.org/en/news/official-awards-83rd-venice-international-film-festival",
+          "captured": "2026-12-11",
+          "rank": null
+        },
+        {
+          "id": "venice-actress-winner-venice-volpi-cup-woman-unknown-2026",
+          "body": "Venice Film Festival",
+          "bodyId": "venice",
+          "result": "winner",
+          "label": "Venice Volpi Cup",
+          "prize": "Venice Volpi Cup",
+          "categoryId": "actress",
+          "source": "https://www.labiennale.org/en/news/official-awards-83rd-venice-international-film-festival",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "avedon-2026",
+      "title": "Avedon",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "nbr-documentary-honoree-top-5-documentaries-avedon-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "honoree",
+          "label": "NBR top documentary",
+          "prize": "Top 5 Documentaries",
+          "categoryId": "documentary",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "avedon-2026",
+        "type": "movie",
+        "title": "Avedon",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/ziyEHM0P1TgvhVXIqqguoMAD0TJ.jpg",
+        "quality": "1080p",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "backrooms-2026",
+      "title": "Backrooms",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "gotham-picture-nominee-picture-backrooms-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "picture",
+          "categoryId": "picture",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "backrooms-2026",
+        "type": "movie",
+        "title": "Backrooms",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/vpkNMkbisv5cTaIfCzUduYzXnjb.jpg",
+        "quality": "1080p",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "behemoth-2026",
+      "title": "Behemoth!",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-actor-nominee-best-male-actor-drama-behemoth-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Male Actor – Drama",
+          "categoryId": "actor",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "behemoth-2026",
+        "type": "movie",
+        "title": "Behemoth!",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/bcyGYWfcXr0GnXewaE5gkvYy1iQ.jpg",
+        "quality": "CAM",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "being-heumann-2026",
+      "title": "Being Heumann",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "tiff-picture-runner-up-people-s-choice-runner-up-being-heumann-2026",
+          "body": "Toronto International Film Festival",
+          "bodyId": "tiff",
+          "result": "runner-up",
+          "label": "TIFF People's Choice runner-up",
+          "prize": "People's Choice runner-up",
+          "categoryId": "picture",
+          "source": "https://www.theguardian.com/film/2026/sep/20/la-bola-negra-toronto-film-festival",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "being-heumann-2026",
+        "type": "movie",
+        "title": "Being Heumann",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/ouGH1PS0xjDyfTQOhppn7QzJqQZ.jpg",
+        "quality": "1080p",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "clarissa-2026",
+      "title": "Clarissa",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "gotham-picture-nominee-picture-clarissa-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "picture",
+          "categoryId": "picture",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "closure-2026",
+      "title": "Closure",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "gotham-documentary-nominee-documentary-closure-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "documentary",
+          "categoryId": "documentary",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "closure-2026",
+        "type": "movie",
+        "title": "Closure",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/6K19w1M8ga9ur7yHs6PkdSqoPUz.jpg",
+        "quality": null,
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "coward-2026",
+      "title": "Coward",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "cannes-actor-winner-cannes-best-actor-coward-2026",
+          "body": "Cannes Film Festival",
+          "bodyId": "cannes",
+          "result": "winner",
+          "label": "Cannes Best Actor",
+          "prize": "Cannes Best Actor",
+          "categoryId": "actor",
+          "source": "https://www.festival-cannes.com/en/press/press-releases/the-79th-festival-de-cannes-winners-list/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "dau-2026",
+      "title": "Dau",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "venice-director-winner-venice-best-director-dau-2026",
+          "body": "Venice Film Festival",
+          "bodyId": "venice",
+          "result": "winner",
+          "label": "Venice Best Director",
+          "prize": "Venice Best Director",
+          "categoryId": "director",
+          "source": "https://www.labiennale.org/en/news/official-awards-83rd-venice-international-film-festival",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "dreams-in-nightmares-2026",
+      "title": "Dreams in Nightmares",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "gotham-picture-nominee-picture-dreams-in-nightmares-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "picture",
+          "categoryId": "picture",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "filipinana-2026",
+      "title": "Filipiñana",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "gotham-international-nominee-international-filipinana-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "international",
+          "categoryId": "international",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "gentle-monster-2026",
+      "title": "Gentle Monster",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-actress-nominee-best-female-actor-drama-gentle-monster-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Female Actor – Drama",
+          "categoryId": "actress",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "gentle-monster-2026-2",
+        "type": "movie",
+        "title": "Gentle Monster",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/tZg30lLnTwXFayKbVdgtk69zMim.jpg",
+        "quality": "1080p",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "heart-of-the-beast-2026",
+      "title": "Heart of the Beast",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "nbr-picture-honoree-top-films-heart-of-the-beast-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "honoree",
+          "label": "NBR top film",
+          "prize": "Top Films",
+          "categoryId": "picture",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "heart-of-the-beast-2026",
+        "type": "movie",
+        "title": "Heart of the Beast",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/1ApfSA8JTqeha3GTFEY8syV4auq.jpg",
+        "quality": "CAM",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "hoppers-2026",
+      "title": "Hoppers",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "critics-animated-nominee-best-animated-feature-hoppers-2026",
+          "body": "Critics Choice",
+          "bodyId": "critics",
+          "result": "nominee",
+          "label": "Critics Choice nominee",
+          "prize": "Best Animated Feature",
+          "categoryId": "animated",
+          "source": "https://www.criticschoice.com/nominations-announced-for-the-32nd-annual-critics-choice-awards-hosted-by-janelle-james/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "hoppers-2026",
+        "type": "movie",
+        "title": "Hoppers",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/xjtWQ2CL1mpmMNwuU5HeS4Iuwuu.jpg",
+        "quality": "HD",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "is-god-is-2026",
+      "title": "Is God Is",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "gotham-director-nominee-nomination-is-god-is-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "nomination",
+          "categoryId": "director",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "is-god-is-2026",
+        "type": "movie",
+        "title": "Is God Is",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/rCYQGHdoz7qwYsb6wXETJfUfDLX.jpg",
+        "quality": null,
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "mad-bills-to-pay-or-destiny-dile-que-no-soy-malo-2026",
+      "title": "Mad Bills to Pay (or Destiny, dile que no soy malo)",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "gotham-director-nominee-nomination-mad-bills-to-pay-or-destiny-dile-que-no-soy-malo-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "nomination",
+          "categoryId": "director",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "mad-bills-to-pay-or-destiny-dile-que-no-soy-malo-2026",
+        "type": "movie",
+        "title": "Mad Bills to Pay (or Destiny, dile que no soy malo)",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/5f0AG1eGsRC5aIdUGt8wAkrTSuS.jpg",
+        "quality": null,
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "maddie-s-secret-2026",
+      "title": "Maddie's Secret",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "gotham-director-nominee-nomination-maddie-s-secret-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "nomination",
+          "categoryId": "director",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "maddies-secret-2026",
+        "type": "movie",
+        "title": "Maddie's Secret",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/gtssK2SacGjpj2psN0Ee2TcTgso.jpg",
+        "quality": "1080p",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "michael-2026",
+      "title": "Michael",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "gotham-picture-nominee-picture-michael-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "picture",
+          "categoryId": "picture",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "michael-2026",
+        "type": "movie",
+        "title": "Michael",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/3Qud19bBUrrJAzy0Ilm8gRJlJXP.jpg",
+        "quality": "1080p",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "one-in-a-million-2026",
+      "title": "One in a Million",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "nbr-documentary-honoree-top-5-documentaries-one-in-a-million-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "honoree",
+          "label": "NBR top documentary",
+          "prize": "Top 5 Documentaries",
+          "categoryId": "documentary",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "sense-and-sensibility-2026",
+      "title": "Sense and Sensibility",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "gotham-supporting-nominee-nomination-sense-and-sensibility-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "nomination",
+          "categoryId": "supporting",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "sense-and-sensibility-2026",
+        "type": "movie",
+        "title": "Sense and Sensibility",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/5bmH9lyNVEW6DXBf4rYx9Os7Fuo.jpg",
+        "quality": "HD",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "the-further-mis-adventures-of-cliff-booth-2026",
+      "title": "The Further Mis-Adventures of Cliff Booth",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "nbr-picture-honoree-top-films-the-further-mis-adventures-of-cliff-booth-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "honoree",
+          "label": "NBR top film",
+          "prize": "Top Films",
+          "categoryId": "picture",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "the-further-mis-adventures-of-cliff-booth-2026",
+        "type": "movie",
+        "title": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/thX8Rs7nfgmPHfCgjoFuRovy49l.jpg",
+        "quality": null,
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "the-history-of-concrete-2026",
+      "title": "The History of Concrete",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "nbr-documentary-honoree-top-5-documentaries-the-history-of-concrete-2026",
+          "body": "National Board of Review",
+          "bodyId": "nbr",
+          "result": "honoree",
+          "label": "NBR top documentary",
+          "prize": "Top 5 Documentaries",
+          "categoryId": "documentary",
+          "source": "https://nationalboardofreview.org/2026/12/national-board-of-review-names-2026-honorees/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "the-history-of-concrete-2026",
+        "type": "movie",
+        "title": "The History of Concrete",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/2GWR1g1VdUNnNpLh6XfAQ6LVfyd.jpg",
+        "quality": null,
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "tony-2026",
+      "title": "Tony",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "nyfcc-supporting-winner-best-supporting-actor-tony-2026",
+          "body": "New York Film Critics Circle",
+          "bodyId": "nyfcc",
+          "result": "winner",
+          "label": "NYFCC supporting winner",
+          "prize": "Best Supporting Actor",
+          "categoryId": "supporting",
+          "source": "https://www.nyfcc.com/awards/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "tony-2026",
+        "type": "movie",
+        "title": "Tony",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/3WN0JWwRI7oGH7Ni2R6poVWej05.jpg",
+        "quality": "1080p",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "wicker-2026",
+      "title": "Wicker",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "globes-actress-nominee-best-female-actor-musical-or-com-wicker-2026",
+          "body": "Golden Globes",
+          "bodyId": "globes",
+          "result": "nominee",
+          "label": "Golden Globe nominee",
+          "prize": "Best Female Actor – Musical or Comedy",
+          "categoryId": "actress",
+          "source": "https://goldenglobes.com/articles/nominations-announced-for-84th-annual-golden-globes/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": true,
+        "checkedAt": "2026-12-11",
+        "slug": "wicker-2026",
+        "type": "movie",
+        "title": "Wicker",
+        "year": 2026,
+        "poster": "https://image.tmdb.org/t/p/original/6FcBZOKvyrLCKGCyBG0ySCR4okt.jpg",
+        "quality": "CAM",
+        "source": "watchonvseebox"
+      }
+    },
+    {
+      "id": "your-mother-your-mother-your-mother-2026",
+      "title": "Your Mother Your Mother Your Mother",
+      "year": 2026,
+      "altTitles": [],
+      "signals": [
+        {
+          "id": "gotham-picture-nominee-picture-your-mother-your-mother-your-mother-2026",
+          "body": "Gotham Awards",
+          "bodyId": "gotham",
+          "result": "nominee",
+          "label": "Gotham nominee",
+          "prize": "picture",
+          "categoryId": "picture",
+          "source": "https://thegotham.org/press/the-gothams-nominations-36th-edition/",
+          "captured": "2026-12-11",
+          "rank": null
+        }
+      ],
+      "vsee": {
+        "checked": true,
+        "onVsee": false,
+        "checkedAt": "2026-12-11",
+        "source": "watchonvseebox"
+      }
+    }
+  ],
+  "coverage": {
+    "films": 71,
+    "signals": 318,
+    "onVsee": 44,
+    "onVseeWithPoster": 44
+  }
+}
