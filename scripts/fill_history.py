@@ -8,8 +8,15 @@ A work is tagged only when a recorded source says so:
 - P921 of a person or event whose time period (P2348) or part-of (P361)
   link is exactly one anchor, and whose own dates are not outside the era
 - Wikipedia categories whose titles say "set in" or "about" the period
+- P144 based on the Bible or one of its books, and P921, P674, or P180 for a
+  named historical figure
+- a narrative location only when a date qualifier or narrative period falls
+  inside the era
+- sword-and-sandal films for the ancient world, pirate films for the age of
+  exploration, Westerns only with a frontier or 1860s–1890s setting, and
+  wuxia films only with a dynasty or Three Kingdoms category
 
-Genre categories are removed and never added. Silicon Valley in 1970–1989
+Genre categories are removed and never added on their own. Silicon Valley in 1970–1989
 and the personal-computer era need a period statement inside those years;
 a place name or a device is not enough. Release year is never used.
 Future buckets are left to the categories and years already on the graph.
@@ -29,14 +36,19 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from build_graph import ERAS  # noqa: E402
 from era_sources import (  # noqa: E402
     ANCHORS,
     CATEGORIES,
     DROP_SOURCES,
+    DYNASTY_CATEGORIES,
     JUNK_TYPES,
     KNOWN_WORK,
+    PLACES_WITH_DATES,
     SHOW_TYPES,
+    SUBJECTS,
     THIN_ERAS,
+    WESTERN_DECADE_CATEGORIES,
     WORK_ROOTS,
 )
 
@@ -249,7 +261,7 @@ def imdb_of(ent: dict) -> str | None:
 
 
 def year_of(ent: dict) -> int | None:
-    years = claim_years(ent, "P577")
+    years = claim_years(ent, "P577") or claim_years(ent, "P580")
     return years[0] if years else None
 
 
@@ -380,6 +392,51 @@ def resolve_pages(pages: list[str]) -> dict[str, str]:
     return found
 
 
+def qualifier_years(claim: dict) -> list[int]:
+    years = []
+    for prop in ("P585", "P580", "P582"):
+        for qualifier in (claim.get("qualifiers") or {}).get(prop, []):
+            value = qualifier.get("datavalue", {}).get("value") or {}
+            if isinstance(value, dict) and value.get("time"):
+                match = re.search(r"([+-]?\d+)", value["time"])
+                if match:
+                    years.append(int(match.group(1)))
+    return years
+
+
+def category_page_set(titles: list[str], limit: int = 400) -> set[str]:
+    pages = set()
+    for title in titles:
+        pages.update(category_members(title, limit))
+    return pages
+
+
+def western_decade_pages() -> dict[str, str]:
+    """Pages set in the 1860s–1890s that Wikipedia also files as a Western."""
+    found = {}
+    for title in WESTERN_DECADE_CATEGORIES:
+        pages = [page for page in category_members(title, 400) if not JUNK_TITLE.search(page)]
+        for i in range(0, len(pages), 20):
+            chunk = pages[i : i + 20]
+            try:
+                data = get("https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode({
+                    "action": "query",
+                    "prop": "categories",
+                    "cllimit": "max",
+                    "titles": "|".join(chunk),
+                    "format": "json",
+                }))
+            except Exception as exc:  # noqa: BLE001
+                print(" western categories fail", title, exc, flush=True)
+                continue
+            for page in data.get("query", {}).get("pages", {}).values():
+                cats = [cat.get("title") or "" for cat in page.get("categories") or []]
+                if any("western (genre)" in cat.casefold() or cat.casefold().endswith("spaghetti western") for cat in cats):
+                    found[page["title"]] = title
+            time.sleep(0.15)
+    return found
+
+
 def film_record(qid: str, ent: dict) -> dict:
     title = clean_title(label_of(ent, qid))
     return {
@@ -395,6 +452,11 @@ def film_record(qid: str, ent: dict) -> dict:
 
 def main():
     graph = json.loads(GRAPH.read_text())
+    present = {row["id"] for row in graph["eras"]}
+    for era in ERAS:
+        if era["id"] not in present:
+            graph["eras"].append(dict(era))
+            present.add(era["id"])
     before = Counter(tag["eraId"] for tag in graph["eraTags"])
     if not BEFORE.exists():
         unique = Counter()
@@ -416,7 +478,7 @@ def main():
     kept = []
     dropped = Counter()
     for tag in graph["eraTags"]:
-        if tag["source"] in DROP_SOURCES or "Pirate films" in tag["source"]:
+        if tag["source"] in DROP_SOURCES:
             dropped[tag["source"]] += 1
             continue
         kept.append(tag)
@@ -503,6 +565,100 @@ def main():
         gained = ingest(qids, era_id, lambda _film, _ent, source=source: source)
         print("  new tags", gained, flush=True)
 
+    # Named figures, biblical books, and the same properties on thin-era anchors.
+    fetch_entities(sorted({qid for _era, qid, _label, _props in SUBJECTS}))
+    for era_id, qid, expected, props in SUBJECTS:
+        ent = ENTITIES.get(qid) or {}
+        if ent.get("type") != "item" or norm_label(label_of(ent)) != norm_label(expected):
+            print("skip subject", era_id, qid, label_of(ent), "!=", expected, flush=True)
+            continue
+        if era_id not in eras:
+            continue
+        for prop in props:
+            found = search_qids(f"haswbstatement:{prop}={qid}", 120)
+            print("subject", era_id, prop, label_of(ent), len(found), flush=True)
+            gained = ingest(found, era_id, lambda _film, _ent, prop=prop, qid=qid: f"wikidata:{prop}:{qid}")
+            print("  new tags", gained, flush=True)
+
+    # Narrative location plus a date qualifier, or plus a period contained in the era.
+    fetch_entities(sorted({qid for _era, qid, _label in PLACES_WITH_DATES}))
+    for era_id, place_id, expected in PLACES_WITH_DATES:
+        place = ENTITIES.get(place_id) or {}
+        if place.get("type") != "item" or norm_label(label_of(place)) != norm_label(expected):
+            print("skip place", era_id, place_id, label_of(place), "!=", expected, flush=True)
+            continue
+        era = eras[era_id]
+        found = search_qids(f"haswbstatement:P840={place_id}", 150)
+        print("place", era_id, label_of(place), len(found), flush=True)
+        fetch_entities(found)
+        prefetch_types(found)
+        period_ids = []
+        for film_id in found:
+            period_ids.extend(claim_ids(ENTITIES.get(film_id) or {}, "P2408"))
+        fetch_entities(sorted(set(period_ids)))
+        gained = 0
+        for film_id in found:
+            film = ENTITIES.get(film_id) or {}
+            matched = None
+            for claim in (film.get("claims") or {}).get("P840", []):
+                value = claim.get("mainsnak", {}).get("datavalue", {}).get("value") or {}
+                if not isinstance(value, dict) or value.get("id") != place_id:
+                    continue
+                years = [year for year in qualifier_years(claim) if era["start"] <= year <= era["end"]]
+                if years:
+                    matched = f"wikidata:P840:{place_id}+qualifier:{years[0]}"
+                    break
+            if not matched:
+                for period_id in claim_ids(film, "P2408"):
+                    if contained_in(ENTITIES.get(period_id) or {}, era["start"], era["end"]):
+                        matched = f"wikidata:P840:{place_id}+P2408:{period_id}"
+                        break
+            if not matched:
+                continue
+            before_n = len(added)
+            add_tag(film_id, era_id, matched, film)
+            gained += len(added) - before_n
+        print("  new tags", gained, flush=True)
+
+    # Westerns set in a decade of 1865–1900. The genre category alone is not a tag.
+    western_pages = western_decade_pages()
+    print("western decades", len(western_pages), flush=True)
+    if western_pages:
+        page_q = resolve_pages(sorted(western_pages))
+        qid_decade = {}
+        for page, decade in western_pages.items():
+            qid = page_q.get(page)
+            if qid:
+                qid_decade[qid] = decade
+        gained = ingest(
+            sorted(qid_decade),
+            "wild-west",
+            lambda film_id, _ent, qid_decade=qid_decade: f"wikipedia-category:{qid_decade[film_id]}+Western (genre)",
+        )
+        print("  new tags", gained, flush=True)
+
+    # Wuxia counts only with a dynasty or Three Kingdoms category.
+    wuxia_pages = set(category_members("Wuxia films", 400))
+    dynasty_pages = {}
+    for title in DYNASTY_CATEGORIES:
+        for page in category_members(title, 400):
+            dynasty_pages.setdefault(page, title)
+    both = sorted(set(dynasty_pages) & wuxia_pages)
+    print("wuxia with dynasty", len(both), flush=True)
+    if both:
+        page_q = resolve_pages(both)
+        qid_dynasty = {}
+        for page in both:
+            qid = page_q.get(page)
+            if qid:
+                qid_dynasty[qid] = dynasty_pages[page]
+        gained = ingest(
+            sorted(qid_dynasty),
+            "imperial-china",
+            lambda film_id, _ent, qid_dynasty=qid_dynasty: f"wikipedia-category:Wuxia films+{qid_dynasty[film_id]}",
+        )
+        print("  new tags", gained, flush=True)
+
     # People and events whose time period or part-of link is exactly one anchor.
     for era_id, qid, _expected in accepted:
         if era_id not in THIN_ERAS:
@@ -536,7 +692,11 @@ def main():
 
     # Early Silicon Valley: narrative location plus a period contained in 1970–1989.
     sv_era = eras["silicon-valley"]
-    sv_films = search_qids("haswbstatement:P840=Q163820", 40)
+    sv_prop = {}
+    for prop in ("P840", "P921"):
+        for qid in search_qids(f"haswbstatement:{prop}=Q163820", 80):
+            sv_prop.setdefault(qid, prop)
+    sv_films = list(sv_prop)
     fetch_entities(sv_films)
     prefetch_types(sv_films)
     period_ids = []
@@ -554,7 +714,7 @@ def main():
         if not matched:
             continue
         before_n = len(added)
-        add_tag(qid, "silicon-valley", f"wikidata:P840:Q163820+P2408:{matched}", ent)
+        add_tag(qid, "silicon-valley", f"wikidata:{sv_prop[qid]}:Q163820+P2408:{matched}", ent)
         sv_added += len(added) - before_n
     print("silicon valley contained-period tags", sv_added, flush=True)
 
@@ -574,7 +734,11 @@ def main():
             pc_subjects.append(hit["id"])
             break
     for subject in pc_subjects:
-        found = search_qids(f"haswbstatement:P921={subject}", 80)
+        found_prop = {}
+        for prop in ("P921", "P180"):
+            for qid in search_qids(f"haswbstatement:{prop}={subject}", 80):
+                found_prop.setdefault(qid, prop)
+        found = list(found_prop)
         fetch_entities(found)
         prefetch_types(found)
         period_ids = []
@@ -592,7 +756,7 @@ def main():
             if not matched:
                 continue
             before_n = len(added)
-            add_tag(qid, "pc-internet", f"wikidata:P921:{subject}+P2408:{matched}", ent)
+            add_tag(qid, "pc-internet", f"wikidata:{found_prop[qid]}:{subject}+P2408:{matched}", ent)
             gained += len(added) - before_n
         print("pc-internet", subject, "tags", gained, flush=True)
 
@@ -612,9 +776,11 @@ def main():
     graph["coverage"]["eraTags"] = len(graph["eraTags"])
     graph["coverage"]["perEra"] = {key: after[key] for key in sorted(after, key=lambda item: -after[item])}
     note = (
-        "Era tags added in this pass come from Wikidata P2408, P921, P2348, P361, and P840, "
-        "or from a Wikipedia category that says the work is set in or about the period. "
-        "Genre categories are not used. Future sub-eras are not guessed."
+        "Era tags added in this pass come from Wikidata P2408, P921, P674, P180, P144, P2348, P361, and P840, "
+        "or from a Wikipedia category that names the period, a historical figure, or a book the work is based on. "
+        "Pirate films and sword-and-sandal films are setting categories. "
+        "A Western tag also requires a frontier or 1860s–1890s setting. A wuxia tag also requires a dynasty or period category. "
+        "Other genre categories are not used on their own. Future sub-eras are not guessed."
     )
     if note not in graph["notes"]:
         graph["notes"].append(note)

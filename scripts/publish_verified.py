@@ -30,6 +30,7 @@ from fill_history import (  # noqa: E402
     fetch_entities,
     is_work,
     label_of,
+    qualifier_years,
 )
 from vsee_match import load_catalog, match_film, search_match  # noqa: E402
 
@@ -208,10 +209,22 @@ def confirm_sample(sample, titles):
 
 def _confirm_one(tag, ent, source):
     if source.startswith("wikipedia-category:"):
-        category = source.split(":", 1)[1]
+        rest = source.split(":", 1)[1]
         sitelink = get_sitelink(tag["titleId"])
         cats = page_categories(sitelink) if sitelink else set()
-        ok = f"Category:{category}" in cats
+        if rest.endswith("+Western (genre)"):
+            category = rest[: -len("+Western (genre)")]
+            western = any(
+                "western (genre)" in cat.casefold() or cat.casefold().endswith("spaghetti western")
+                for cat in cats
+            )
+            ok = f"Category:{category}" in cats and western
+            return ok, sitelink or "no English Wikipedia page"
+        if "+" in rest:
+            left, right = rest.split("+", 1)
+            ok = f"Category:{left}" in cats and f"Category:{right}" in cats
+            return ok, sitelink or "no English Wikipedia page"
+        ok = f"Category:{rest}" in cats
         return ok, sitelink or "no English Wikipedia page"
     if source.startswith("wikidata:"):
         if ent.get("type") != "item":
@@ -269,7 +282,7 @@ def confirm_wikidata(ent: dict, source: str) -> tuple[bool, str]:
     body = source.split(":", 1)[1]
     parts = body.split("+")
     head, _, target = parts[0].partition(":")
-    if head in {"P2408", "P921", "P840"} and not parts[1:]:
+    if head in {"P2408", "P921", "P840", "P674", "P180", "P144"} and not parts[1:]:
         ok = target in claim_ids(ent, head)
         return ok, f"{head} includes {target}" if ok else f"{head} does not include {target}"
     if len(parts) == 2 and head == "P921":
@@ -287,6 +300,13 @@ def confirm_wikidata(ent: dict, source: str) -> tuple[bool, str]:
     if len(parts) == 2 and head == "P840":
         place = target
         link, _, period = parts[1].partition(":")
+        if link == "qualifier":
+            year = int(period)
+            for claim in (ent.get("claims") or {}).get("P840", []):
+                value = claim.get("mainsnak", {}).get("datavalue", {}).get("value") or {}
+                if isinstance(value, dict) and value.get("id") == place and year in qualifier_years(claim):
+                    return True, f"P840 {place} qualifier {year}"
+            return False, f"no {year} qualifier on P840 {place}"
         ok = place in claim_ids(ent, "P840") and period in claim_ids(ent, link)
         return ok, f"P840 {place} and {link} {period}"
     return False, "unparsed source"
@@ -401,7 +421,7 @@ def main():
 
     era_tags = [
         tag for tag in graph["eraTags"]
-        if tag["titleId"] in kept_ids and "Pirate films" not in tag["source"]
+        if tag["titleId"] in kept_ids
     ]
     geo_tags = [tag for tag in graph["geoTags"] if tag["titleId"] in kept_ids]
 
@@ -623,7 +643,10 @@ def main():
             "countriesWith10": graph_out["coverage"]["countriesWith10"],
             "countriesWith50": graph_out["coverage"]["countriesWith50"],
             "perEra": {era_id: count for era_id, count in era_title_counts.items() if count > 0},
-            "pirateExplorationTags": 0,
+            "pirateExplorationTags": sum(
+                1 for tag in era_tags
+                if tag["eraId"] == "exploration" and "Pirate films" in tag["source"]
+            ),
         },
         "matches": {"rows": len(rows), "onVsee": len(rows)},
     }

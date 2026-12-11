@@ -8,20 +8,20 @@
     "withQid": 407
   },
   "graph": {
-    "titles": 2527,
-    "eraTags": 2700,
+    "titles": 2928,
+    "eraTags": 3480,
     "geoTags": 5313,
     "countriesWith1": 95,
     "countriesWith10": 29,
     "countriesWith50": 12,
     "perEra": {
       "prehistoric": 20,
-      "ancient-egypt": 8,
-      "ancient-greece": 27,
-      "ancient-rome": 24,
+      "ancient-egypt": 20,
+      "ancient-greece": 28,
+      "ancient-rome": 36,
       "medieval": 132,
       "feudal-japan": 19,
-      "renaissance": 9,
+      "renaissance": 46,
       "napoleonic": 28,
       "civil-war": 75,
       "ww1": 53,
@@ -49,19 +49,19 @@
       "war-on-terror": 28,
       "space-colonization": 1,
       "twentieth": 506,
-      "ancient-world": 14,
-      "biblical": 5,
+      "ancient-world": 52,
+      "biblical": 121,
       "vikings": 27,
       "victorian": 89,
-      "wild-west": 4,
-      "exploration": 3,
-      "imperial-china": 19,
+      "wild-west": 160,
+      "exploration": 90,
+      "imperial-china": 73,
       "ww2-europe": 1
     },
-    "pirateExplorationTags": 0
+    "pirateExplorationTags": 68
   },
   "matches": {
-    "rows": 2907,
-    "onVsee": 2907
+    "rows": 3306,
+    "onVsee": 3306
   }
 }

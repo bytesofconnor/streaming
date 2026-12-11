@@ -66,7 +66,7 @@ Generated 2026-12-11. A title is published only when it matches one vSeeBox cata
 | Post-apocalyptic | 60 | 44 |
 | Distant or cosmic future | 3 | 2 |
 
-Early Silicon Valley stays empty: a title needs narrative location Silicon Valley and a narrative period contained in 1970–1989, and none of the matches had both. The personal-computer era stays empty for the same kind of reason inside 1975–1999. The one dot-com title is not on vSeeBox. Genre categories (Viking films, Samurai films, pirate films, Biblical films, Western films) are not used.
+Early Silicon Valley stays empty: a title needs narrative location Silicon Valley and a narrative period contained in 1970–1989, and none of the matches had both. The personal-computer era stays empty for the same kind of reason inside 1975–1999. The one dot-com title is not on vSeeBox. Viking films, Samurai films, Biblical films, and Western (genre) films are not used on their own. Pirate films and sword-and-sandal films are setting categories. A Western still needs the American frontier or a setting in the 1860s, 1870s, 1880s, or 1890s. A wuxia film still needs a dynasty or period category.
 
 Ten new tags, drawn with seed 20261211, were checked again against the source. All ten still had the statement or the category:
 
@@ -82,6 +82,83 @@ Ten new tags, drawn with seed 20261211, were checked again against the source. A
 | The Sword in the Stone | 1963 | Medieval Europe | Wikidata P2408 is the Middle Ages (Q12554) |
 | The Thing from Another World | 1951 | Cold War | Wikipedia category “Cold War films” |
 | Meteor | 1979 | Cold War | Wikipedia category “Cold War films” |
+
+## Thin-era recall
+
+Generated 2026-12-11. “Before” is the verified unique count already on this branch (the After column above). “After” is unique titles still on vSeeBox after widening the sources. A tag still needs a Wikidata statement or a Wikipedia category. Release year is not a setting. The tech eras stay unpublished because the search found no verified title.
+
+New sources: P144 for the Bible and its books; P921, P674, and P180 for biblical, historical, and dynastic figures; a narrative location only with a date qualifier or a period inside the era; Wikipedia categories for those figures, for dynasty and century-qualified dynasty settings, for Films about Jesus, and for sword-and-sandal films. Westerns count only together with Films set in the American frontier or a film set in the 1860s–1890s. Wuxia counts only together with a dynasty or Three Kingdoms category. Pirate films is an Age of Exploration source, along with the Golden Age of Piracy and the Age of Discovery.
+
+| Era | Before | After |
+| --- | ---: | ---: |
+| 20th century | 506 | 506 |
+| 9/11 and the War on Terror | 28 | 28 |
+| AI era | 74 | 74 |
+| Age of Exploration and Pirates | 3 | 90 |
+| American Civil War | 75 | 75 |
+| American Revolution | 24 | 24 |
+| Ancient Egypt | 8 | 20 |
+| Ancient Greece | 27 | 28 |
+| Ancient Rome | 24 | 36 |
+| Ancient World | 14 | 52 |
+| Biblical era | 5 | 121 |
+| Civil Rights era | 21 | 21 |
+| Cold War | 150 | 150 |
+| Distant or cosmic future | 2 | 2 |
+| Dot-com era | 0 | 0, not published |
+| Early Silicon Valley | 0 | 0, not published |
+| Far future | 56 | 56 |
+| Feudal Japan and Samurai | 19 | 19 |
+| Future | 48 | 48 |
+| Gulf War, Iraq, and Afghanistan | 59 | 59 |
+| Holocaust | 42 | 42 |
+| Imperial China | 19 | 73 |
+| Korean War | 26 | 26 |
+| Medieval Europe | 132 | 132 |
+| Napoleonic | 28 | 28 |
+| Near future | 15 | 15 |
+| Personal computer and the 90s internet | 0 | 0, not published |
+| Post-apocalyptic | 44 | 44 |
+| Prehistoric | 20 | 20 |
+| Renaissance and Tudor | 9 | 46 |
+| Roaring 20s and Depression | 149 | 149 |
+| Social media and smartphones | 73 | 73 |
+| Space Race | 13 | 13 |
+| Space colonization | 1 | 1 |
+| Technology | 30 | 30 |
+| The 70s and 80s | 97 | 97 |
+| The Crusades | 11 | 11 |
+| Victorian and Industrial | 89 | 89 |
+| Vietnam War | 103 | 103 |
+| Vikings | 27 | 27 |
+| WW2 European theater | 1 | 1 |
+| WW2 Pacific | 86 | 86 |
+| Wild West | 4 | 160 |
+| World War I | 53 | 53 |
+| World War II | 124 | 124 |
+
+Published history titles are 2,928. Every one matches a vSeeBox row with an https poster.
+
+Biblical sanity titles, all on vSeeBox and tagged: The Ten Commandments (1956), Ben-Hur (1959), Ben-Hur (2016), The Passion of the Christ (2004), Noah (2014), Exodus: Gods and Kings (2014), The Prince of Egypt (1998), Son of God (2014), Risen (2016), Mary Magdalene (2018), The Last Temptation of Christ (1988), Jesus Christ Superstar (1973), Samson (2018), The Nativity Story (2006), Paul, Apostle of Christ (2018), House of David (2025), Mary (2024), The King of Kings (2025), and The Chosen. The Chosen’s catalog row is the 2019 show with IMDb tt5622316. Wikidata P345 on the same series is the duplicate id tt9471404, so the published match key is tt5622316. The graph year is the 2017 start date from Wikidata P580.
+
+Imperial China sanity titles, all on vSeeBox and tagged: Hero (2002), Red Cliff (2008), Curse of the Golden Flower (2006), The Last Emperor (1987), Crouching Tiger, Hidden Dragon (2000), House of Flying Daggers (2004), Mulan (2020), The Emperor and the Assassin (1998). Crouching Tiger, House of Flying Daggers, and Curse of the Golden Flower come from a wuxia category paired with a century-qualified dynasty or the Five Dynasties and Ten Kingdoms. Mulan (2020) is in Films about Hua Mulan.
+
+Space colonization stayed at one verified title. Depicts and based-on for space colonization (Q686876) returned no further works, and Films about space colonization added none that are on vSeeBox. Early Silicon Valley and the personal-computer era still need a narrative period inside 1970–1989 or 1975–1999; a place or a device alone is not enough, and that search returned nothing. The dot-com bubble category had pages, and none of the films were on vSeeBox.
+
+Ten tags drawn with seed 20261211 from the tags that survived this pass were checked against the source again. All ten still had the statement or the category:
+
+| Title | Year | Era | Source |
+| --- | ---: | --- | --- |
+| Alexander | 2004 | Ancient Greece | Wikidata P921 is Alexander the Great (Q8409) |
+| Bill & Ted Face the Music | 2020 | Biblical era | Wikipedia category “Portrayals of Jesus in film” |
+| Kingdom 4: Return of the Great General | 2024 | Imperial China | Wikipedia category “Films set in the Qin dynasty” |
+| Labou | 2008 | Age of Exploration and Pirates | Wikipedia category “Pirate films” |
+| The Myth | 2005 | Imperial China | Wikipedia category “Films set in the Qin dynasty” |
+| The King of Kings | 1927 | Biblical era | Wikidata P674 includes Jesus (Q302) |
+| Messalina | 1960 | Ancient World | Wikipedia category “1960s sword-and-sandal films” |
+| Another Man, Another Chance | 1977 | Wild West | Films set in the 1870s, and a Western (genre) category |
+| Home on the Range | 2004 | Wild West | Wikidata P921 is the American frontier (Q190267) |
+| The Other Boleyn Girl | 2008 | Renaissance and Tudor | Wikidata P674 includes Henry VIII (Q38370) |
 
 ## Wikidata and festival pass
 
