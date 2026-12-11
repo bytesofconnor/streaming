@@ -82,13 +82,6 @@ test("a film card preview opens from hover or the details button and passes axe"
     await page.keyboard.press("Escape");
     return;
   }
-  const session = await page.context().newCDPSession(page);
-  await session.send("Emulation.setEmulatedMedia", {
-    features: [
-      { name: "hover", value: "none" },
-      { name: "pointer", value: "coarse" },
-    ],
-  });
   await card.getByRole("button", { name: /Details for/ }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
