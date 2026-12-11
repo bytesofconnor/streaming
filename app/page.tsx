@@ -6,7 +6,7 @@ import { HomeAwards, type HomeAwardCard } from "@/components/HomeAwards";
 import { LiveNow } from "@/components/LiveGuide";
 import { OscarContenders } from "@/components/OscarContenders";
 import { SoccerCard, SoccerSkeleton } from "@/components/SoccerCard";
-import { Timeline } from "@/components/Timeline";
+import { HistoryPreview } from "@/components/history/HistoryPreview";
 import { WatchCard } from "@/components/WatchCard";
 import { onBoxAwards } from "@/lib/awards/catalog";
 import { oscarContenderRailModel } from "@/lib/awards/oscar-contenders";
@@ -161,14 +161,14 @@ function HistoryStrip() {
   }
   const timeline = timelineModel();
   return (
-    <section className="mt-10 lg:mt-14">
-      <div className="mb-1 flex items-end justify-between gap-4">
-        <h2 className="section-title">Browse history</h2>
-        <Link href="/history" className="inline-flex min-h-11 items-center text-base text-[#f0b45a] underline decoration-2 underline-offset-4 lg:text-lg">
+    <section className="mt-10 min-w-0 max-w-full lg:mt-12" aria-labelledby="browse-history">
+      <div className="mb-2 flex min-w-0 items-end justify-between gap-3">
+        <h2 id="browse-history" className="section-title min-w-0">Browse history</h2>
+        <Link href="/history" className="inline-flex min-h-11 shrink-0 items-center text-base text-[#f0b45a] underline decoration-2 underline-offset-4 lg:text-lg">
           Full timeline
         </Link>
       </div>
-      <Timeline eras={timeline.eras} todayYear={timeline.todayYear} variant="preview" />
+      <HistoryPreview eras={timeline.eras} todayYear={timeline.todayYear} />
     </section>
   );
 }

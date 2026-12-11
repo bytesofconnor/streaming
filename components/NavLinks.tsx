@@ -18,7 +18,7 @@ function current(pathname: string, href: string) {
 export function NavLinks({ place, pathname }: { place: "header" | "bar"; pathname: string }) {
   if (place === "header") {
     return (
-      <nav aria-label="Sections" className="hidden lg:block">
+      <nav aria-label="Sections" className="hidden min-w-0 lg:block">
         <ul className="flex flex-wrap items-center justify-end gap-1">
           {TABS.map((tab) => {
             const active = current(pathname, tab.href);
@@ -27,7 +27,7 @@ export function NavLinks({ place, pathname }: { place: "header" | "bar"; pathnam
                 <Link
                   href={tab.href}
                   aria-current={active ? "page" : undefined}
-                  className={`inline-flex min-h-12 items-center rounded-full px-4 text-lg ${active ? "bg-[#f0b45a] font-semibold text-[#1a140c]" : "text-[#f6f1e7]"}`}
+                  className={`inline-flex min-h-12 items-center rounded-full px-3 text-lg xl:px-4 ${active ? "bg-[#f0b45a] font-semibold text-[#1a140c]" : "text-[#f6f1e7]"}`}
                 >
                   {tab.label}
                 </Link>

@@ -2,8 +2,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { bandFor } from "../lib/timeline/bands.ts";
+import { decadesMostlyEmpty, decadeLabel, neighborPeriod, periodsFor, stepControlName, yearOnPeriod } from "../lib/timeline/periods.ts";
 import { placeBar } from "../lib/timeline/place.ts";
 import { parseYear, parseZoom, timelineHref } from "../lib/timeline/query.ts";
+import type { TimelineEra } from "../lib/timeline/types.ts";
 
 const root = new URL("..", import.meta.url);
 
@@ -74,4 +76,45 @@ test("timeline links keep millennia as the default zoom", () => {
   assert.equal(parseYear("nope", 2026), 2026);
   assert.equal(timelineHref({}), "/history");
   assert.equal(timelineHref({ zoom: "centuries", at: 1776, era: "feudal-japan" }), "/history?zoom=centuries&at=1776&era=feudal-japan");
+});
+
+function era(partial: Pick<TimelineEra, "id" | "name" | "start" | "end" | "depth" | "count"> & Partial<TimelineEra>): TimelineEra {
+  return {
+    parentId: null,
+    lane: 0,
+    band: "more",
+    posters: [],
+    ...partial,
+  };
+}
+
+test("zoom stops only include periods that have titles", () => {
+  const rows = [
+    era({ id: "medieval", name: "Medieval Europe", start: 500, end: 1500, depth: 0, count: 10 }),
+    era({ id: "empty-child", name: "Empty", start: 800, end: 900, depth: 1, count: 0, parentId: "medieval" }),
+    era({ id: "vikings", name: "Vikings", start: 793, end: 1066, depth: 1, count: 4, parentId: "medieval" }),
+    era({ id: "civil-war", name: "American Civil War", start: 1861, end: 1865, depth: 0, count: 8 }),
+    era({ id: "ww2", name: "World War II", start: 1939, end: 1945, depth: 1, count: 12, parentId: "twentieth" }),
+    era({ id: "twentieth", name: "20th century", start: 1901, end: 2000, depth: 0, count: 40 }),
+  ];
+  assert.deepEqual(periodsFor(rows, "millennia").map((period) => period.id), ["medieval", "civil-war", "twentieth"]);
+  assert.deepEqual(periodsFor(rows, "centuries").map((period) => period.id), ["vikings", "civil-war", "ww2"]);
+  assert.deepEqual(periodsFor(rows, "decades").map((period) => period.id), ["civil-war", "ww2"]);
+  for (const period of periodsFor(rows, "decades")) assert.ok(period.count > 0);
+  assert.equal(decadeLabel(1593), "1590s");
+  assert.equal(decadeLabel(-221), "230s BC");
+  assert.equal(periodsFor(rows, "decades")[0]?.stepLabel, "1860s");
+  assert.equal(stepControlName("Previous", "decades", { stepLabel: "1590s" }), "Previous decade: 1590s");
+  assert.equal(stepControlName("Next", "decades", null), "Next decade");
+  assert.equal(yearOnPeriod(periodsFor(rows, "decades"), 1600), (1861 + 1865) / 2);
+  assert.equal(decadesMostlyEmpty(rows, 2026), true);
+  const dense = [
+    era({ id: "a", name: "A", start: 1900, end: 1920, depth: 0, count: 2 }),
+    era({ id: "b", name: "B", start: 1910, end: 1930, depth: 0, count: 2 }),
+  ];
+  assert.equal(decadesMostlyEmpty(dense, 1930), false);
+  const decades = periodsFor(rows, "decades");
+  assert.equal(neighborPeriod(decades, 1600, 1550, 1650, 1)?.id, "civil-war");
+  assert.equal(neighborPeriod(decades, 1863, 1860, 1870, 1)?.id, "ww2");
+  assert.equal(neighborPeriod(decades, 1863, 1860, 1870, -1), null);
 });
