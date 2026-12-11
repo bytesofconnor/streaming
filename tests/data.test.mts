@@ -263,3 +263,55 @@ test("director index and catalog details are sourced and indexable", () => {
   assert.equal(typeof codaDetail.scores?.imdb?.votes, "number");
   assert.equal(typeof codaDetail.scores?.metacritic?.value, "number");
 });
+
+test("oscar contenders keep a source and a capture date on every signal", () => {
+  const doc = read("data/awards/oscar-contenders.json");
+  assert.equal(doc.version, 1);
+  assert.ok(doc.status === "contenders" || doc.status === "nominees");
+  assert.match(doc.asOf, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(Array.isArray(doc.films));
+  assert.ok(Array.isArray(doc.categories));
+  const categoryIds = new Set((doc.categories as { id: string }[]).map((category) => category.id));
+  for (const id of ["picture", "director", "actor", "actress", "supporting", "international", "animated", "documentary"]) {
+    assert.ok(categoryIds.has(id), id);
+  }
+  const filmIds = new Set<string>();
+  const signalIds = new Set<string>();
+  let signals = 0;
+  let onVsee = 0;
+  let withPoster = 0;
+  for (const film of doc.films as {
+    id: string;
+    title: string;
+    year: number;
+    signals: { id: string; source: string; captured: string; label: string; categoryId: string | null }[];
+    vsee: { onVsee?: boolean; poster?: string; slug?: string; type?: string };
+  }[]) {
+    assert.equal(filmIds.has(film.id), false);
+    filmIds.add(film.id);
+    assert.equal(typeof film.title, "string");
+    assert.equal(typeof film.year, "number");
+    assert.ok(film.signals.length > 0, film.title);
+    if (film.vsee.onVsee) {
+      onVsee += 1;
+      assert.equal(typeof film.vsee.slug, "string");
+      assert.equal(film.vsee.type, "movie");
+      if (String(film.vsee.poster || "").startsWith("https://")) withPoster += 1;
+    }
+    for (const signal of film.signals) {
+      signals += 1;
+      assert.equal(signalIds.has(signal.id), false, signal.id);
+      signalIds.add(signal.id);
+      assert.match(signal.source, /^https:\/\//, film.title);
+      assert.match(signal.captured, /^\d{4}-\d{2}-\d{2}$/);
+      assert.ok(signal.label);
+      assert.ok(signal.categoryId === null || categoryIds.has(signal.categoryId));
+    }
+  }
+  assert.equal(doc.coverage.films, doc.films.length);
+  assert.equal(doc.coverage.signals, signals);
+  assert.equal(doc.coverage.onVsee, onVsee);
+  assert.equal(doc.coverage.onVseeWithPoster, withPoster);
+  const omitted = new Set((doc.omissions as { id: string; reason: string }[]).map((row) => row.id));
+  for (const id of ["afi", "tiff-official", "sag"]) assert.ok(omitted.has(id), id);
+});
