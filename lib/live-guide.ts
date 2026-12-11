@@ -1,4 +1,7 @@
 import type { LiveItem, LiveRow } from "@/lib/vsee";
+import { chicagoDateKey, chicagoDateKeyFromIso } from "./soccer-match.ts";
+import { matchEvent, type ScoreEvent } from "./scores-model.ts";
+import { channelLogo, chooseBroadcast, namesMatch, sportOf, sportRank, type SportId } from "./team-match.ts";
 
 export type LiveKind = "game" | "movie" | "news";
 
@@ -9,13 +12,14 @@ export type LivePick = {
   league: string | null;
   teams: [string, string] | null;
   versus: "at" | "vs" | null;
-  channel: { number: number; name: string; slug: string };
+  channel: { number: number; name: string; slug: string; logo?: string };
   start: string;
   end: string;
   phase: "now" | "next";
   nextTitle: string | null;
   catalog: { type: string; slug: string } | null;
   score: number;
+  alsoOn: { number: number; name: string; slug: string; logo?: string }[];
 };
 
 export type LiveGuide = {
@@ -71,6 +75,33 @@ export function formatWindow(start: string, end: string) {
   const startText = time.format(began).replace(":00", "");
   const endText = time.format(ends).replace(":00", "");
   return sameDay ? `${startText}–${endText} CT` : `${day.format(began)} ${startText}–${day.format(ends)} ${endText} CT`;
+}
+
+export function formatStart(iso: string) {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  const time = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Chicago",
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(date);
+  return `${time} CT`;
+}
+
+export function minutesLeft(start: string, end: string, now: string) {
+  const began = Date.parse(start);
+  const ends = Date.parse(end);
+  const at = Date.parse(now);
+  if (!Number.isFinite(began) || !Number.isFinite(ends) || !Number.isFinite(at)) return null;
+  if (at < began || at >= ends || ends <= began) return null;
+  return Math.max(1, Math.ceil((ends - at) / 60_000));
+}
+
+export function onTonight(start: string, nowIso: string) {
+  if (!nowIso) return false;
+  const key = chicagoDateKeyFromIso(start);
+  const today = Number.isNaN(Date.parse(nowIso)) ? "" : chicagoDateKey(new Date(nowIso));
+  return Boolean(key && today && key === today);
 }
 
 function isFiller(title: string, channelName: string) {
@@ -157,6 +188,16 @@ function gameScore(title: string, channelName: string) {
   return score;
 }
 
+function channelOf(row: LiveRow): LivePick["channel"] {
+  const logo = channelLogo(row.channel);
+  return {
+    number: row.channel.number,
+    name: row.channel.name,
+    slug: row.channel.slug,
+    ...(logo ? { logo } : {}),
+  };
+}
+
 function consider(row: LiveRow, item: LiveItem | null | undefined, phase: "now" | "next", current: LiveItem | null): LivePick | null {
   const title = item?.title?.trim() || "";
   const start = item?.start || "";
@@ -174,13 +215,14 @@ function consider(row: LiveRow, item: LiveItem | null | undefined, phase: "now" 
       league: game.league,
       teams: game.teams,
       versus: game.versus,
-      channel: { number: row.channel.number, name: row.channel.name, slug: row.channel.slug },
+      channel: channelOf(row),
       start,
       end,
       phase,
       nextTitle: null,
       catalog,
       score: gameScore(title, row.channel.name) + (phase === "now" ? 8 : 0),
+      alsoOn: [],
     };
   }
   if (phase === "next") {
@@ -197,13 +239,14 @@ function consider(row: LiveRow, item: LiveItem | null | undefined, phase: "now" 
       league: null,
       teams: null,
       versus: null,
-      channel: { number: row.channel.number, name: row.channel.name, slug: row.channel.slug },
+      channel: channelOf(row),
       start,
       end,
       phase,
       nextTitle: null,
       catalog,
       score: 20 + (catalog?.type === "movie" ? 8 : 0) + (phase === "now" ? 4 : 0),
+      alsoOn: [],
     };
   }
   if (phase === "next") return null;
@@ -216,13 +259,14 @@ function consider(row: LiveRow, item: LiveItem | null | undefined, phase: "now" 
       league: isEvent(title) ? "Event" : "News",
       teams: null,
       versus: null,
-      channel: { number: row.channel.number, name: row.channel.name, slug: row.channel.slug },
+      channel: channelOf(row),
       start,
       end,
       phase,
       nextTitle: null,
       catalog,
       score: 14,
+      alsoOn: [],
     };
   }
   return null;
@@ -244,17 +288,39 @@ function prefer(current: LivePick, incoming: LivePick) {
   return current.channel.number <= incoming.channel.number ? current : incoming;
 }
 
-function dedupe(picks: LivePick[]) {
-  const kept = new Map<string, LivePick>();
-  for (const pick of picks) {
-    const key = pick.teams ? `${pick.kind}|${foldTitle(pick.teams.join(" "))}` : `${pick.kind}|${foldTitle(pick.title)}`;
-    const existing = kept.get(key);
-    kept.set(key, existing ? prefer(existing, pick) : pick);
+function samePick(a: LivePick, b: LivePick) {
+  if (a.kind !== b.kind) return false;
+  if (a.teams && b.teams) {
+    if (sportOf(a.league, a.title) !== sportOf(b.league, b.title)) return false;
+    const direct = namesMatch(a.teams[0], b.teams[0]) && namesMatch(a.teams[1], b.teams[1]);
+    const flipped = namesMatch(a.teams[0], b.teams[1]) && namesMatch(a.teams[1], b.teams[0]);
+    return direct || flipped;
   }
-  return [...kept.values()];
+  if (a.teams || b.teams) return false;
+  return foldTitle(a.title) === foldTitle(b.title);
+}
+
+function collapse(group: LivePick[]): LivePick {
+  let best = group[0];
+  for (const pick of group.slice(1)) best = prefer(best, pick);
+  const chosen = chooseBroadcast(group.map((pick) => pick.channel));
+  if (!chosen) return { ...best, alsoOn: [] };
+  return { ...best, channel: chosen.primary, alsoOn: chosen.alsoOn };
+}
+
+function dedupe(picks: LivePick[]) {
+  const groups: LivePick[][] = [];
+  for (const pick of picks) {
+    const group = groups.find((rows) => samePick(rows[0], pick));
+    if (group) group.push(pick);
+    else groups.push([pick]);
+  }
+  return groups.map(collapse);
 }
 
 function byRank(a: LivePick, b: LivePick) {
+  const sport = sportRank(a.league, a.title) - sportRank(b.league, b.title);
+  if (sport !== 0) return sport;
   if (a.phase !== b.phase) return a.phase === "now" ? -1 : 1;
   return b.score - a.score || a.channel.number - b.channel.number;
 }
@@ -329,4 +395,69 @@ export function homeHighlights(guide: LiveGuide) {
 
 export function guideHasPicks(guide: LiveGuide) {
   return guide.heroes.length + guide.games.length + guide.movies.length + guide.news.length > 0;
+}
+
+const TONIGHT_SPORTS: { id: SportId; title: string }[] = [
+  { id: "nhl", title: "Tonight’s hockey" },
+  { id: "nba", title: "Tonight’s basketball" },
+  { id: "nfl", title: "Tonight’s football" },
+  { id: "f1", title: "Tonight’s F1" },
+  { id: "ufc", title: "Tonight’s UFC" },
+];
+
+export function sportSections(guide: LiveGuide) {
+  const pool = [...guide.heroes, ...guide.games, ...guide.news];
+  return TONIGHT_SPORTS.map((section) => ({
+    ...section,
+    picks: pool.filter((pick) => sportOf(pick.league, pick.title) === section.id && (pick.phase === "now" || onTonight(pick.start, guide.now))),
+  })).filter((section) => section.picks.length > 0);
+}
+
+export function soccerOnNow(guide: LiveGuide) {
+  return [...guide.heroes, ...guide.games].filter((pick) => sportOf(pick.league, pick.title) === "soccer" && (pick.phase === "now" || onTonight(pick.start, guide.now)));
+}
+
+export type ListingRole = "live" | "final" | "upcoming" | "replay" | "classic" | "airing" | "pending";
+
+const CLASSIC_LISTING = /\bclassics?\b|throwback|\bretro\b|vintage|greatest games/i;
+const SPORTS_BROADCAST = /world cup|grand prix|\bf1\b|formula 1|olympics|super bowl|stanley cup|world series|\bufc\b|\bmma\b/i;
+
+type ListingPick = {
+  kind: LiveKind;
+  title: string;
+  league: string | null;
+  teams: [string, string] | null;
+  phase: "now" | "next";
+  channel: { name: string };
+};
+
+/** Live treatment only when ESPN has this game in progress. A sports listing with no live event is a replay or a classic. */
+export function listingRole(pick: ListingPick, events: ScoreEvent[] | null): ListingRole {
+  const sports = pick.kind === "game" || (pick.kind === "news" && SPORTS_BROADCAST.test(`${pick.title} ${pick.league || ""}`));
+  if (!sports) return "airing";
+  if (!events) return "pending";
+  const matched = matchEvent(events, { teams: pick.teams, title: pick.title, league: pick.league });
+  if (matched?.state === "in") return "live";
+  if (matched?.state === "post") return "final";
+  if (matched?.state === "pre") return "upcoming";
+  if (pick.phase !== "now") return "upcoming";
+  if (CLASSIC_LISTING.test(`${pick.title} ${pick.league || ""} ${pick.channel.name}`)) return "classic";
+  return "replay";
+}
+
+const ROLE_RANK: Record<ListingRole, number> = {
+  live: 0,
+  final: 1,
+  upcoming: 2,
+  airing: 3,
+  pending: 4,
+  replay: 5,
+  classic: 6,
+};
+
+export function orderByCoverage<T extends ListingPick>(picks: T[], events: ScoreEvent[] | null): T[] {
+  return picks
+    .map((pick, index) => ({ pick, index, rank: ROLE_RANK[listingRole(pick, events)] }))
+    .sort((a, b) => a.rank - b.rank || a.index - b.index)
+    .map((row) => row.pick);
 }

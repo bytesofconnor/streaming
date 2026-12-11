@@ -547,6 +547,52 @@ svg path:focus-visible {
     color var(--motion-duration) var(--motion-ease);
 }
 
+.card-link {
+  transition:
+    transform var(--motion-duration) var(--motion-ease),
+    box-shadow var(--motion-duration) var(--motion-ease),
+    border-color var(--motion-duration) var(--motion-ease);
+}
+
+.poster-zoom {
+  transition: transform var(--motion-duration) var(--motion-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-link:hover {
+    transform: translateY(-3px);
+    border-color: var(--amber);
+    box-shadow: 0 12px 28px rgb(0 0 0 / 0.35);
+  }
+
+  .card-link:hover .poster-zoom {
+    transform: scale(1.04);
+  }
+}
+
+.card-link:focus-visible,
+.card-link:focus-within {
+  transform: translateY(-3px);
+  border-color: var(--amber);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.35);
+}
+
+.card-link:focus-visible .poster-zoom,
+.card-link:focus-within .poster-zoom {
+  transform: scale(1.04);
+}
+
+.card-link:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-link:hover:active {
+    transform: translateY(0);
+  }
+}
+
 @keyframes chip-pop {
   from {
     opacity: 0;
@@ -618,9 +664,20 @@ svg path:focus-visible {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
+  .card-link:hover,
+  .card-link:focus-visible,
+  .card-link:focus-within,
+  .card-link:active,
+  .card-link:hover .poster-zoom,
+  .card-link:focus-visible .poster-zoom,
+  .card-link:focus-within .poster-zoom {
+    transform: none;
+  }
 }
 
 ::selection {
   background: #f0b45a;
   color: #1a140c;
 }
+

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { LiveChannels, LiveWorth } from "@/components/LiveGuide";
+import { ScoreRefresh } from "@/components/ScoreRefresh";
 import { loadChannelPage, loadCuratedGuide } from "@/lib/live-feed";
 
 const CATS = [
@@ -45,7 +46,11 @@ async function LiveBody({ searchParams }: { searchParams: Promise<{ view?: strin
 async function WorthView() {
   const { guide, error } = await loadCuratedGuide();
   if (error) return <p className="mt-6 text-lg text-[#d7c4a3]">{error}</p>;
-  return <LiveWorth guide={guide} />;
+  return (
+    <ScoreRefresh>
+      <LiveWorth guide={guide} />
+    </ScoreRefresh>
+  );
 }
 
 async function ChannelView({ category, page }: { category: string; page: number }) {

@@ -7,11 +7,14 @@ function Frame({
   artwork,
   title,
   sizes,
+  zoom = false,
 }: {
   artwork: Artwork;
   title: string;
   sizes: string;
+  zoom?: boolean;
 }) {
+  const zoomClass = zoom ? "poster-zoom" : "";
   const poster = rasterUrl(artwork.url);
   const posterSvg = !poster ? svgUrl(artwork.url) : null;
   const direct = !poster && !posterSvg && artwork.url.startsWith("https://") ? artwork.url : null;
@@ -20,7 +23,7 @@ function Frame({
       <div className="relative grid aspect-[2/3] place-items-center overflow-hidden rounded-xl bg-[#241f1a]">
         {/* Catalog host not on the image allowlist. The browser loads it; the app does not proxy it. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={direct} alt={title} className="h-full w-full object-contain" />
+        <img src={direct} alt={title} className={`h-full w-full object-contain ${zoomClass}`} />
       </div>
     );
   }
@@ -29,15 +32,15 @@ function Frame({
       <div className="relative grid aspect-[2/3] place-items-center overflow-hidden rounded-xl bg-[#241f1a] p-2">
         {/* Licensed Commons SVG. next/image will not optimize SVG. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={posterSvg} alt={title} className="max-h-full max-w-full object-contain" />
+        <img src={posterSvg} alt={title} className={`max-h-full max-w-full object-contain ${zoomClass}`} />
       </div>
     );
   }
   if (poster) {
     return (
       <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-[#241f1a]">
-        <Image src={poster} alt="" fill sizes={sizes} className="scale-110 object-cover blur-2xl" />
-        <Image src={poster} alt={title} fill sizes={sizes} className="object-contain" />
+        <Image src={poster} alt="" fill sizes={sizes} className={`scale-110 object-cover blur-2xl ${zoomClass}`} />
+        <Image src={poster} alt={title} fill sizes={sizes} className={`object-contain ${zoomClass}`} />
       </div>
     );
   }
@@ -48,14 +51,16 @@ export function PosterArt({
   artwork,
   title,
   sizes = "160px",
+  zoom = false,
 }: {
   artwork?: Artwork | null;
   backdrop?: Artwork | null;
   title: string;
   sizes?: string;
+  zoom?: boolean;
 }) {
   if (!artwork || !posterSource(artwork)) return null;
-  return <Frame artwork={artwork} title={title} sizes={sizes} />;
+  return <Frame artwork={artwork} title={title} sizes={sizes} zoom={zoom} />;
 }
 
 export function Crest({ artwork, name, fallback = "initials" }: { artwork?: Artwork | null; name: string; fallback?: "initials" | "blank" }) {

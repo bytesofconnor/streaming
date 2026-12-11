@@ -140,7 +140,7 @@ export function TitleCard({
   const director = card.directors[0];
 
   return (
-    <div className={`${width} motion-safe:transition motion-safe:duration-200 motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.03] motion-safe:focus-within:-translate-y-1 motion-safe:focus-within:scale-[1.03]`}>
+    <div className={width}>
       <Link
         ref={anchor}
         href={card.path}
@@ -153,9 +153,9 @@ export function TitleCard({
         onPointerLeave={scheduleClose}
         onFocus={scheduleOpen}
         onBlur={scheduleClose}
-        className="block rounded-xl"
+        className="card-link block rounded-xl border border-transparent"
       >
-        <PosterArt artwork={card.poster} backdrop={card.backdrop} title={card.title} sizes={layout === "mini" ? "64px" : "180px"} />
+        <PosterArt artwork={card.poster} backdrop={card.backdrop} title={card.title} sizes={layout === "mini" ? "64px" : "180px"} zoom={layout !== "mini"} />
         {layout === "mini" ? null : (
           <>
             <p className="mt-2 text-base leading-snug">{card.title}</p>

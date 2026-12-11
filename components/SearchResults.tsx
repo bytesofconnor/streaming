@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { OnNowChannel } from "@/components/OnNowChannel";
 import type { SearchGroup, SearchHit } from "@/lib/search/engine";
 
 export function SearchResults({
@@ -60,7 +61,7 @@ function ResultLink({
       role={listbox ? "option" : undefined}
       aria-selected={listbox ? active : undefined}
       onMouseEnter={() => onMove?.(hit.id)}
-      className={`flex min-h-16 items-center gap-3 rounded-2xl px-3 py-3 ${active ? "bg-[#2a241c]" : ""}`}
+      className={`card-link flex min-h-16 items-center gap-3 rounded-2xl border border-transparent px-3 py-3 ${active ? "bg-[#2a241c]" : ""}`}
     >
       <Thumb hit={hit} />
       <span className="min-w-0 flex-1">
@@ -69,8 +70,9 @@ function ResultLink({
           {hit.year ? <span className="text-[#d7c4a3]"> {hit.year}</span> : null}
         </span>
         <span className="mt-1 block text-base leading-snug text-[#d7c4a3]">{hit.reason}</span>
-        <span className="mt-1 block text-base leading-snug text-[#f6f1e7]">{hit.watch}</span>
+        {hit.channel ? null : <span className="mt-1 block text-base leading-snug text-[#f6f1e7]">{hit.watch}</span>}
       </span>
+      {hit.channel ? <OnNowChannel number={hit.channel.number} name={hit.channel.name} /> : null}
     </Link>
   );
 }
