@@ -54,6 +54,31 @@ function labelWidth(era: { name: string; count: number }) {
   return Math.ceil(Math.max(era.name.length * 10.4, meta.length * 9.2) + 40);
 }
 
+function mobileBlock(era: { name: string }) {
+  const lines = Math.max(1, Math.ceil(era.name.length / 16)) + 1;
+  return lines * 24 + 36;
+}
+
+function placeEra(era: { name: string; count: number; start: number; end: number }, stops: ReturnType<typeof buildStops>, track: number, vertical: boolean) {
+  const t0 = yearToT(stops, era.start);
+  const span = Math.max(0, yearToT(stops, era.end) - t0);
+  const reserve = vertical ? mobileBlock(era) : labelWidth(era);
+  const beside = span * track < reserve - (vertical ? 4 : 8);
+  const box = beside ? (reserve + 16) / track : Math.max(span, 0.004);
+  const side = beside && t0 + box > 0.985 ? "end" : "start";
+  const visualStart = side === "end" ? Math.max(0, t0 + span - box) : t0;
+  const visualEnd = visualStart + (beside ? box : Math.max(span, box));
+  const barPx = Math.max(span * track, 10);
+  return {
+    visualStart,
+    visualEnd,
+    box,
+    beside,
+    side,
+    bar: beside ? `${Math.max(6, Math.min(42, (barPx / (reserve + 16)) * 100))}%` : "100%",
+  };
+}
+
 function placeTicks(ticks: { year: number; label: string; t: number }[], trackPx: number) {
   const chosen: { year: number; label: string; t: number; px: number }[] = [];
   for (const tick of ticks) {
@@ -126,14 +151,14 @@ export function Timeline({
       return era.id === selected.id || era.parentId === selected.id || era.id === selected.parentId;
     });
     const track = (axisPx > 0 ? axisPx : 960) / Math.max(viewWidth, 0.04);
-    const shaped = visible.map((era) => {
-      const t0 = yearToT(stops, era.start);
-      const t1 = yearToT(stops, era.end);
-      const reserve = (vertical ? 72 : labelWidth(era)) / track;
-      return { ...era, start: t0, end: Math.max(t1, t0 + reserve) + 10 / track };
-    });
+    const placed = visible.map((era) => ({ era, place: placeEra(era, stops, track, vertical) }));
+    const shaped = placed.map(({ era, place }) => ({
+      ...era,
+      start: place.visualStart,
+      end: place.visualEnd + 12 / track,
+    }));
     const assigned = packLanes(shaped);
-    return visible.map((era) => ({ ...era, lane: assigned.get(era.id) ?? 0 }));
+    return placed.map(({ era, place }) => ({ ...era, ...place, lane: assigned.get(era.id) ?? 0 }));
   }, [activeZoom, axisPx, eras, openId, stops, vertical, viewWidth]);
   const order = useMemo(
     () => [...shown].sort((a, b) => a.start - b.start || a.end - b.end || a.name.localeCompare(b.name)),
@@ -208,6 +233,8 @@ export function Timeline({
     framedHash.current = hashEra;
     if (!era || era.depth === 0) return;
     frameEra(hashEra);
+    // The hash is framed once. frameEra also closes over the current scale.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [eras, hashEra]);
 
   useLayoutEffect(() => {
@@ -446,23 +473,25 @@ export function Timeline({
                 >
                   <div className="lane-bars">
                   {laneEras.map((era) => {
-                    const t0 = yearToT(stops, era.start);
-                    const span = Math.max(0, yearToT(stops, era.end) - t0);
-                    const track = (axisPx > 0 ? axisPx : 960) / Math.max(viewWidth, 0.04);
-                    const reserve = vertical ? 72 : labelWidth(era);
-                    const beside = span * track < reserve - 8;
-                    const box = beside ? (reserve + 12) / track : Math.max(span, 0.004);
-                    const style = { ["--t0" as string]: t0, ["--span" as string]: span, ["--box" as string]: box };
+                    const beside = era.beside;
+                    const side = era.side;
+                    const style = {
+                      ["--t0" as string]: era.visualStart,
+                      ["--box" as string]: era.box,
+                      ["--bar" as string]: era.bar,
+                    };
                     const titles = `${era.count} ${era.count === 1 ? "title" : "titles"}`;
                     const body = (
-                      <span className="era-copy">
-                        <span className="era-name">{era.name}</span>
-                        <span className="sr-only">
-                          , {yearLabel(era.start, todayYear)} to {yearLabel(era.end, todayYear)},{" "}
-                        </span>
-                        <span className="era-count">{titles}</span>
+                      <>
                         {beside ? <span className="era-bar" /> : null}
-                      </span>
+                        <span className="era-copy">
+                          <span className="era-name">{era.name}</span>
+                          <span className="sr-only">
+                            , {yearLabel(era.start, todayYear)} to {yearLabel(era.end, todayYear)},{" "}
+                          </span>
+                          <span className="era-count">{titles}</span>
+                        </span>
+                      </>
                     );
                     if (variant === "preview") {
                       return (
@@ -473,6 +502,7 @@ export function Timeline({
                           className="era-hit"
                           data-depth={Math.min(era.depth, 2)}
                           data-fit={beside ? "beside" : "inside"}
+                          data-side={side}
                           style={style}
                           onKeyDown={(event) => onKeyDown(era, event)}
                         >
@@ -490,6 +520,7 @@ export function Timeline({
                         className="era-hit"
                         data-depth={Math.min(era.depth, 2)}
                         data-fit={beside ? "beside" : "inside"}
+                        data-side={side}
                         style={style}
                         onFocus={() => setExpanded(era.id)}
                         onClick={() => openEra(era.id)}
