@@ -5,6 +5,7 @@ import { filmMatch, getGraph, onBoxTitlesForEra } from "../lib/data/store.ts";
 import { bandFor, erasOnTimeline } from "../lib/timeline/bands.ts";
 import { timelineModel } from "../lib/timeline/model.ts";
 import { decadesMostlyEmpty, decadeLabel, neighborPeriod, periodsFor, stepControlName, yearOnPeriod } from "../lib/timeline/periods.ts";
+import { packByInterval } from "../lib/timeline/layout.ts";
 import { placeBar } from "../lib/timeline/place.ts";
 import { parseYear, parseZoom, timelineHref } from "../lib/timeline/query.ts";
 import type { TimelineEra } from "../lib/timeline/types.ts";
@@ -66,6 +67,18 @@ test("eras keep their own region", () => {
   assert.equal(bandFor("napoleonic", of), "wars");
   assert.equal(bandFor("american-revolution", of), "americas");
   assert.equal(bandFor("not-a-real-era", of), "more");
+});
+
+test("drawn era boxes that overlap sit on different rows", () => {
+  const rows = packByInterval([
+    { id: "civil-war", t0: 0.64, span: 0.28 },
+    { id: "wild-west", t0: 0.65, span: 0.28 },
+    { id: "rome", t0: 0.1, span: 0.2 },
+  ], 0.001);
+  const together = rows.find((row) => row.some((era) => era.id === "civil-war") && row.some((era) => era.id === "wild-west"));
+  assert.equal(together, undefined);
+  const romeRow = rows.find((row) => row.some((era) => era.id === "rome"));
+  assert.ok(romeRow?.some((era) => era.id === "civil-war" || era.id === "wild-west"));
 });
 
 test("short bars stay inside the track", () => {
