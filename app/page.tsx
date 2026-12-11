@@ -1,8 +1,12 @@
+import { Suspense } from "react";
 import Link from "next/link";
+import { connection } from "next/server";
 import { AskBar } from "@/components/AskBar";
 import { Poster, Row } from "@/components/Poster";
+import { SoccerCard } from "@/components/SoccerCard";
 import { filmMatch, getAwards, getGraph, storedArtwork } from "@/lib/data/store";
-import { kickoffLabel, weekOfSoccer } from "@/lib/soccer";
+import { selectHomeSoccer } from "@/lib/soccer-match";
+import { weekOfSoccer } from "@/lib/soccer";
 import { listOf, vsee, type LiveRow, type TitleCard } from "@/lib/vsee";
 
 export default function HomePage() {
@@ -10,7 +14,9 @@ export default function HomePage() {
     <div>
       <p className="mb-3 text-lg text-[#d7c4a3]">Search a game, a channel, or a title.</p>
       <AskBar />
-      <Tonight />
+      <Suspense fallback={<p className="mt-7 text-base text-[#d7c4a3]">Loading soccer…</p>}>
+        <Tonight />
+      </Suspense>
       <LiveStrip />
       <NewStrip />
       <AwardStrip />
@@ -29,33 +35,39 @@ export default function HomePage() {
 }
 
 async function Tonight() {
+  await connection();
   let games: Awaited<ReturnType<typeof weekOfSoccer>> = [];
   try {
-    games = (await weekOfSoccer()).slice(0, 4);
+    games = await weekOfSoccer();
   } catch {
     games = [];
   }
-  if (games.length === 0) return null;
+  const home = selectHomeSoccer(games, new Date());
   return (
-    <section className="mt-7">
-      <div className="mb-2 flex items-baseline justify-between">
-        <h2 className="font-[family-name:var(--font-fraunces)] text-xl">Tonight’s football</h2>
-        <Link href="/football" className="text-xs text-[#f0b45a]">Week</Link>
+    <section className="mt-7" aria-labelledby="tonight-soccer">
+      <div className="mb-2 flex items-baseline justify-between gap-3">
+        <h2 id="tonight-soccer" className="font-[family-name:var(--font-fraunces)] text-xl">Tonight’s soccer</h2>
+        <Link href="/soccer" className="inline-flex min-h-11 items-center text-base text-[#f0b45a]">Schedule</Link>
       </div>
-      <div className="space-y-2">
-        {games.map((game) => (
-          <Link key={game.id} href="/football" className="flex items-center gap-3 rounded-2xl border border-[#2e2a24] bg-[#191714] px-3 py-2">
-            <div className="min-w-0 flex-1">
-              <p className="text-[10px] tracking-wide text-[#b4a898] uppercase">{game.league}</p>
-              <p className="truncate text-sm">{game.away.name} · {game.home.name}</p>
-              <p className="text-xs text-[#b4a898]">{kickoffLabel(game.start)}</p>
+      {home.kind === "tonight" ? (
+        <ul className="space-y-2">
+          {home.games.map((game) => (
+            <li key={game.id}>
+              <SoccerCard game={game} linked compact />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div>
+          <p className="text-base">No soccer on tonight</p>
+          {home.next ? (
+            <div className="mt-3">
+              <h3 className="mb-2 font-[family-name:var(--font-fraunces)] text-xl">Next match</h3>
+              <SoccerCard game={home.next} linked compact />
             </div>
-            <p className="font-[family-name:var(--font-fraunces)] text-3xl text-[#f0b45a]">
-              {game.channel ? game.channel.number : "—"}
-            </p>
-          </Link>
-        ))}
-      </div>
+          ) : null}
+        </div>
+      )}
     </section>
   );
 }

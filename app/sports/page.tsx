@@ -25,7 +25,7 @@ export default async function SportsPage() {
     <div>
       <h1 className="font-[family-name:var(--font-fraunces)] text-3xl">US sports</h1>
       <p className="mt-1 text-sm text-[#b4a898]">
-        These listings have channel numbers and no scores. Football from England and Europe is on the Football tab.
+        These listings have channel numbers and no scores. Soccer from England, Europe, and the Americas is on the Soccer tab.
       </p>
       {groups.map((group) => (
         <section key={group.league} className="mt-6">

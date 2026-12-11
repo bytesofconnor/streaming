@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 import { IMAGE_HOSTS } from "./lib/artwork/hosts";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [{ source: "/football", destination: "/soccer", permanent: true }];
+  },
   cacheComponents: true,
   images: {
     remotePatterns: IMAGE_HOSTS.map((hostname) => ({

@@ -74,8 +74,9 @@ export function PosterArt({
   return <Frame artwork={artwork || null} backdrop={backdrop || null} title={title} sizes={sizes} />;
 }
 
-export function Crest({ artwork, name }: { artwork?: Artwork | null; name: string }) {
+export function Crest({ artwork, name, fallback = "initials" }: { artwork?: Artwork | null; name: string; fallback?: "initials" | "blank" }) {
   if (!artwork) {
+    if (fallback === "blank") return <span className="inline-block h-8 w-8 shrink-0 rounded-full bg-[#2e2a24]" aria-hidden="true" />;
     return <span className="grid h-8 w-8 place-items-center rounded-full bg-[#2e2a24] text-[9px] text-[#b4a898]">{name.slice(0, 3)}</span>;
   }
   const svg = svgUrl(artwork.url);

@@ -152,8 +152,8 @@ export async function resolveRequest(raw: string, api: Api): Promise<Resolution>
         ...base,
         headline: "Wolverhampton Wanderers",
         kicker: "Championship",
-        detail: "US league listings don't carry the Championship. Open Football and look for Wolves on Sky Sports or TNT Sports.",
-        alternatives: [{ label: "Football this week", href: "/football" }],
+        detail: "US league listings don't carry the Championship. Open Soccer for the fixtures that are on Heat Live.",
+        alternatives: [{ label: "Soccer this week", href: "/soccer" }],
       };
     }
     if (team && (text === team.keys[0] || /\b(game|match|play|vs|score)\b/.test(text) || text.split(" ").length <= 3)) {
