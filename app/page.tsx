@@ -3,17 +3,22 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { AskBar } from "@/components/AskBar";
 import { HomeAwards, type HomeAwardCard } from "@/components/HomeAwards";
-import { LiveNow } from "@/components/LiveGuide";
+import { LiveNow, TonightSports } from "@/components/LiveGuide";
+import { OrderedPicks } from "@/components/OrderedPicks";
 import { OscarContenders } from "@/components/OscarContenders";
+import { ScoreRefresh } from "@/components/ScoreRefresh";
 import { SoccerCard, SoccerSkeleton } from "@/components/SoccerCard";
-import { Timeline } from "@/components/Timeline";
+import { HistoryPreview } from "@/components/history/HistoryPreview";
 import { WatchCard } from "@/components/WatchCard";
 import { onBoxAwards } from "@/lib/awards/catalog";
 import { oscarContenderRailModel } from "@/lib/awards/oscar-contenders";
 import { getGraph, getReleases, ratingForImdb } from "@/lib/data/store";
 import { loadCuratedGuide } from "@/lib/live-feed";
+import { filmPreview, releasePreview } from "@/lib/films/preview";
+import { soccerOnNow, type LivePick } from "@/lib/live-guide";
 import { currentReleases, releasedLabel } from "@/lib/releases/select";
-import { weekOfSoccer, type SoccerHome } from "@/lib/soccer";
+import { weekOfSoccer, type SoccerGame, type SoccerHome } from "@/lib/soccer";
+import { namesMatch } from "@/lib/team-match";
 import { timelineModel } from "@/lib/timeline/model";
 
 export const maxDuration = 10;
@@ -23,10 +28,11 @@ export default function HomePage() {
     <div>
       <p className="mb-4 max-w-3xl text-lg text-[#d7c4a3] lg:text-xl">Search a game, a channel, or a title.</p>
       <AskBar />
-      <Suspense fallback={<SoccerSkeleton />}>
-        <Tonight />
-      </Suspense>
-      <LiveStrip />
+      <ScoreRefresh>
+        <Suspense fallback={<SoccerSkeleton />}>
+          <HomeSports />
+        </Suspense>
+      </ScoreRefresh>
       <Suspense fallback={<p className="mt-10 text-base text-[#f6f1e7]">Opening new releases…</p>}>
         <NewStrip />
       </Suspense>
@@ -48,55 +54,67 @@ export default function HomePage() {
   );
 }
 
-async function Tonight() {
-  let home: SoccerHome | null = null;
-  try {
-    home = (await weekOfSoccer()).home;
-  } catch {
-    home = null;
-  }
-  return (
-    <section className="mt-10 lg:mt-14" aria-labelledby="tonight-soccer">
-      <div className="mb-3 flex items-end justify-between gap-4">
-        <h2 id="tonight-soccer" className="section-title">Tonight’s soccer</h2>
-        <Link href="/soccer" className="inline-flex min-h-11 items-center text-base text-[#f0b45a] underline decoration-2 underline-offset-4 lg:text-lg">
-          Schedule
-        </Link>
-      </div>
-      {!home ? <p className="text-lg">Scores didn’t load.</p> : home.kind === "tonight" ? (
-        <ul className="grid gap-3 lg:grid-cols-2 lg:gap-4">
-          {home.games.map((game) => (
-            <li key={game.id}>
-              <SoccerCard game={game} linked compact />
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div>
-          <p className="text-lg text-[#d7c4a3]">No soccer on tonight</p>
-          {home.next ? (
-            <div className="mt-4">
-              <h3 className="section-title mb-3">Next match</h3>
-              <SoccerCard game={home.next} linked compact />
-            </div>
-          ) : null}
-        </div>
-      )}
-    </section>
-  );
+function sameFixture(game: SoccerGame, pick: LivePick) {
+  if (!pick.teams) return false;
+  const [left, right] = pick.teams;
+  return (namesMatch(game.home.name, left) && namesMatch(game.away.name, right))
+    || (namesMatch(game.home.name, right) && namesMatch(game.away.name, left));
 }
 
-async function LiveStrip() {
-  const { guide, error } = await loadCuratedGuide();
-  if (error) {
-    return (
-      <section className="mt-10 lg:mt-14" aria-labelledby="live-now">
-        <h2 id="live-now" className="section-title">Live now</h2>
-        <p className="mt-3 text-lg text-[#d7c4a3]">{error}</p>
+async function HomeSports() {
+  const [home, curated] = await Promise.all([
+    weekOfSoccer().then((week) => week.home).catch(() => null as SoccerHome | null),
+    loadCuratedGuide(),
+  ]);
+  const listed = home?.kind === "tonight" ? home.games : [];
+  const extra = soccerOnNow(curated.guide).filter((pick) => !/college|ncaa/i.test(`${pick.league || ""} ${pick.title}`) && !listed.some((game) => sameFixture(game, pick)));
+  return (
+    <>
+      <section className="mt-10 lg:mt-14" aria-labelledby="tonight-soccer">
+        <div className="mb-3 flex items-end justify-between gap-4">
+          <h2 id="tonight-soccer" className="section-title">Tonight’s soccer</h2>
+          <Link href="/soccer" className="inline-flex min-h-11 items-center text-base text-[#f0b45a] underline decoration-2 underline-offset-4 lg:text-lg">
+            Schedule
+          </Link>
+        </div>
+        {!home && extra.length === 0 ? <p className="text-lg">Scores didn’t load.</p> : listed.length > 0 || extra.length > 0 ? (
+          <ul className="grid gap-3 lg:grid-cols-2 lg:gap-4">
+            {listed.map((game) => (
+              <li key={game.id}>
+                <SoccerCard game={game} linked compact />
+              </li>
+            ))}
+            {extra.length > 0 ? (
+              <li className="lg:col-span-2">
+                <OrderedPicks picks={extra.map((pick) => ({ ...pick, artwork: null }))} now={curated.guide.now} />
+              </li>
+            ) : null}
+          </ul>
+        ) : (
+          <div>
+            <p className="text-lg text-[#d7c4a3]">No soccer on tonight</p>
+            {home?.kind === "none" && home.next ? (
+              <div className="mt-4">
+                <h3 className="section-title mb-3">Next match</h3>
+                <SoccerCard game={home.next} linked compact />
+              </div>
+            ) : null}
+          </div>
+        )}
       </section>
-    );
-  }
-  return <LiveNow guide={guide} />;
+      {curated.error ? (
+        <section className="mt-10 lg:mt-14" aria-labelledby="live-now">
+          <h2 id="live-now" className="section-title">Live now</h2>
+          <p className="mt-3 text-lg text-[#d7c4a3]">{curated.error}</p>
+        </section>
+      ) : (
+        <>
+          <TonightSports guide={curated.guide} />
+          <LiveNow guide={curated.guide} />
+        </>
+      )}
+    </>
+  );
 }
 
 async function NewStrip() {
@@ -120,6 +138,7 @@ async function NewStrip() {
             lines={[releasedLabel(title.releaseDate, title.precision) || ""].filter(Boolean)}
             rating={ratingForImdb(title.imdbId)}
             quality={title.quality}
+            preview={releasePreview(title)}
           />
         ))}
       </div>
@@ -142,6 +161,9 @@ function AwardStrip() {
     href: card.href,
     quality: card.quality,
     rating: card.rating,
+    prizeLabel: card.prizeLabel,
+    ceremonyLabel: card.ceremonyLabel,
+    preview: filmPreview(card.filmId, { quality: card.quality }),
   }));
   if (cards.length === 0) return null;
   const rail = oscarContenderRailModel();
@@ -161,14 +183,14 @@ function HistoryStrip() {
   }
   const timeline = timelineModel();
   return (
-    <section className="mt-10 lg:mt-14">
-      <div className="mb-1 flex items-end justify-between gap-4">
-        <h2 className="section-title">Browse history</h2>
-        <Link href="/history" className="inline-flex min-h-11 items-center text-base text-[#f0b45a] underline decoration-2 underline-offset-4 lg:text-lg">
+    <section className="mt-10 min-w-0 max-w-full lg:mt-12" aria-labelledby="browse-history">
+      <div className="mb-2 flex min-w-0 items-end justify-between gap-3">
+        <h2 id="browse-history" className="section-title min-w-0">Browse history</h2>
+        <Link href="/history" className="inline-flex min-h-11 shrink-0 items-center text-base text-[#f0b45a] underline decoration-2 underline-offset-4 lg:text-lg">
           Full timeline
         </Link>
       </div>
-      <Timeline eras={timeline.eras} todayYear={timeline.todayYear} variant="preview" />
+      <HistoryPreview eras={timeline.eras} todayYear={timeline.todayYear} />
     </section>
   );
 }

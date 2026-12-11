@@ -1,6 +1,6 @@
 # Country labels
 
-`sourced.json` is every on-vSeeBox title. `madeIn` is the production country. `setIn` is the narrative location, rolled up to one modern country. `filmedIn` is Wikidata P915 and is not counted as either.
+`sourced.json` is every on-vSeeBox title. `madeIn` is the production country. `setIn` is the narrative location, rolled up to one modern country. `historicalMadeIn` is a production state that has several successors, or none, such as the Soviet Union. It is listed as “Soviet Union (historical)” and is not copied onto a modern country. `filmedIn` is Wikidata P915 and is not counted as either.
 
 Rebuild the sourced file from the repo root:
 

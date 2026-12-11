@@ -25,6 +25,8 @@ export type SourcedTitle = {
   madeIn: CountryTag[];
   setIn: CountryTag[];
   filmedIn: CountryTag[];
+  /** Production country that is not rolled onto one modern state. */
+  historicalMadeIn?: { qid: string; name: string; source: string }[];
 };
 
 export type AiLabel = {

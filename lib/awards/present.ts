@@ -313,6 +313,27 @@ export function categoryLine(categories: AwardCategory[]): string {
     .join(" · ");
 }
 
+function countLabel(count: number, word: string): string {
+  return `${count} ${count === 1 ? word : `${word}s`}`;
+}
+
+/** One scannable line. The category names stay in the preview. */
+export function prizeLine(bodyName: string, categories: AwardCategory[]): string {
+  const wins = categories.filter((item) => item.result === "winner").length;
+  const nominations = categories.filter((item) => item.result === "nominee").length;
+  if (wins && nominations) return `${bodyName} · ${countLabel(wins, "win")} · ${countLabel(nominations, "nomination")}`;
+  if (wins) return `${bodyName} · ${countLabel(wins, "win")}`;
+  if (nominations) return `${bodyName} · ${countLabel(nominations, "nomination")}`;
+  return bodyName;
+}
+
+/** Film year and ceremony on one line, for example "2025 · 98th Oscars". */
+export function ceremonyStamp(filmYear: number | null, bodyName: string, year: number, sources: string[]): string {
+  const ordinal = sources.map((source) => ordinalFromSource(source)).find((item) => item);
+  const ceremony = ordinal ? `${ordinal} ${bodyName}` : `${bodyName} ${year}`;
+  return filmYear ? `${filmYear} · ${ceremony}` : ceremony;
+}
+
 /** Wins and nominations across every body. A named prize stands alone; other Oscars say Oscar. */
 export function awardSummary(entries: PresentEntry[]): string {
   const kept = entries.filter((entry) => entry.result === "winner" || entry.result === "nominee");

@@ -16,7 +16,16 @@ export default defineConfig({
     timeout: 120_000,
   },
   projects: [
-    { name: "mobile", use: { viewport: { width: 390, height: 844 } } },
+    {
+      name: "mobile",
+      use: {
+        viewport: { width: 390, height: 844 },
+        // Chromium reports hover even at a phone width. These settings make (hover: hover) false, matching a touch device.
+        launchOptions: {
+          args: ["--blink-settings=primaryHoverType=0,availableHoverTypes=1,primaryPointerType=2,availablePointerTypes=4"],
+        },
+      },
+    },
     { name: "desktop", use: { viewport: { width: 1920, height: 1080 } } },
   ],
 });

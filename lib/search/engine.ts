@@ -18,6 +18,7 @@ export type SearchHit = {
   watch: string;
   href: string;
   live: boolean;
+  channel?: { number: number; name: string };
 };
 
 export type SearchGroup = { id: SearchGroupId; label: string; hits: SearchHit[] };
@@ -675,6 +676,7 @@ async function liveHits(parsed: Parsed, sources: SearchSources): Promise<SearchH
         watch: `Heat Live ${channel.number}`,
         href: "/live",
         live: Boolean(channel.onNow),
+        channel: { number: channel.number, name: channel.name },
       });
     }
   }
@@ -692,6 +694,7 @@ async function liveHits(parsed: Parsed, sources: SearchSources): Promise<SearchH
         watch: `Heat Live ${channel.number}`,
         href: "/live",
         live: Boolean(channel.onNow),
+        channel: { number: channel.number, name: channel.name },
       });
     }
   }
@@ -712,6 +715,7 @@ async function liveHits(parsed: Parsed, sources: SearchSources): Promise<SearchH
         watch: channel ? `Heat Live ${channel.number}` : "No Heat Live channel was listed",
         href: "/sports",
         live,
+        channel: channel ? { number: channel.number, name: channel.name } : undefined,
       });
     } else {
       hits.push({
@@ -747,6 +751,7 @@ async function liveHits(parsed: Parsed, sources: SearchSources): Promise<SearchH
         watch: game.channel ? `Heat Live ${game.channel.number}` : (game.note || "No Heat Live channel was listed for this match"),
         href: "/soccer",
         live,
+        channel: game.channel ? { number: game.channel.number, name: game.channel.name } : undefined,
       });
     } else {
       hits.push({

@@ -15,8 +15,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
       <header className="sticky top-0 z-30 border-b border-[#8a7d6c] bg-[#0e0d0b]">
-        <div className="mx-auto flex w-full max-w-[1720px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-12 xl:px-16">
-          <Link href="/" className="inline-flex min-h-12 items-center font-[family-name:var(--font-fraunces)] text-2xl tracking-wide lg:text-4xl">
+        <div className="mx-auto flex w-full min-w-0 max-w-[1720px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-12 xl:px-16">
+          <Link href="/" className="inline-flex min-h-12 shrink-0 items-center font-[family-name:var(--font-fraunces)] text-2xl tracking-wide lg:text-3xl xl:text-4xl">
             Stream City
           </Link>
           <Suspense fallback={<NavLinks place="header" pathname="" />}>
@@ -32,8 +32,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </nav>
         </div>
       </header>
-      <div className="mx-auto w-full max-w-[1720px] px-4 py-5 sm:px-6 lg:px-12 lg:py-8 xl:px-16">
-        <main id="content" className="pb-28 lg:pb-12">
+      <div className="mx-auto w-full min-w-0 max-w-[1720px] overflow-x-clip px-4 py-5 sm:px-6 lg:px-12 lg:py-8 xl:px-16">
+        <main id="content" className="min-w-0 pb-28 lg:pb-12">
           {children}
         </main>
       </div>

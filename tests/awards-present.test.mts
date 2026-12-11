@@ -5,12 +5,14 @@ import {
   awardSections,
   awardSummary,
   ceremonyHeading,
+  ceremonyStamp,
   collapseCards,
   festivalRails,
   filterCards,
   mixPreview,
   oneCardPerFilm,
   ordinalFromSource,
+  prizeLine,
   type PresentEntry,
   type PresentFilm,
 } from "../lib/awards/present.ts";
@@ -146,4 +148,18 @@ test("CODA's Oscar wins collapse, and CODA still appears under every body that a
   const summary = awardSummary(entries.filter((entry) => entry.filmId === coda.id));
   assert.match(summary, /Oscar Best Picture 2022/);
   assert.match(summary, /BAFTA/);
+});
+
+test("a card line counts prizes and puts the ceremony beside the film year", () => {
+  const categories = [
+    { category: "Best Picture", result: "nominee" as const },
+    { category: "Best Director", result: "nominee" as const },
+    { category: "Best Actress", result: "nominee" as const },
+  ];
+  assert.equal(prizeLine("Oscars", categories), "Oscars · 3 nominations");
+  assert.equal(prizeLine("Oscars", [{ category: "Best Picture", result: "winner" }, { category: "Best Director", result: "winner" }]), "Oscars · 2 wins");
+  assert.equal(
+    ceremonyStamp(2025, "Oscars", 2026, ["https://en.wikipedia.org/wiki/98th_Academy_Awards"]),
+    "2025 · 98th Oscars",
+  );
 });

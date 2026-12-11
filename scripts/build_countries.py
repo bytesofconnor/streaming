@@ -247,6 +247,21 @@ def country_of(qid: str, entities: dict[str, dict], depth: int = 0, seen: set | 
     return None
 
 
+def historical_tag(qid: str, entities: dict, source: str) -> dict | None:
+    """A historical state we refuse to copy onto one modern country."""
+    if country_of(qid, entities):
+        return None
+    ent = entities.get(qid)
+    if not ent or ent.get("missing"):
+        return None
+    if not (bm.p31(ent) & bm.HISTORICAL) or bm.is_modern_country(ent):
+        return None
+    name = bm.label_of(ent)
+    if not name:
+        return None
+    return {"qid": qid, "name": name, "source": source}
+
+
 def value_of(place_qid: str, entities: dict, source: str) -> dict | None:
     found = country_of(place_qid, entities)
     if not found:
@@ -263,6 +278,18 @@ def value_of(place_qid: str, entities: dict, source: str) -> dict | None:
         "rollup": found.get("via"),
     }
     return tag
+
+
+def dedupe_historical(tags: list[dict]) -> list[dict]:
+    kept = []
+    seen = set()
+    for tag in tags:
+        if not tag or tag["qid"] in seen:
+            continue
+        seen.add(tag["qid"])
+        kept.append(tag)
+    kept.sort(key=lambda tag: tag["name"])
+    return kept
 
 
 def dedupe(tags: list[dict]) -> list[dict]:
@@ -733,10 +760,13 @@ def main():
     made_gap_wiki = []
     for row in records:
         ent = entities.get(row["wikidataId"] or "") if row["wikidataId"] else None
-        made, setting, filmed = [], [], []
+        made, setting, filmed, historical = [], [], [], []
         if ent and not ent.get("missing"):
             for place in ids_of(ent, "P495"):
-                made.append(value_of(place, entities, "wikidata:P495"))
+                tag = value_of(place, entities, "wikidata:P495")
+                made.append(tag)
+                if not tag:
+                    historical.append(historical_tag(place, entities, "wikidata:P495"))
             for place in ids_of(ent, "P840"):
                 setting.append(value_of(place, entities, "wikidata:P840"))
             for place in ids_of(ent, "P915"):
@@ -751,6 +781,7 @@ def main():
             "madeIn": dedupe([tag for tag in made if tag]),
             "setIn": dedupe([tag for tag in setting if tag]),
             "filmedIn": dedupe([tag for tag in filmed if tag]),
+            "historicalMadeIn": dedupe_historical([tag for tag in historical if tag]),
         }
         sourced_rows.append(item)
         if not item["madeIn"] or not item["setIn"]:
@@ -882,6 +913,10 @@ def main():
         },
         "filmedIn": stat(sourced_rows, "filmedIn"),
         "either": sum(1 for row in sourced_rows if row["madeIn"] or row["setIn"]),
+        "historicalMadeIn": {
+            "titles": sum(1 for row in sourced_rows if row["historicalMadeIn"]),
+            "states": sorted({tag["name"] for row in sourced_rows for tag in row["historicalMadeIn"]}),
+        },
     }
     sourced_rows.sort(key=lambda row: row["id"])
     doc = {
@@ -892,7 +927,7 @@ def main():
             "madeIn is Wikidata P495, then the English Wikipedia infobox country parameter, then the vSeeBox countries field.",
             "setIn is Wikidata P840 rolled to a country through P17, a P131 walk, or one P1366 successor.",
             "filmedIn is Wikidata P915. It is not made-in and it is not set-in.",
-            "A historical state with more than one successor is not copied onto those countries.",
+            "A historical state with more than one successor, or none, is kept as historicalMadeIn and is not copied onto a modern country.",
             "Language, cast nationality, and the title string are not used.",
             "The vSeeBox payload field is countries. There is no region field. SU, YU, and XI are not stored.",
         ],

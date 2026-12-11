@@ -6,8 +6,7 @@ import { QualityBadge } from "@/components/QualityBadge";
 import { RatingBadges } from "@/components/RatingBadges";
 import { DirectorFilter } from "@/components/people/DirectorFilter";
 import { posterSource } from "@/lib/artwork/display";
-import { onVseeMatch } from "@/lib/awards/present";
-import { filmMatch, filmsByEra, getGraph, ratingForImdb, storedArtwork } from "@/lib/data/store";
+import { filmMatch, getGraph, onBoxTitlesForEra, ratingForImdb, storedArtwork } from "@/lib/data/store";
 import { ratingSortValue } from "@/lib/ratings/format";
 import { directorBySlug, directorChoices } from "@/lib/people/directory";
 import { verifiedById } from "@/lib/title/catalog";
@@ -38,7 +37,7 @@ async function EraBody({
   const graph = getGraph();
   const era = graph.eras.find((item) => item.id === eraId);
   if (!era) return <p className="text-lg">That era isn’t in the timeline.</p>;
-  let films = filmsByEra(eraId).filter((film) => onVseeMatch(filmMatch(film.id)));
+  let films = onBoxTitlesForEra(eraId);
   if (query.place) {
     const ids = new Set(graph.geoTags.filter((tag) => tag.placeId === query.place || tag.placeId.endsWith(query.place || "")).map((tag) => tag.titleId));
     films = films.filter((film) => ids.has(film.id));

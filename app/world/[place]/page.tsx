@@ -37,6 +37,7 @@ function toWorld(title: MergedTitle, iso: string): WorldTitle {
     madeIn: title.madeIn.some((tag) => tag.iso2 === iso) ? [iso] : [],
     setIn: title.setIn.some((tag) => tag.iso2 === iso) ? [iso] : [],
     filmedIn: title.filmedIn.some((tag) => tag.iso2 === iso) ? [iso] : [],
+    historicalMade: [],
     madeFromText: title.madeFromText,
     setFromText: title.setFromText,
   };

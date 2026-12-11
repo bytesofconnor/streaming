@@ -25,6 +25,7 @@ function toWorld(title: MergedTitle): WorldTitle {
     madeIn: title.madeIn.map((tag) => tag.iso2),
     setIn: title.setIn.map((tag) => tag.iso2),
     filmedIn: title.filmedIn.map((tag) => tag.iso2),
+    historicalMade: (title.historicalMadeIn || []).map((tag) => `hist:${tag.qid}`),
     madeFromText: title.madeFromText,
     setFromText: title.setFromText,
   };
@@ -38,6 +39,7 @@ export default function WorldPage() {
   const countries = new Map<string, string>();
   for (const title of merged) {
     for (const tag of [...title.madeIn, ...title.setIn, ...title.filmedIn]) countries.set(tag.iso2, tag.name);
+    for (const tag of title.historicalMadeIn || []) countries.set(`hist:${tag.qid}`, `${tag.name} (historical)`);
   }
   const topo = world as unknown as Topology<{ countries: GeometryCollection<{ name: string }> }>;
   const geo = feature(topo, topo.objects.countries) as unknown as FeatureCollection<Geometry>;

@@ -3,6 +3,7 @@ import { curateLive, type LiveGuide } from "@/lib/live-guide";
 
 const WORTH = [
   ["sports", 200],
+  ["local", 200],
   ["movies", 80],
   ["news", 40],
   ["entertainment", 40],

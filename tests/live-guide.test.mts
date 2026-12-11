@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { curateLive, formatWindow, homeHighlights, parseGame, progressPercent } from "../lib/live-guide.ts";
+import { curateLive, formatWindow, homeHighlights, listingRole, minutesLeft, orderByCoverage, parseGame, progressPercent } from "../lib/live-guide.ts";
+import type { ScoreEvent } from "../lib/scores-model.ts";
 import type { LiveRow } from "../lib/vsee.ts";
 
 function row(partial: {
@@ -92,4 +93,64 @@ test("times and progress use the guide clock", () => {
   assert.equal(formatWindow("2026-12-11T00:00:00Z", "2026-12-11T02:00:00Z"), "6 PM–8 PM CT");
   assert.equal(progressPercent("2026-12-11T00:00:00Z", "2026-12-11T02:00:00Z", "2026-12-11T01:00:00Z"), 50);
   assert.equal(progressPercent("2026-12-11T00:00:00Z", "2026-12-11T02:00:00Z", "2026-12-11T03:00:00Z"), null);
+  assert.equal(minutesLeft("2026-12-11T00:00:00Z", "2026-12-11T02:00:00Z", "2026-12-11T01:25:00Z"), 35);
+  assert.equal(minutesLeft("2026-12-11T00:00:00Z", "2026-12-11T02:00:00Z", "2026-12-11T03:00:00Z"), null);
+});
+
+test("the same game on several channels is one card, US English first", () => {
+  const guide = curateLive(
+    [
+      row({ number: 1407, name: "Sky Sports Main Events", slug: "sky", category: "UK", now: "NFL Football - Minnesota Vikings at New England Patriots" }),
+      row({ number: 895, name: "TSN 1", slug: "tsn", category: "Sports", now: "NFL Football - Minnesota Vikings at New England Patriots" }),
+      row({ number: 447, name: "ABC 5 Boston WCVB", slug: "wcvb", category: "Local", now: "NFL Football - Minnesota Vikings at New England Patriots" }),
+      row({ number: 822, name: "NBA TV", slug: "nba", category: "Sports", now: "NBA Basketball - New Orleans Pelicans at Brooklyn Nets" }),
+    ],
+    "2026-12-11T01:00:00Z",
+  );
+  const picks = [...guide.heroes, ...guide.games];
+  const vikings = picks.filter((pick) => pick.teams?.some((team) => /vikings/i.test(team)));
+  assert.equal(vikings.length, 1);
+  assert.equal(vikings[0]?.channel.number, 447);
+  assert.equal(vikings[0]?.alsoOn.some((channel) => channel.number === 1407), true);
+  const nfl = picks.findIndex((pick) => /vikings/i.test(pick.title));
+  const nba = picks.findIndex((pick) => /pelicans/i.test(pick.title));
+  assert.ok(nba !== -1 && nfl !== -1 && nba < nfl);
+});
+
+test("a sports listing with no live ESPN event is a replay and ranks below a real game", () => {
+  const channel = { number: 859, name: "Fox Soccer Plus", slug: "fox-soccer" };
+  const replay = {
+    kind: "game" as const,
+    title: "FIFA World Cup 2026 - Brazil vs Morocco",
+    league: "FIFA World Cup 2026",
+    teams: ["Brazil", "Morocco"] as [string, string],
+    phase: "now" as const,
+    channel,
+  };
+  const classic = {
+    ...replay,
+    title: "Cubs Classics - 1998: Houston Astros at Chicago Cubs",
+    league: "MLB",
+    teams: ["Houston Astros", "Chicago Cubs"] as [string, string],
+    channel: { number: 871, name: "Marquee", slug: "marquee" },
+  };
+  const live: ScoreEvent = {
+    id: "nfl",
+    sport: "nfl",
+    label: "Vikings at Patriots",
+    state: "in",
+    start: "2026-12-11T01:15Z",
+    clock: "4th · 5:03",
+    away: { name: "Minnesota Vikings", shortName: "Vikings", abbreviation: "MIN", score: "10" },
+    home: { name: "New England Patriots", shortName: "Patriots", abbreviation: "NE", score: "9" },
+  };
+  assert.equal(listingRole(replay, null), "pending");
+  assert.equal(listingRole(replay, [live]), "replay");
+  assert.equal(listingRole({ kind: "news", title: "2026 FIFA U-17 World Cup", league: "Event", teams: null, phase: "now", channel: { name: "Fox Sports 2" } }, [live]), "replay");
+  assert.equal(listingRole(classic, [live]), "classic");
+  assert.equal(listingRole({ ...replay, title: "NFL Football - Minnesota Vikings at New England Patriots", league: "NFL", teams: ["Minnesota Vikings", "New England Patriots"] }, [live]), "live");
+  const movie = { kind: "movie" as const, title: "Creed", league: null, teams: null, phase: "now" as const, channel: { name: "HBO" } };
+  const ordered = orderByCoverage([replay, movie, { ...replay, title: "NFL Football - Minnesota Vikings at New England Patriots", league: "NFL", teams: ["Minnesota Vikings", "New England Patriots"] as [string, string] }], [live]);
+  assert.match(ordered[0]?.title || "", /Vikings/);
+  assert.equal(ordered.at(-1)?.title, replay.title);
 });

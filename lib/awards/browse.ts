@@ -18,6 +18,8 @@ export type BrowseCard = {
   bodyName: string;
   bodyRegion: string;
   heading: string;
+  prizeLabel: string;
+  ceremonyLabel: string;
   categories: AwardCategory[];
   posterUrl: string | null;
   href: string;

@@ -19,6 +19,7 @@ export type WorldTitle = {
   madeIn: string[];
   setIn: string[];
   filmedIn: string[];
+  historicalMade?: string[];
   madeFromText: boolean;
   setFromText: boolean;
 };
@@ -47,6 +48,12 @@ function isosFor(title: WorldTitle, mode: WorldMode): string[] {
   if (mode === "made") return title.madeIn;
   if (mode === "set") return title.setIn;
   return [...new Set([...title.madeIn, ...title.setIn])];
+}
+
+function listIds(title: WorldTitle, mode: WorldMode): string[] {
+  const modern = isosFor(title, mode);
+  if (mode === "set") return modern;
+  return [...modern, ...(title.historicalMade || [])];
 }
 
 export function CountryTitleList({ titles }: { titles: WorldTitle[] }) {
@@ -97,8 +104,18 @@ export function WorldBrowser({ geo, titles, countries, total }: Props) {
     return map;
   }, [titles, mode]);
 
-  const ranked = [...counts.entries()].sort((a, b) => b[1] - a[1] || (names.get(a[0]) || a[0]).localeCompare(names.get(b[0]) || b[0]));
-  const tagged = titles.filter((title) => isosFor(title, mode).length).length;
+  const listCounts = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const title of titles) {
+      for (const iso of listIds(title, mode)) map.set(iso, (map.get(iso) || 0) + 1);
+    }
+    return map;
+  }, [titles, mode]);
+
+  const ranked = [...listCounts.entries()].sort((a, b) => b[1] - a[1] || (names.get(a[0]) || a[0]).localeCompare(names.get(b[0]) || b[0]));
+  const modernRanked = ranked.filter(([iso]) => !iso.startsWith("hist:")).slice(0, 12);
+  const historicalRanked = ranked.filter(([iso]) => iso.startsWith("hist:"));
+  const tagged = titles.filter((title) => listIds(title, mode).length).length;
   const coverage = mode === "made"
     ? `${tagged} of ${total} titles tagged with a country of origin`
     : mode === "set"
@@ -108,10 +125,10 @@ export function WorldBrowser({ geo, titles, countries, total }: Props) {
   const selectedName = selected ? names.get(selected) || selected : "";
   const selectedTitles = selected
     ? titles
-      .filter((title) => isosFor(title, mode).includes(selected))
+      .filter((title) => listIds(title, mode).includes(selected))
       .map((title) => ({
         ...title,
-        madeIn: title.madeIn.includes(selected) ? [selected] : [],
+        madeIn: title.madeIn.includes(selected) || (title.historicalMade || []).includes(selected) ? [selected] : [],
         setIn: title.setIn.includes(selected) ? [selected] : [],
         filmedIn: title.filmedIn.includes(selected) ? [selected] : [],
       }))
@@ -138,7 +155,10 @@ export function WorldBrowser({ geo, titles, countries, total }: Props) {
             type="button"
             aria-pressed={mode === item.id}
             className="chip"
-            onClick={() => setMode(item.id)}
+            onClick={() => {
+              setMode(item.id);
+              if (item.id === "set") setSelected((current) => (current?.startsWith("hist:") ? null : current));
+            }}
           >
             {item.label}
           </button>
@@ -159,7 +179,7 @@ export function WorldBrowser({ geo, titles, countries, total }: Props) {
         <div>
           <h2 className="section-title">Most titles</h2>
           <ul className="mt-3 divide-y divide-[#3a342c]">
-            {ranked.slice(0, 12).map(([iso, count]) => (
+            {[...modernRanked, ...historicalRanked].map(([iso, count]) => (
               <li key={iso}>
                 <button
                   type="button"

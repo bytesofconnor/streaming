@@ -2,8 +2,9 @@ export function QualityBadge({ quality }: { quality?: string | null }) {
   const label = quality?.trim();
   if (!label) return null;
   return (
-    <span className="inline-flex min-h-11 items-center rounded-full bg-[#f6f1e7] px-3 text-base font-semibold text-[#1a140c]">
-      Quality {label}
+    <span className="inline-flex w-fit items-center self-start rounded-full border border-[#8a7d6c] px-2 py-0.5 text-base leading-snug text-[#d7c4a3]">
+      <span className="sr-only">Quality: </span>
+      {label}
     </span>
   );
 }

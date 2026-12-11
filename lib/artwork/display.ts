@@ -1,5 +1,5 @@
 import type { Artwork } from "@/lib/data/types";
-import { rasterUrl, svgUrl } from "./urls";
+import { rasterUrl, svgUrl } from "./urls.ts";
 
 export type PosterSource = {
   src: string;

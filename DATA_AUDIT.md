@@ -160,6 +160,18 @@ Ten tags drawn with seed 20261211 from the tags that survived this pass were che
 | Home on the Range | 2004 | Wild West | Wikidata P921 is the American frontier (Q190267) |
 | The Other Boleyn Girl | 2008 | Renaissance and Tudor | Wikidata P674 includes Henry VIII (Q38370) |
 
+## Film synopses
+
+Card previews copy the English Wikipedia REST page summary. The join is the Wikidata `enwiki` sitelink. The extract is stored as returned, with `source` set to `wikipedia-rest-summary`. Films with no sitelink or no extract have no synopsis on the card.
+
+| | Count |
+| --- | ---: |
+| Requested (on-box award films and new releases with a Wikidata id) | 1,239 |
+| English Wikipedia sitelink | 1,077 |
+| Extract cached | 1,077 |
+
+Captured 2026-12-11. Refresh with `npm run refresh:synopses`.
+
 ## Wikidata and festival pass
 
 These are the counts after filling thin eras from Wikidata, dropping the pirate-genre mapping, and adding festival winners that an official page or a press report named. The sections further down are the earlier snapshot.
@@ -612,6 +624,6 @@ The denominator is every on-vSeeBox title in `data/catalog/matches.json`: 3,444 
 | Countries with either | 95 | 126 | 126 |
 | Titles with either | 1,494 | 3,436 | 3,436 |
 
-3,426 of 3,444 titles already had a Wikidata id (99.5%). The other 18 have no IMDb id on the match, so a P345 lookup did not run. A title-and-year search with a film or series type check matched none of them. Made-in uses P495, then the infobox `country` parameter (8 titles), then the vSeeBox `countries` field (31 titles). Set-in uses P840 only, rolled through P17, a P131 walk, or one non-deprecated P1366 successor. The Qing dynasty has three successors, so those films are not tagged Taiwan. The Soviet Union and Czechoslovakia have more than one successor, so Come and See, Solaris, The Cremator, and the other titles whose only country statement is that state stay untagged (14 made-in titles after the text pass). 1,361 titles have a filming location. It is not made-in and it is not set-in.
+3,426 of 3,444 titles already had a Wikidata id (99.5%). The other 18 have no IMDb id on the match, so a P345 lookup did not run. A title-and-year search with a film or series type check matched none of them. Made-in uses P495, then the infobox `country` parameter (8 titles), then the vSeeBox `countries` field (31 titles). Set-in uses P840 only, rolled through P17, a P131 walk, or one non-deprecated P1366 successor. The Qing dynasty has three successors, so those films are not tagged Taiwan. The Soviet Union has many successors and Czechoslovakia has none, so neither is copied onto a modern country. Those titles, and the same kind of production state (Yugoslavia, the German Reich, East Germany), are listed as the state itself, for example “Soviet Union (historical)”. The made-in line on `/world` counts them, so it reads 3,444 of 3,444. The modern-country columns in the table above do not: Come and See stays out of Russia, and The Cremator stays out of the Czech Republic. 1,361 titles have a filming location. It is not made-in and it is not set-in.
 
 The text pass kept 63 labels and the quote check dropped none. A sample of 25, drawn with seed `20261211`, was read again against the snapshot. 25 were right, so precision is 25/25. Quotes that were read and not kept include: The Odyssey (filmed in Malta, Turkey, and England; the story is the Mediterranean), Five Weeks in a Balloon (set in Africa, filmed in California), 24: Redemption (a United States inauguration is the clock, not the setting), Sisu: Road to Revenge (the previous film’s Lapland setting, and Estonia as a filming location), Nimona (Eugene Lee Yang is a person), Tai Chi II (the Qing dynasty), Nate and Hayes (a United States release title; the story is the South Pacific), and The Creator (Los Angeles is a past detonation, not the stated setting).
