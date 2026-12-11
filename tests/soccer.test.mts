@@ -5,8 +5,12 @@ import {
   chicagoDateKey,
   compareKickoff,
   groupByDay,
+  guideAhead,
+  howToWatch,
+  isStableCarrier,
   kickoffLabel,
   leagueFilterCopy,
+  matchCarrierFeed,
   matchChannel,
   parseKickoff,
   parseLeagueFilter,
@@ -273,6 +277,68 @@ test("a women's listing does not fill a men's fixture", () => {
   );
 });
 
+test("a Paramount+ tag is listed without inventing a channel number", () => {
+  const lines = howToWatch(["Paramount+"], null, false);
+  assert.deepEqual(lines, ["Paramount+ (US broadcaster) · no Heat Live channel confirmed yet"]);
+  assert.equal(isStableCarrier("Paramount+ with Showtime (East)"), false);
+  assert.equal(isStableCarrier("Paramount Network East"), false);
+  assert.equal(isStableCarrier("Paramount+ 01"), true);
+  const showtime = matchCarrierFeed(
+    { home: "Cardiff City", away: "Southampton", kickoff: "2026-12-12T15:00:00Z", broadcasters: ["Paramount+"] },
+    [{
+      number: 2748,
+      name: "Paramount+ with Showtime (East)",
+      slug: "paramount-plus-with-showtime-east",
+      title: "Yellowjackets",
+      start: "2026-12-12T15:00:00Z",
+    }, {
+      number: 808,
+      name: "CBS Sports Network",
+      slug: "cbs-sports-network",
+      title: "College Football - Navy vs. Army",
+      start: "2026-12-12T15:00:00Z",
+    }],
+  );
+  assert.equal(showtime, null);
+  const feed = matchCarrierFeed(
+    { home: "Cardiff City", away: "Southampton", kickoff: "2026-12-12T15:00:00Z", broadcasters: ["Paramount+"] },
+    [{
+      number: 880,
+      name: "Paramount+ 01",
+      slug: "paramount-plus-01",
+      title: "EFL Championship",
+      start: "2026-12-12T14:55:00Z",
+    }],
+  );
+  assert.equal(feed?.number, 880);
+  assert.equal(feed?.name, "Paramount+ 01");
+  assert.match(feed?.evidence || "", /EFL Championship/);
+  assert.match(feed?.evidence || "", /5 minutes from kickoff/);
+  const confirmed = howToWatch(["Paramount+"], { number: 880, name: "Paramount+ 01" }, false);
+  assert.deepEqual(confirmed, ["Paramount+ (US broadcaster) · Heat Live 880 Paramount+ 01"]);
+});
+
+test("Southampton is listed and pinned when no guide and no broadcaster exist", () => {
+  const saints = match({
+    id: "saints",
+    start: "2026-12-12T15:00:00Z",
+    pinned: true,
+    leagueId: "eng.2",
+    league: "Championship",
+    watch: howToWatch([], null, true),
+  });
+  assert.deepEqual(saints.watch, ["No US broadcaster listed yet"]);
+  const groups = groupByDay([
+    saints,
+    match({ id: "hidden", start: "2026-12-12T12:30:00Z", leagueId: "eng.2", league: "Championship" }),
+  ]);
+  assert.deepEqual(groups[0].games.map((game) => game.id), ["saints"]);
+  const home = selectHomeSoccer([saints], new Date("2026-12-12T15:30:00Z"));
+  assert.equal(home.kind, "tonight");
+  if (home.kind === "tonight") assert.deepEqual(home.games.map((game) => game.id), ["saints"]);
+  assert.equal(guideAhead(new Date("2026-12-11T01:00:00Z"), "2026-12-12T15:00:00Z"), 2190);
+});
+
 test("a league with fixtures and no verified channel says so", () => {
   assert.equal(parseLeagueFilter(undefined), "all");
   assert.equal(parseLeagueFilter("live"), "live");
@@ -283,6 +349,7 @@ test("a league with fixtures and no verified channel says so", () => {
     leagueName: "Championship",
     upcoming: 11,
     verified: 0,
+    listed: 0,
     live: 0,
     verifiedLive: 0,
     broadcasters: ["Paramount+"],
@@ -291,7 +358,11 @@ test("a league with fixtures and no verified channel says so", () => {
   assert.match(copy || "", /None are on a Heat Live channel yet/);
   assert.match(copy || "", /Paramount\+/);
   assert.equal(
-    leagueFilterCopy({ filter: "live", upcoming: 0, verified: 0, live: 0, verifiedLive: 0, broadcasters: [] }),
+    leagueFilterCopy({ filter: "live", upcoming: 0, verified: 0, listed: 0, live: 0, verifiedLive: 0, broadcasters: [] }),
     "Nothing is live right now.",
+  );
+  assert.equal(
+    leagueFilterCopy({ filter: "eng.2", leagueName: "Championship", upcoming: 11, verified: 0, listed: 6, live: 0, verifiedLive: 0, broadcasters: ["Paramount+"] }),
+    null,
   );
 });

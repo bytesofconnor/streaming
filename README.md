@@ -53,7 +53,7 @@ npm run build && npm run test:a11y
 
 The mic sits on the home screen. Under it: tonight’s soccer, what’s live, new arrivals, awards, history, and the world map. Movies, shows, and US sports are linked from home.
 
-Soccer scores and crests come from the public ESPN site API, because the vSeeBox sports feed only has NFL, NBA, NHL, MLB, college football, college basketball, and MLS, and those games have no scores. A Heat Live channel is shown only when that guide names both clubs at the kickoff. Peacock, Paramount+, and ESPN+ are streaming services, not Heat Live numbers. `/football` redirects to `/soccer`.
+Soccer scores and crests come from the public ESPN site API, because the vSeeBox sports feed only has NFL, NBA, NHL, MLB, college football, college basketball, and MLS, and those games have no scores. A Heat Live number is shown only when a guide listing supports it. Peacock, Paramount+, ESPN+, Apple TV, FOX, and TUDN are named from the ESPN broadcaster when no number is confirmed. Southampton is always listed. `/football` redirects to `/soccer`.
 
 ## Data
 

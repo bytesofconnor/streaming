@@ -75,6 +75,7 @@ export type ChannelPick = {
   name: string;
   slug: string;
   title: string;
+  evidence?: string;
 };
 
 export type ScheduledMatch = {
@@ -85,6 +86,7 @@ export type ScheduledMatch = {
   leagueId: string;
   league: string;
   channel: { number: number; name: string; slug: string } | null;
+  watch?: string[];
 };
 
 export function chicagoDateKey(instant: Date): string {
@@ -304,11 +306,173 @@ export function matchChannel(
   return { number: best.number, name: best.name, slug: best.slug, title: best.title };
 }
 
+const SERVICE_RULES: { id: string; label: string; test: RegExp }[] = [
+  { id: "paramount", label: "Paramount+", test: /paramount\s*\+|golazo/i },
+  { id: "cbssn", label: "CBS Sports Network", test: /\bcbssn\b|cbs sports network/i },
+  { id: "peacock", label: "Peacock", test: /peacock/i },
+  { id: "espnplus", label: "ESPN+", test: /espn\s*\+/i },
+  { id: "apple", label: "Apple TV", test: /apple tv|mls season pass/i },
+  { id: "fox", label: "FOX", test: /\bfs1\b|fox sports 1|fox soccer/i },
+  { id: "tudn", label: "TUDN", test: /\btudn\b/i },
+  { id: "vix", label: "ViX", test: /\bvix\b/i },
+  { id: "usa", label: "USA Network", test: /\busa net\b|\busa network\b/i },
+  { id: "nbc", label: "NBC", test: /\bnbc\b/i },
+  { id: "telemundo", label: "Telemundo", test: /\btele\b|telemundo/i },
+  { id: "espn", label: "ESPN", test: /\bespn\b/i },
+  { id: "bein", label: "beIN", test: /\bbein\b/i },
+];
+
+/** A channel whose name is that broadcaster's feed, not a movie network that shares the brand. */
+export function feedFamily(channelName: string): string | null {
+  const name = channelName.toLowerCase();
+  if (/paramount\s*\+/.test(name) && !/showtime|network|movies/.test(name)) return "paramount";
+  if (/golazo/.test(name)) return "paramount";
+  if (/cbs sports network/.test(name)) return "cbssn";
+  if (/peacock/.test(name)) return "peacock";
+  if (/espn\s*\+/.test(name)) return "espnplus";
+  if (/apple tv|mls season pass/.test(name)) return "apple";
+  if (/fox soccer plus/.test(name) || /fox sports 1/.test(name) || /\bfs1\b/.test(name)) return "fox";
+  if (/\btudn\b/.test(name)) return "tudn";
+  if (/vix/.test(name)) return "vix";
+  if (/\befl\b/.test(name)) return "efl";
+  if (/usa soccer/.test(name)) return "usa-soccer";
+  if (/\bppv\b/.test(name) || /live event/.test(name)) return "event";
+  return null;
+}
+
+/** Stable feeds worth a 72-hour guide pull. Numbered event and PPV slots are not. */
+export function isStableCarrier(channelName: string): boolean {
+  const family = feedFamily(channelName);
+  if (!family || family === "event") return false;
+  return true;
+}
+
+function familyMatchesBroadcaster(family: string, broadcasters: string[]): boolean {
+  const blob = broadcasters.join(" ");
+  if (family === "paramount" || family === "efl" || family === "usa-soccer") return /paramount\s*\+|golazo|cbssn|cbs sports/i.test(blob);
+  if (family === "cbssn") return /paramount\s*\+|golazo|cbssn|cbs sports/i.test(blob);
+  if (family === "peacock") return /peacock/i.test(blob);
+  if (family === "espnplus") return /espn\s*\+/i.test(blob);
+  if (family === "apple") return /apple tv|mls season pass/i.test(blob);
+  if (family === "fox") return /\bfs1\b|fox sports 1|fox soccer/i.test(blob);
+  if (family === "tudn") return /\btudn\b/i.test(blob);
+  if (family === "vix") return /\bvix\b/i.test(blob);
+  if (family === "event") return SERVICE_RULES.some((rule) => rule.test.test(blob));
+  return false;
+}
+
+function competitionTitle(title: string): boolean {
+  return /\b(efl|championship|golazo|soccer|futbol|fútbol)\b/i.test(title);
+}
+
+/**
+ * A broadcaster feed counts only on a channel named for that feed, inside a
+ * tight kickoff window, with a title that names a club or the competition.
+ * Movie networks and unrelated sports on the same brand do not count.
+ */
+export function matchCarrierFeed(
+  game: { home: string; away: string; kickoff: string; broadcasters: string[] },
+  listings: ChannelListing[],
+): ChannelPick | null {
+  const kickoff = parseKickoff(game.kickoff);
+  if (!kickoff) return null;
+  const kick = new Date(kickoff).getTime();
+  const hits: { listing: ChannelListing; delta: number; clubs: number }[] = [];
+  for (const listing of listings) {
+    const family = feedFamily(listing.name);
+    if (!family || !listing.title || !Number.isFinite(listing.number)) continue;
+    if (!familyMatchesBroadcaster(family, game.broadcasters)) continue;
+    if (isUnwanted(listing.title)) continue;
+    const startIso = parseKickoff(listing.start);
+    if (!startIso) continue;
+    const deltaMin = (new Date(startIso).getTime() - kick) / 60000;
+    if (deltaMin < -TIGHT_BEFORE_MIN || deltaMin > TIGHT_AFTER_MIN) continue;
+    const home = teamInTitle(game.home, listing.title);
+    const away = teamInTitle(game.away, listing.title);
+    const clubs = Number(home) + Number(away);
+    const named = family === "paramount" || family === "efl" || family === "usa-soccer" || family === "peacock" || family === "apple";
+    if (clubs === 0 && !(named && competitionTitle(listing.title))) continue;
+    if (clubs === 0 && (family === "cbssn" || family === "fox" || family === "tudn" || family === "vix" || family === "espnplus" || family === "event")) continue;
+    hits.push({ listing, delta: Math.abs(deltaMin), clubs });
+  }
+  if (hits.length === 0) return null;
+  hits.sort((a, b) => b.clubs - a.clubs || a.delta - b.delta || a.listing.number - b.listing.number);
+  const best = hits[0].listing;
+  const delta = Math.round(hits[0].delta);
+  return {
+    number: best.number,
+    name: best.name,
+    slug: best.slug,
+    title: best.title,
+    evidence: `Guide “${best.title}” on ${best.name} starts ${best.start}, ${delta} minutes from kickoff.`,
+  };
+}
+
+export function recognizeServices(broadcasters: string[]): { id: string; label: string }[] {
+  const found: { id: string; label: string }[] = [];
+  for (const rule of SERVICE_RULES) {
+    if (!rule.test.test(broadcasters.join(" "))) continue;
+    if (rule.id === "espn" && found.some((row) => row.id === "espnplus")) continue;
+    if (found.some((row) => row.id === rule.id)) continue;
+    found.push({ id: rule.id, label: rule.label });
+  }
+  return found;
+}
+
+function channelConfirms(serviceId: string, channelName: string): boolean {
+  const family = feedFamily(channelName);
+  if (serviceId === "paramount") return family === "paramount" || family === "efl" || family === "usa-soccer";
+  if (serviceId === "cbssn") return family === "cbssn";
+  if (serviceId === "telemundo") return /telemundo/i.test(channelName);
+  if (serviceId === "usa") return /usa network/i.test(channelName);
+  if (serviceId === "nbc") return /\bnbc\b/i.test(channelName) && !/cnbc/i.test(channelName);
+  if (serviceId === "espn") return /\bespn\b/i.test(channelName) && !/espn\s*\+/i.test(channelName);
+  return family === serviceId;
+}
+
+/** Readable watch lines. A number appears only when that channel was verified. */
+export function howToWatch(
+  broadcasters: string[],
+  channel: { number: number; name: string } | null,
+  pinned: boolean,
+): string[] {
+  const lines = recognizeServices(broadcasters).map((service) => {
+    if (channel && channelConfirms(service.id, channel.name)) {
+      return `${service.label} (US broadcaster) · Heat Live ${channel.number} ${channel.name}`;
+    }
+    return `${service.label} (US broadcaster) · no Heat Live channel confirmed yet`;
+  });
+  if (lines.length === 0 && pinned && !channel) lines.push("No US broadcaster listed yet");
+  return lines;
+}
+
+export function isListed(game: { channel: unknown; pinned: boolean; watch?: string[] | null }): boolean {
+  return Boolean(game.channel) || game.pinned || (game.watch?.length ?? 0) > 0;
+}
+
+export function searchToken(home: string, away: string): string | null {
+  const parts = [home, away].flatMap((name) => distinctiveParts(fold(name)));
+  parts.sort((a, b) => b.length - a.length);
+  return parts[0] || null;
+}
+
+/** Minutes after the current half hour where a 6-hour grid still covers the kickoff. */
+export function guideAhead(now: Date, kickoff: string): number | null {
+  const parsed = parseKickoff(kickoff);
+  if (!parsed) return null;
+  const half = Math.floor(now.getTime() / 1_800_000) * 1_800_000;
+  let minutes = Math.round((new Date(parsed).getTime() - half) / 60_000) - 90;
+  minutes = Math.round(minutes / 30) * 30;
+  if (minutes < 0) minutes = 0;
+  if (minutes > 5760) return null;
+  return minutes;
+}
+
 export function selectHomeSoccer<T extends ScheduledMatch>(games: T[], now: Date):
   | { kind: "tonight"; date: string; games: T[] }
   | { kind: "none"; date: string; next: T | null } {
   const today = chicagoDateKey(now);
-  const watchable = games.filter((game) => game.channel && game.state !== "post" && chicagoDateKeyFromIso(game.start));
+  const watchable = games.filter((game) => isListed(game) && game.state !== "post" && chicagoDateKeyFromIso(game.start));
   const tonight = watchable.filter((game) => chicagoDateKeyFromIso(game.start) === today).sort(compareKickoff);
   if (tonight.length > 0) return { kind: "tonight", date: today, games: tonight };
   const next = watchable
@@ -319,7 +483,7 @@ export function selectHomeSoccer<T extends ScheduledMatch>(games: T[], now: Date
 
 export function groupByDay<T extends ScheduledMatch>(games: T[]): { key: string; label: string; games: T[] }[] {
   const sorted = games
-    .filter((game) => game.channel && game.state !== "post" && chicagoDateKeyFromIso(game.start))
+    .filter((game) => isListed(game) && game.state !== "post" && chicagoDateKeyFromIso(game.start))
     .sort(compareKickoff);
   const groups: { key: string; label: string; games: T[] }[] = [];
   for (const game of sorted) {
@@ -352,17 +516,17 @@ export function leagueFilterCopy(options: {
   leagueName?: string;
   upcoming: number;
   verified: number;
+  listed: number;
   live: number;
   verifiedLive: number;
   broadcasters: string[];
 }): string | null {
   if (options.filter === "unknown") return "That league isn't in this guide.";
+  if (options.listed > 0) return null;
   if (options.filter === "live") {
-    if (options.verifiedLive > 0) return null;
     if (options.live > 0) return "Matches are live, but none are on a Heat Live channel yet.";
     return "Nothing is live right now.";
   }
-  if (options.verified > 0) return null;
   if (options.upcoming === 0) {
     return options.leagueName
       ? `No upcoming ${options.leagueName} matches this week.`
