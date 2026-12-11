@@ -4,6 +4,162 @@ Generated 2026-12-10 from the JSON in this repo and from live checks the same da
 
 There is no preview deploy yet.
 
+## Verified on vSeeBox only
+
+Generated 2026-12-11. A title is published only when it matches one vSeeBox catalog row by IMDb id, TMDB id, or the exact title and the same year, and that row has an https poster. Wikipedia disambiguators such as “(film)” and “(2004 film)” are removed. Items that are not a film, television series, or miniseries, including list and category pages, are dropped. An era, country, region, or award body with nothing left is omitted. The machine-readable copy is `data/audit/verified-pass.json`. “Before” is the previous unique-title count, including titles that had not been checked against vSeeBox. “After” is unique titles that passed this filter. A zero in After means the era is not on the site. The After column counts titles tagged directly to that era. A parent page also lists its sub-eras, so the World War II page shows 207 verified titles: 124 tagged to the war itself, plus Holocaust, Pacific, and the European theater, without counting a title twice.
+
+| | Before | After |
+| --- | ---: | ---: |
+| History titles | 4,194 | 2,527 |
+| Era tags | 3,004 | 2,700 |
+| Geo tags | 11,098 | 5,313 |
+| Award films | 746 | 407 |
+| Award entries | 1,849 | 1,306 |
+| Winner rows | 518 | 354 |
+| Catalog rows | 1,145 (671 on vSeeBox) | 2,907, every one on vSeeBox |
+
+| Era | Before | After |
+| --- | ---: | ---: |
+| Prehistoric | 28 | 20 |
+| Ancient World | 1 | 14 |
+| Ancient Egypt | 35 | 8 |
+| Ancient Greece | 60 | 27 |
+| Ancient Rome | 99 | 24 |
+| Biblical era | 1 | 5 |
+| Medieval Europe | 101 | 132 |
+| Vikings | 0 | 27 |
+| Feudal Japan and Samurai | 34 | 19 |
+| Imperial China | 1 | 19 |
+| The Crusades | 3 | 11 |
+| Renaissance and Tudor | 32 | 9 |
+| Age of Exploration and Pirates | 0 | 3 |
+| American Revolution | 5 | 24 |
+| Napoleonic | 100 | 28 |
+| Victorian and Industrial | 0 | 89 |
+| Wild West | 0 | 4 |
+| American Civil War | 101 | 75 |
+| 20th century | 576 | 506 |
+| World War I | 14 | 53 |
+| Roaring 20s and Depression | 190 | 149 |
+| World War II | 116 | 124 |
+| Holocaust | 63 | 42 |
+| WW2 Pacific | 100 | 86 |
+| WW2 European theater | 0 | 1 |
+| Korean War | 92 | 26 |
+| Cold War | 102 | 150 |
+| Civil Rights era | 29 | 21 |
+| Vietnam War | 100 | 103 |
+| Space Race | 3 | 13 |
+| The 70s and 80s | 176 | 97 |
+| Gulf War, Iraq, and Afghanistan | 79 | 59 |
+| 9/11 and the War on Terror | 103 | 28 |
+| Technology | 52 | 30 |
+| Early Silicon Valley | 0 | 0, not published |
+| Personal computer and the 90s internet | 0 | 0, not published |
+| Dot-com era | 1 | 0, not published |
+| Social media and smartphones | 100 | 73 |
+| AI era | 103 | 74 |
+| Future | 75 | 48 |
+| Near future | 17 | 15 |
+| Far future | 94 | 56 |
+| Space colonization | 2 | 1 |
+| Post-apocalyptic | 60 | 44 |
+| Distant or cosmic future | 3 | 2 |
+
+Early Silicon Valley stays empty: a title needs narrative location Silicon Valley and a narrative period contained in 1970–1989, and none of the matches had both. The personal-computer era stays empty for the same kind of reason inside 1975–1999. The one dot-com title is not on vSeeBox. Viking films, Samurai films, Biblical films, and Western (genre) films are not used on their own. Pirate films and sword-and-sandal films are setting categories. A Western still needs the American frontier or a setting in the 1860s, 1870s, 1880s, or 1890s. A wuxia film still needs a dynasty or period category.
+
+Ten new tags, drawn with seed 20261211, were checked again against the source. All ten still had the statement or the category:
+
+| Title | Year | Era | Source |
+| --- | ---: | --- | --- |
+| Young Sherlock Holmes | 1985 | Victorian and Industrial | Wikipedia category “Films set in the Victorian era” |
+| The Big Parade | 1925 | World War I | Wikidata P921 is World War I (Q361) |
+| Alexander | 2004 | Ancient World | Wikipedia category “Films set in ancient Persia” |
+| Northmen: A Viking Saga | 2014 | Vikings | Wikipedia category “Films set in the Viking Age” |
+| The Color Purple | 2023 | Roaring 20s and Depression | Wikipedia category “Films set in the 1920s” |
+| Mulan | 1998 | Imperial China | Wikipedia category “Films set in the Han dynasty” |
+| Victor Frankenstein | 2015 | Victorian and Industrial | Wikipedia category “Films set in the Victorian era” |
+| The Sword in the Stone | 1963 | Medieval Europe | Wikidata P2408 is the Middle Ages (Q12554) |
+| The Thing from Another World | 1951 | Cold War | Wikipedia category “Cold War films” |
+| Meteor | 1979 | Cold War | Wikipedia category “Cold War films” |
+
+## Thin-era recall
+
+Generated 2026-12-11. “Before” is the verified unique count already on this branch (the After column above). “After” is unique titles still on vSeeBox after widening the sources. A tag still needs a Wikidata statement or a Wikipedia category. Release year is not a setting. The tech eras stay unpublished because the search found no verified title.
+
+New sources: P144 for the Bible and its books; P921, P674, and P180 for biblical, historical, and dynastic figures; a narrative location only with a date qualifier or a period inside the era; Wikipedia categories for those figures, for dynasty and century-qualified dynasty settings, for Films about Jesus, and for sword-and-sandal films. Westerns count only together with Films set in the American frontier or a film set in the 1860s–1890s. Wuxia counts only together with a dynasty or Three Kingdoms category. Pirate films is an Age of Exploration source, along with the Golden Age of Piracy and the Age of Discovery.
+
+| Era | Before | After |
+| --- | ---: | ---: |
+| 20th century | 506 | 506 |
+| 9/11 and the War on Terror | 28 | 28 |
+| AI era | 74 | 74 |
+| Age of Exploration and Pirates | 3 | 90 |
+| American Civil War | 75 | 75 |
+| American Revolution | 24 | 24 |
+| Ancient Egypt | 8 | 20 |
+| Ancient Greece | 27 | 28 |
+| Ancient Rome | 24 | 36 |
+| Ancient World | 14 | 52 |
+| Biblical era | 5 | 121 |
+| Civil Rights era | 21 | 21 |
+| Cold War | 150 | 150 |
+| Distant or cosmic future | 2 | 2 |
+| Dot-com era | 0 | 0, not published |
+| Early Silicon Valley | 0 | 0, not published |
+| Far future | 56 | 56 |
+| Feudal Japan and Samurai | 19 | 19 |
+| Future | 48 | 48 |
+| Gulf War, Iraq, and Afghanistan | 59 | 59 |
+| Holocaust | 42 | 42 |
+| Imperial China | 19 | 73 |
+| Korean War | 26 | 26 |
+| Medieval Europe | 132 | 132 |
+| Napoleonic | 28 | 28 |
+| Near future | 15 | 15 |
+| Personal computer and the 90s internet | 0 | 0, not published |
+| Post-apocalyptic | 44 | 44 |
+| Prehistoric | 20 | 20 |
+| Renaissance and Tudor | 9 | 46 |
+| Roaring 20s and Depression | 149 | 149 |
+| Social media and smartphones | 73 | 73 |
+| Space Race | 13 | 13 |
+| Space colonization | 1 | 1 |
+| Technology | 30 | 30 |
+| The 70s and 80s | 97 | 97 |
+| The Crusades | 11 | 11 |
+| Victorian and Industrial | 89 | 89 |
+| Vietnam War | 103 | 103 |
+| Vikings | 27 | 27 |
+| WW2 European theater | 1 | 1 |
+| WW2 Pacific | 86 | 86 |
+| Wild West | 4 | 160 |
+| World War I | 53 | 53 |
+| World War II | 124 | 124 |
+
+Published history titles are 2,928. Every one matches a vSeeBox row with an https poster.
+
+Biblical sanity titles, all on vSeeBox and tagged: The Ten Commandments (1956), Ben-Hur (1959), Ben-Hur (2016), The Passion of the Christ (2004), Noah (2014), Exodus: Gods and Kings (2014), The Prince of Egypt (1998), Son of God (2014), Risen (2016), Mary Magdalene (2018), The Last Temptation of Christ (1988), Jesus Christ Superstar (1973), Samson (2018), The Nativity Story (2006), Paul, Apostle of Christ (2018), House of David (2025), Mary (2024), The King of Kings (2025), and The Chosen. The Chosen’s catalog row is the 2019 show with IMDb tt5622316. Wikidata P345 on the same series is the duplicate id tt9471404, so the published match key is tt5622316. The graph year is the 2017 start date from Wikidata P580.
+
+Imperial China sanity titles, all on vSeeBox and tagged: Hero (2002), Red Cliff (2008), Curse of the Golden Flower (2006), The Last Emperor (1987), Crouching Tiger, Hidden Dragon (2000), House of Flying Daggers (2004), Mulan (2020), The Emperor and the Assassin (1998). Crouching Tiger, House of Flying Daggers, and Curse of the Golden Flower come from a wuxia category paired with a century-qualified dynasty or the Five Dynasties and Ten Kingdoms. Mulan (2020) is in Films about Hua Mulan.
+
+Space colonization stayed at one verified title. Depicts and based-on for space colonization (Q686876) returned no further works, and Films about space colonization added none that are on vSeeBox. Early Silicon Valley and the personal-computer era still need a narrative period inside 1970–1989 or 1975–1999; a place or a device alone is not enough, and that search returned nothing. The dot-com bubble category had pages, and none of the films were on vSeeBox.
+
+Ten tags drawn with seed 20261211 from the tags that survived this pass were checked against the source again. All ten still had the statement or the category:
+
+| Title | Year | Era | Source |
+| --- | ---: | --- | --- |
+| Alexander | 2004 | Ancient Greece | Wikidata P921 is Alexander the Great (Q8409) |
+| Bill & Ted Face the Music | 2020 | Biblical era | Wikipedia category “Portrayals of Jesus in film” |
+| Kingdom 4: Return of the Great General | 2024 | Imperial China | Wikipedia category “Films set in the Qin dynasty” |
+| Labou | 2008 | Age of Exploration and Pirates | Wikipedia category “Pirate films” |
+| The Myth | 2005 | Imperial China | Wikipedia category “Films set in the Qin dynasty” |
+| The King of Kings | 1927 | Biblical era | Wikidata P674 includes Jesus (Q302) |
+| Messalina | 1960 | Ancient World | Wikipedia category “1960s sword-and-sandal films” |
+| Another Man, Another Chance | 1977 | Wild West | Films set in the 1870s, and a Western (genre) category |
+| Home on the Range | 2004 | Wild West | Wikidata P921 is the American frontier (Q190267) |
+| The Other Boleyn Girl | 2008 | Renaissance and Tudor | Wikidata P674 includes Henry VIII (Q38370) |
+
 ## Wikidata and festival pass
 
 These are the counts after filling thin eras from Wikidata, dropping the pirate-genre mapping, and adding festival winners that an official page or a press report named. The sections further down are the earlier snapshot.

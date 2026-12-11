@@ -32,26 +32,39 @@ TODAY = 2026
 # or ("thematic", thematic_id) or ("historical-category", label)
 CATS: list[tuple[str, str | None, tuple | None]] = [
     ("Films set in prehistory", "prehistoric", None),
-    ("Prehistoric fantasy films", "prehistoric", None),
+    ("Films set in the Stone Age", "prehistoric", None),
     ("Films set in ancient Egypt", "ancient-egypt", None),
     ("Films set in ancient Greece", "ancient-greece", None),
     ("Films set in ancient Rome", "ancient-rome", None),
-    ("Biblical films", "biblical", None),
+    ("Films set in ancient Israel", "biblical", None),
+    ("Films set in ancient Mesopotamia", "ancient-world", None),
+    ("Films set in ancient Persia", "ancient-world", None),
     ("Films set in the Middle Ages", "medieval", None),
-    ("Viking films", "vikings", None),
-    ("Samurai films", "feudal-japan", None),
+    ("Films set in the Viking Age", "vikings", None),
+    ("Television series set in the Viking Age", "vikings", None),
     ("Films set in feudal Japan", "feudal-japan", None),
+    ("Films set in the Edo period", "feudal-japan", None),
+    ("Films set in the Sengoku period", "feudal-japan", None),
     ("Films set in Imperial China", "imperial-china", None),
+    ("Films set in the Qing dynasty", "imperial-china", None),
+    ("Films set in the Ming dynasty", "imperial-china", None),
+    ("Films set in the Tang dynasty", "imperial-china", None),
     ("Films about the Crusades", "crusades", None),
+    ("Crusades films", "crusades", None),
     ("Films set in the Renaissance", "renaissance", None),
     ("Films set in Tudor England", "renaissance", None),
     # Pirate films is a genre category, not a period. Age of Exploration
     # comes only from a period or subject statement.
     ("Films about the Age of Discovery", "exploration", None),
-    ("American Revolution films", "american-revolution", None),
+    ("Age of Discovery films", "exploration", None),
+    ("Films set in the European theatre of World War II", "ww2-europe", None),
+    ("Films about the American Revolution", "american-revolution", None),
+    ("Films set in the American Revolution", "american-revolution", None),
     ("Napoleonic Wars films", "napoleonic", None),
-    ("Films set in Victorian England", "victorian", None),
-    ("Western (genre) films", "wild-west", None),
+    ("Films set in the Victorian era", "victorian", None),
+    ("Television series set in the Victorian era", "victorian", None),
+    ("Films set in the American Old West", "wild-west", None),
+    ("Films about the American Old West", "wild-west", None),
     ("American Civil War films", "civil-war", None),
     ("World War I films", "ww1", None),
     ("Films set in the 1920s", "roaring-20s", None),
@@ -75,9 +88,9 @@ CATS: list[tuple[str, str | None, tuple | None]] = [
     ("Films about social media", "social-media", None),
     ("Films about artificial intelligence", "ai-era", None),
     ("Films about the dot-com bubble", "dot-com", None),
-    ("Films set in Silicon Valley", "silicon-valley", None),
+    # Silicon Valley and the personal-computer era are not category-wide.
+    # fill_history.py requires a narrative period inside those years.
     ("Films about smartphones", "social-media", None),
-    ("Films about personal computers", "pc-internet", None),
     ("Films about computers", "technology", None),
     ("Films about the Internet", "technology", None),
     ("Films about computer programming", "technology", None),
@@ -622,7 +635,7 @@ def main():
         src = f"wikipedia-category:{cat}"
         for page in pages:
             low = page.casefold()
-            if low.startswith(("list of ", "timeline of ", "portrayal of ", "index of ")):
+            if low.startswith(("list of ", "lists of ", "timeline of ", "portrayal of ", "index of ", "outline of ")):
                 continue
             seeds.append((page, era, geo, src))
 

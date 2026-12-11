@@ -1,0 +1,417 @@
+{
+  "beforeTitles": 4194,
+  "beforeEraTags": 3004,
+  "afterTitles": 2928,
+  "afterEraTags": 3480,
+  "afterGeoTags": 5313,
+  "afterEras": 42,
+  "afterCountries": 95,
+  "awardFilms": 407,
+  "awardEntries": 1306,
+  "awardWinners": 354,
+  "matches": 3306,
+  "rejectedNotWork": [
+    "Raiders of the Seven Seas"
+  ],
+  "rejectedNotWorkCount": 1,
+  "newTagsSurviving": 683,
+  "perEra": [
+    {
+      "id": "twentieth",
+      "name": "20th century",
+      "before": 576,
+      "after": 506,
+      "published": true
+    },
+    {
+      "id": "war-on-terror",
+      "name": "9/11 and the War on Terror",
+      "before": 103,
+      "after": 28,
+      "published": true
+    },
+    {
+      "id": "ai-era",
+      "name": "AI era",
+      "before": 103,
+      "after": 74,
+      "published": true
+    },
+    {
+      "id": "exploration",
+      "name": "Age of Exploration and Pirates",
+      "before": 0,
+      "after": 90,
+      "published": true
+    },
+    {
+      "id": "civil-war",
+      "name": "American Civil War",
+      "before": 101,
+      "after": 75,
+      "published": true
+    },
+    {
+      "id": "american-revolution",
+      "name": "American Revolution",
+      "before": 5,
+      "after": 24,
+      "published": true
+    },
+    {
+      "id": "ancient-egypt",
+      "name": "Ancient Egypt",
+      "before": 35,
+      "after": 20,
+      "published": true
+    },
+    {
+      "id": "ancient-greece",
+      "name": "Ancient Greece",
+      "before": 60,
+      "after": 28,
+      "published": true
+    },
+    {
+      "id": "ancient-rome",
+      "name": "Ancient Rome",
+      "before": 99,
+      "after": 36,
+      "published": true
+    },
+    {
+      "id": "ancient-world",
+      "name": "Ancient World",
+      "before": 1,
+      "after": 52,
+      "published": true
+    },
+    {
+      "id": "biblical",
+      "name": "Biblical era",
+      "before": 1,
+      "after": 121,
+      "published": true
+    },
+    {
+      "id": "civil-rights",
+      "name": "Civil Rights era",
+      "before": 29,
+      "after": 21,
+      "published": true
+    },
+    {
+      "id": "cold-war",
+      "name": "Cold War",
+      "before": 102,
+      "after": 150,
+      "published": true
+    },
+    {
+      "id": "distant-future",
+      "name": "Distant or cosmic future",
+      "before": 3,
+      "after": 2,
+      "published": true
+    },
+    {
+      "id": "far-future",
+      "name": "Far future",
+      "before": 94,
+      "after": 56,
+      "published": true
+    },
+    {
+      "id": "feudal-japan",
+      "name": "Feudal Japan and Samurai",
+      "before": 34,
+      "after": 19,
+      "published": true
+    },
+    {
+      "id": "future",
+      "name": "Future",
+      "before": 75,
+      "after": 48,
+      "published": true
+    },
+    {
+      "id": "gulf-wars",
+      "name": "Gulf War, Iraq, and Afghanistan",
+      "before": 79,
+      "after": 59,
+      "published": true
+    },
+    {
+      "id": "holocaust",
+      "name": "Holocaust",
+      "before": 63,
+      "after": 42,
+      "published": true
+    },
+    {
+      "id": "imperial-china",
+      "name": "Imperial China",
+      "before": 1,
+      "after": 73,
+      "published": true
+    },
+    {
+      "id": "korean-war",
+      "name": "Korean War",
+      "before": 92,
+      "after": 26,
+      "published": true
+    },
+    {
+      "id": "medieval",
+      "name": "Medieval Europe",
+      "before": 101,
+      "after": 132,
+      "published": true
+    },
+    {
+      "id": "napoleonic",
+      "name": "Napoleonic",
+      "before": 100,
+      "after": 28,
+      "published": true
+    },
+    {
+      "id": "near-future",
+      "name": "Near future",
+      "before": 17,
+      "after": 15,
+      "published": true
+    },
+    {
+      "id": "post-apocalyptic",
+      "name": "Post-apocalyptic",
+      "before": 60,
+      "after": 44,
+      "published": true
+    },
+    {
+      "id": "prehistoric",
+      "name": "Prehistoric",
+      "before": 28,
+      "after": 20,
+      "published": true
+    },
+    {
+      "id": "renaissance",
+      "name": "Renaissance and Tudor",
+      "before": 32,
+      "after": 46,
+      "published": true
+    },
+    {
+      "id": "roaring-20s",
+      "name": "Roaring 20s and Depression",
+      "before": 190,
+      "after": 149,
+      "published": true
+    },
+    {
+      "id": "social-media",
+      "name": "Social media and smartphones",
+      "before": 100,
+      "after": 73,
+      "published": true
+    },
+    {
+      "id": "space-race",
+      "name": "Space Race",
+      "before": 3,
+      "after": 13,
+      "published": true
+    },
+    {
+      "id": "space-colonization",
+      "name": "Space colonization",
+      "before": 2,
+      "after": 1,
+      "published": true
+    },
+    {
+      "id": "technology",
+      "name": "Technology",
+      "before": 52,
+      "after": 30,
+      "published": true
+    },
+    {
+      "id": "seventies-eighties",
+      "name": "The 70s and 80s",
+      "before": 176,
+      "after": 97,
+      "published": true
+    },
+    {
+      "id": "crusades",
+      "name": "The Crusades",
+      "before": 3,
+      "after": 11,
+      "published": true
+    },
+    {
+      "id": "victorian",
+      "name": "Victorian and Industrial",
+      "before": 0,
+      "after": 89,
+      "published": true
+    },
+    {
+      "id": "vietnam",
+      "name": "Vietnam War",
+      "before": 100,
+      "after": 103,
+      "published": true
+    },
+    {
+      "id": "vikings",
+      "name": "Vikings",
+      "before": 0,
+      "after": 27,
+      "published": true
+    },
+    {
+      "id": "ww2-europe",
+      "name": "WW2 European theater",
+      "before": 0,
+      "after": 1,
+      "published": true
+    },
+    {
+      "id": "ww2-pacific",
+      "name": "WW2 Pacific",
+      "before": 100,
+      "after": 86,
+      "published": true
+    },
+    {
+      "id": "wild-west",
+      "name": "Wild West",
+      "before": 0,
+      "after": 160,
+      "published": true
+    },
+    {
+      "id": "ww1",
+      "name": "World War I",
+      "before": 14,
+      "after": 53,
+      "published": true
+    },
+    {
+      "id": "ww2",
+      "name": "World War II",
+      "before": 116,
+      "after": 124,
+      "published": true
+    },
+    {
+      "id": "dot-com",
+      "name": "dot-com",
+      "before": 1,
+      "after": 0,
+      "published": false
+    }
+  ],
+  "spotcheck": [
+    {
+      "title": "Alexander",
+      "year": 2004,
+      "eraId": "ancient-greece",
+      "source": "wikidata:P921:Q8409",
+      "wikidataId": "Q162277",
+      "ok": true,
+      "detail": "P921 includes Q8409"
+    },
+    {
+      "title": "Bill & Ted Face the Music",
+      "year": 2020,
+      "eraId": "biblical",
+      "source": "wikipedia-category:Portrayals of Jesus in film",
+      "wikidataId": "Q62124699",
+      "ok": true,
+      "detail": "Bill & Ted Face the Music"
+    },
+    {
+      "title": "Kingdom 4: Return of the Great General",
+      "year": 2024,
+      "eraId": "imperial-china",
+      "source": "wikipedia-category:Films set in the Qin dynasty",
+      "wikidataId": "Q127388606",
+      "ok": true,
+      "detail": "Kingdom 4: Return of the Great General"
+    },
+    {
+      "title": "Labou",
+      "year": 2008,
+      "eraId": "exploration",
+      "source": "wikipedia-category:Pirate films",
+      "wikidataId": "Q6467349",
+      "ok": true,
+      "detail": "Labou"
+    },
+    {
+      "title": "The Myth",
+      "year": 2005,
+      "eraId": "imperial-china",
+      "source": "wikipedia-category:Films set in the Qin dynasty",
+      "wikidataId": "Q1195928",
+      "ok": true,
+      "detail": "The Myth (film)"
+    },
+    {
+      "title": "The King of Kings",
+      "year": 1927,
+      "eraId": "biblical",
+      "source": "wikidata:P674:Q302",
+      "wikidataId": "Q1795989",
+      "ok": true,
+      "detail": "P674 includes Q302"
+    },
+    {
+      "title": "Messalina",
+      "year": 1960,
+      "eraId": "ancient-world",
+      "source": "wikipedia-category:1960s sword-and-sandal films",
+      "wikidataId": "Q3306980",
+      "ok": true,
+      "detail": "Messalina (1960 film)"
+    },
+    {
+      "title": "Another Man, Another Chance",
+      "year": 1977,
+      "eraId": "wild-west",
+      "source": "wikipedia-category:Films set in the 1870s+Western (genre)",
+      "wikidataId": "Q1305391",
+      "ok": true,
+      "detail": "Another Man, Another Chance"
+    },
+    {
+      "title": "Home on the Range",
+      "year": 2004,
+      "eraId": "wild-west",
+      "source": "wikidata:P921:Q190267",
+      "wikidataId": "Q936194",
+      "ok": true,
+      "detail": "P921 includes Q190267"
+    },
+    {
+      "title": "The Other Boleyn Girl",
+      "year": 2008,
+      "eraId": "renaissance",
+      "source": "wikidata:P674:Q38370",
+      "wikidataId": "Q470073",
+      "ok": true,
+      "detail": "P674 includes Q38370"
+    }
+  ],
+  "matchKeys": {
+    "imdb": 3304,
+    "title": 2
+  }
+}

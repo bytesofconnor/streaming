@@ -38,9 +38,13 @@ test("duplicate catalog rows collapse and distinct films keep distinct slugs", (
   const titles = listVerified();
   const summer = titles.filter((title) => title.slug.startsWith("summer-of-soul"));
   assert.equal(summer.length, 1);
-  const dreams = titles.filter((title) => title.slug.startsWith("dreams-2025"));
-  assert.equal(dreams.length, 2);
-  assert.equal(new Set(dreams.map((title) => title.slug)).size, 2);
+  const dreams = titles.filter((title) => title.film?.imdbId === "tt31710990");
+  const sexLove = titles.filter((title) => title.film?.imdbId === "tt30810787");
+  assert.equal(dreams.length, 1);
+  assert.equal(sexLove.length, 1);
+  assert.equal(dreams[0].slug, "dreams-2025");
+  assert.equal(sexLove[0].slug, "dreams-sex-love-2024");
+  assert.notEqual(dreams[0].filmId, sexLove[0].filmId);
 });
 
 test("quality labels and the remote phrase stay literal", () => {

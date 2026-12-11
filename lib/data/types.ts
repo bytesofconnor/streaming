@@ -117,6 +117,8 @@ export type VseeMatch = {
   filmId: string;
   checked: boolean;
   onVsee: boolean;
+  /** imdb:tt…, tmdb:…, or title:normalized|year. Required for a published row. */
+  matchKey: string;
   type?: "movie" | "show";
   slug?: string;
   title?: string;
