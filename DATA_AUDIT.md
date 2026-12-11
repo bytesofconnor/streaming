@@ -594,3 +594,24 @@ New releases are titles the vSeeBox catalog returned whose publication date fall
 | Date from the vSeeBox `release_date` field | 3,692 |
 
 A United States P291 statement wins when Wikidata has one. Otherwise the earliest month or day is kept. Year-only Wikidata values are ignored. When Wikidata has a month or day outside the window, the catalog date is not used as a fallback. The catalog `year` field is not a date. The vSeeBox `/new` feed is recently added, so it is not this list. The page drops a stored title once its date leaves the rolling 12-month window. 115 title lookups answered HTTP 502 on the first pass; the retry recovered 3 titles that belonged in the window.
+
+## Country tags, 2026-12-11
+
+The denominator is every on-vSeeBox title in `data/catalog/matches.json`: 3,444 titles (3,321 films and 123 shows). Before is the previous `/world` map, which counted graph geo tags whose place id starts with `country:` and whose title is on the box. Made-in there is role `origin`. Set-in is role `setting`. After the sourced pass is Wikidata, the English Wikipedia infobox country line, and the vSeeBox `countries` field. After the text pass, a reviewed Wikipedia quote fills a field the sourced file left empty. Filming locations (Wikidata P915) are stored and are not counted in either column.
+
+| | Before | After sourced | After text |
+| --- | ---: | ---: | ---: |
+| Made-in films | 1,470 | 3,306 | 3,307 |
+| Made-in shows | 11 | 123 | 123 |
+| Made-in titles | 1,481 | 3,429 | 3,430 |
+| Made-in countries | 70 | 100 | 100 |
+| Set-in films | 934 | 1,885 | 1,940 |
+| Set-in shows | 3 | 31 | 35 |
+| Set-in titles | 937 | 1,916 | 1,975 |
+| Set-in countries | 75 | 103 | 103 |
+| Countries with either | 95 | 126 | 126 |
+| Titles with either | 1,494 | 3,436 | 3,436 |
+
+3,426 of 3,444 titles already had a Wikidata id (99.5%). The other 18 have no IMDb id on the match, so a P345 lookup did not run. A title-and-year search with a film or series type check matched none of them. Made-in uses P495, then the infobox `country` parameter (8 titles), then the vSeeBox `countries` field (31 titles). Set-in uses P840 only, rolled through P17, a P131 walk, or one non-deprecated P1366 successor. The Qing dynasty has three successors, so those films are not tagged Taiwan. The Soviet Union and Czechoslovakia have more than one successor, so Come and See, Solaris, The Cremator, and the other titles whose only country statement is that state stay untagged (14 made-in titles after the text pass). 1,361 titles have a filming location. It is not made-in and it is not set-in.
+
+The text pass kept 63 labels and the quote check dropped none. A sample of 25, drawn with seed `20261211`, was read again against the snapshot. 25 were right, so precision is 25/25. Quotes that were read and not kept include: The Odyssey (filmed in Malta, Turkey, and England; the story is the Mediterranean), Five Weeks in a Balloon (set in Africa, filmed in California), 24: Redemption (a United States inauguration is the clock, not the setting), Sisu: Road to Revenge (the previous film’s Lapland setting, and Estonia as a filming location), Nimona (Eugene Lee Yang is a person), Tai Chi II (the Qing dynasty), Nate and Hayes (a United States release title; the story is the South Pacific), and The Creator (Los Angeles is a past detonation, not the stated setting).

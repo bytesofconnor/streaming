@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { coverageOf, labelProblem, mergeCountries, type AiLabel, type SourcedTitle } from "../lib/countries.ts";
 import { inReleaseWindow } from "../lib/releases/select.ts";
 
 type Film = {
@@ -499,4 +500,66 @@ test("new releases are on-box titles with a month or day, not a guessed year", (
     if (title.precision === "month") assert.match(title.releaseDate, /^\d{4}-\d{2}$/);
     if (title.poster) assert.ok(title.poster.startsWith("https://"));
   }
+});
+
+test("on-box country coverage stays at or above the baseline", () => {
+  const sourced = read("data/countries/sourced.json") as {
+    titles: SourcedTitle[];
+  };
+  const labels = read("data/countries/ai-labels.json") as { labels: AiLabel[] };
+  const snapshots = read("data/countries/snapshots.json") as {
+    pages: Record<string, { text?: string; url?: string; revisionId?: number }>;
+  };
+  const places = read("data/countries/places.json") as {
+    countries: Record<string, { name: string; aliases: string[] }>;
+    places: Record<string, { iso2: string; name: string }>;
+  };
+  const floor = baseline.countries as {
+    titles: number;
+    withQid: number;
+    madeIn: number;
+    madeInFilms: number;
+    madeInShows: number;
+    setIn: number;
+    setInFilms: number;
+    setInShows: number;
+    countriesEither: number;
+  };
+  assert.equal(sourced.titles.length, floor.titles);
+  const merged = mergeCountries(sourced.titles, labels.labels);
+  const coverage = coverageOf(merged);
+  atLeast(coverage.withQid, floor.withQid, "titles with a Wikidata id");
+  atLeast(coverage.madeIn, floor.madeIn, "made-in titles");
+  atLeast(coverage.madeInFilms, floor.madeInFilms, "made-in films");
+  atLeast(coverage.madeInShows, floor.madeInShows, "made-in shows");
+  atLeast(coverage.setIn, floor.setIn, "set-in titles");
+  atLeast(coverage.setInFilms, floor.setInFilms, "set-in films");
+  atLeast(coverage.setInShows, floor.setInShows, "set-in shows");
+  atLeast(coverage.countriesEither, floor.countriesEither, "countries with a made-in or set-in title");
+
+  const byId = new Map(sourced.titles.map((title) => [title.id, title]));
+  for (const title of sourced.titles) {
+    for (const tag of title.filmedIn) assert.equal(tag.source, "wikidata:P915", title.id);
+    for (const tag of title.madeIn) {
+      assert.ok(
+        tag.source === "wikidata:P495" || tag.source === "wikipedia:infobox:country" || tag.source === "watchonvseebox:countries",
+        tag.source,
+      );
+    }
+    for (const tag of title.setIn) assert.equal(tag.source, "wikidata:P840", `${title.id} ${tag.source}`);
+    assert.equal(title.setIn.some((tag) => tag.place === "Qing dynasty"), false, title.title);
+  }
+
+  for (const label of labels.labels) {
+    const title = byId.get(label.titleId);
+    assert.ok(title, label.titleId);
+    const field = label.field === "madeIn" ? title.madeIn : title.setIn;
+    assert.equal(field.length, 0, `${label.titleId} sourced value should win`);
+    const problem = labelProblem(label, snapshots.pages[label.titleId], places.countries[label.iso2], places.places);
+    assert.equal(problem, null, `${label.titleId} ${problem}`);
+  }
+
+  const comeAndSee = byId.get("Q1130395");
+  assert.ok(comeAndSee);
+  assert.equal(comeAndSee.madeIn.length, 0);
 });

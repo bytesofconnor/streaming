@@ -63,5 +63,16 @@
   "matches": {
     "rows": 3306,
     "onVsee": 3306
+  },
+  "countries": {
+    "titles": 3444,
+    "withQid": 3426,
+    "madeIn": 3430,
+    "madeInFilms": 3307,
+    "madeInShows": 123,
+    "setIn": 1975,
+    "setInFilms": 1940,
+    "setInShows": 35,
+    "countriesEither": 126
   }
 }

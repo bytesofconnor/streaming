@@ -75,6 +75,7 @@ Awards, history, and the map are generated JSON, shaped like the Convex tables a
 - `data/graph/graph.json` — eras, places, era tags, geo tags, each tag with its source
 - `data/catalog/matches.json` — vSeeBox matches. A “Not on vSeeBox” badge is only shown after a search missed.
 - `data/catalog/metadata.json` — Wikidata fields for every verified title, each value with its source. Rows that were not in the match file were added only after an IMDb id matched a catalog title.
+- `data/countries/` — made-in and set-in for on-box titles. See `data/countries/README.md` to rebuild the sourced file and to label new gaps from Wikipedia text.
 - `data/search/gazetteer.json` — country, region, era, genre, and topic aliases used by the parser.
 - `data/search/vectors.json` — one MiniLM vector per verified title.
 
