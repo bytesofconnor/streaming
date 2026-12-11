@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PosterArt } from "@/components/Artwork";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { DirectorFilter } from "@/components/people/DirectorFilter";
+import { posterSource } from "@/lib/artwork/display";
 import { filmMatch, getAwards, storedArtwork } from "@/lib/data/store";
 import { directorBySlug, directorChoices } from "@/lib/people/directory";
 import { canonicalFilmId, verifiedById } from "@/lib/title/catalog";
@@ -21,7 +22,7 @@ export default function AwardsPage({
   searchParams: Promise<{ body?: string; year?: string; result?: string; cross?: string; director?: string }>;
 }) {
   return (
-    <Suspense fallback={<p className="text-base text-[#d7c4a3]">Opening the awards…</p>}>
+    <Suspense fallback={<p className="text-base text-[#d7c4a3] lg:text-lg">Opening the awards…</p>}>
       <AwardsBody searchParams={searchParams} />
     </Suspense>
   );
@@ -66,33 +67,33 @@ async function AwardsBody({
   return (
     <div>
       <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Awards" }]} />
-      <h1 className="font-[family-name:var(--font-fraunces)] text-4xl">Awards</h1>
-      <p className="mt-2 text-base text-[#d7c4a3]">
+      <h1 className="page-title">Awards</h1>
+      <p className="lede">
         {doc.coverage.films || 0} films, {doc.coverage.winners || 0} wins, sourced from ceremony pages. Gaps stay empty.
       </p>
       <DirectorFilter directors={directorChoices()} value={params.director} />
-      {params.director && !director ? <p className="mt-3 text-base">That director isn’t in the guide.</p> : null}
-      <div className="mt-4 flex gap-2 overflow-x-auto pb-2">
+      {params.director && !director ? <p className="mt-3 text-lg">That director isn’t in the guide.</p> : null}
+      <div className="mt-4 flex gap-2 overflow-x-auto py-2 lg:flex-wrap lg:overflow-visible">
         {REGIONS.map((region) => {
           const body = doc.bodies.find((item) => item.region === region.id);
           return (
-            <Link key={region.id} href={withDirector(body ? `/awards?body=${body.id}` : "/awards")} className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-[#d7c4a3] px-4 text-base">
+            <Link key={region.id} href={withDirector(body ? `/awards?body=${body.id}` : "/awards")} className="chip shrink-0">
               {region.label}
             </Link>
           );
         })}
-        <Link href={withDirector("/awards?result=winner")} className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-[#d7c4a3] px-4 text-base">Winners</Link>
-        <Link href={withDirector("/awards?cross=4k")} className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-[#d7c4a3] px-4 text-base">Winners in 4K</Link>
-        <Link href={withDirector("/awards?cross=cannes-oscars")} className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-[#d7c4a3] px-4 text-base">Cannes and Oscars</Link>
+        <Link href={withDirector("/awards?result=winner")} className="chip shrink-0">Winners</Link>
+        <Link href={withDirector("/awards?cross=4k")} className="chip shrink-0">Winners in 4K</Link>
+        <Link href={withDirector("/awards?cross=cannes-oscars")} className="chip shrink-0">Cannes and Oscars</Link>
       </div>
-      <div className="mt-2 flex gap-2 overflow-x-auto">
+      <div className="mt-2 flex gap-2 overflow-x-auto py-2 lg:flex-wrap lg:overflow-visible">
         {doc.bodies.map((body) => (
-          <Link key={body.id} href={withDirector(`/awards?body=${body.id}`)} className={`inline-flex min-h-11 shrink-0 items-center rounded-full px-4 text-base ${params.body === body.id ? "bg-[#f0b45a] text-[#1a140c]" : "text-[#d7c4a3]"}`}>
+          <Link key={body.id} href={withDirector(`/awards?body=${body.id}`)} className="chip shrink-0" aria-current={params.body === body.id ? "page" : undefined}>
             {body.name}
           </Link>
         ))}
       </div>
-      <ul className="mt-4 space-y-3">
+      <ul className="mt-4 grid list-none gap-3 lg:grid-cols-2 lg:gap-4">
         {shown.map((entry) => {
           const film = films.get(entry.filmId);
           const verified = verifiedById(entry.filmId);
@@ -100,39 +101,43 @@ async function AwardsBody({
           const art = storedArtwork(verified?.filmId || entry.filmId);
           const body = bodies.get(entry.bodyId);
           const awardHref = `/awards?body=${entry.bodyId}&year=${entry.year}`;
+          const title = verified?.title || film?.title || "Untitled";
+          const poster = posterSource(art.poster);
           return (
-            <li key={entry.id} className="rounded-2xl border border-[#2e2a24] bg-[#191714] p-3">
-              <div className="flex gap-3">
-                {verified ? (
-                  <Link href={verified.path} className="w-16 shrink-0">
-                    <PosterArt artwork={art.poster} backdrop={art.backdrop} title={film?.title || verified.title} sizes="64px" />
-                  </Link>
-                ) : (
-                  <span className="w-16 shrink-0">
-                    <PosterArt artwork={art.poster} backdrop={art.backdrop} title={film?.title || "Film"} sizes="64px" />
+            <li key={entry.id} className="rounded-2xl border border-[#8a7d6c] bg-[#191714] p-4">
+              <div className="flex items-start gap-4">
+                {poster ? (
+                  <span className="w-16 shrink-0 sm:w-20">
+                    {verified ? (
+                      <Link href={verified.path}>
+                        <PosterArt artwork={art.poster} title={title} sizes="80px" />
+                      </Link>
+                    ) : (
+                      <PosterArt artwork={art.poster} title={title} sizes="80px" />
+                    )}
                   </span>
-                )}
-                <div className="min-w-0 text-base">
+                ) : null}
+                <div className="min-w-0 text-base lg:text-lg">
                   {verified ? (
-                    <Link href={verified.path} className="underline decoration-[#f0b45a] underline-offset-4">
+                    <Link href={verified.path} className="underline decoration-[#f0b45a] decoration-2 underline-offset-4">
                       {verified.title}
                     </Link>
                   ) : (
                     <span>{film?.title || "Untitled"}</span>
                   )}
-                  <p className="mt-1">
+                  <p className="mt-1 text-[#d7c4a3]">
                     {body ? (
-                      <Link href={`/awards?body=${entry.bodyId}`} className="underline decoration-[#f0b45a] underline-offset-4">
+                      <Link href={withDirector(`/awards?body=${entry.bodyId}`)} className="underline decoration-[#f0b45a] underline-offset-4">
                         {body.name}
                       </Link>
                     ) : null}
                     {" · "}
-                    <Link href={awardHref} className="underline decoration-[#f0b45a] underline-offset-4">
+                    <Link href={withDirector(awardHref)} className="underline decoration-[#f0b45a] underline-offset-4">
                       {entry.year}
                     </Link>
                     {` · ${entry.category} · ${entry.result}`}
                   </p>
-                  <p className="text-[#f0b45a]">
+                  <p className="mt-1 text-[#f0b45a]">
                     {!match?.checked ? "Not checked against vSeeBox" : match.onVsee ? `${match.apps?.[0]?.name || "On vSeeBox"}${match.quality ? ` · ${match.quality}` : ""}` : "Not on vSeeBox"}
                   </p>
                 </div>
@@ -141,13 +146,13 @@ async function AwardsBody({
           );
         })}
       </ul>
-      {shown.length === 0 ? <p className="mt-4 text-base">No awards match these filters.</p> : null}
+      {shown.length === 0 ? <p className="mt-4 text-lg">No awards match these filters.</p> : null}
       {doc.omissions.length > 0 ? (
-        <section className="mt-8">
-          <h2 className="font-[family-name:var(--font-fraunces)] text-2xl">Left out on purpose</h2>
-          <ul className="mt-2 space-y-2 text-base text-[#d7c4a3]">
+        <section className="mt-10">
+          <h2 className="section-title">Left out on purpose</h2>
+          <ul className="mt-3 space-y-2 text-base leading-snug text-[#d7c4a3] lg:text-lg">
             {doc.omissions.map((item) => (
-              <li key={`${item.page}-${item.year}`}>{item.page} {item.year ? `(${item.year})` : ""}: {item.reason}</li>
+              <li key={`${item.page}-${item.year}`} className="wrap">{item.page} {item.year ? `(${item.year})` : ""}: {item.reason}</li>
             ))}
           </ul>
         </section>

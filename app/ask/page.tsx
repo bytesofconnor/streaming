@@ -6,7 +6,7 @@ import { liveSources } from "@/lib/search/live";
 
 export default function AskPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   return (
-    <Suspense fallback={<p className="text-base text-[#d7c4a3]">Searching…</p>}>
+    <Suspense fallback={<p className="text-base text-[#d7c4a3] lg:text-lg">Searching…</p>}>
       <Answer searchParams={searchParams} />
     </Suspense>
   );
@@ -23,13 +23,13 @@ async function Answer({ searchParams }: { searchParams: Promise<{ q?: string }> 
     }
   }
   return (
-    <div>
+    <div className="mx-auto max-w-4xl">
       <AskBar initial={q} autoFocus={!q} />
-      <div className="mt-5">
+      <div className="mt-6">
         {result ? (
           <SearchResults groups={result.groups} />
         ) : (
-          <p className="text-lg text-[#d7c4a3]">Results show the title, why it matched, and how to watch it.</p>
+          <p className="text-lg text-[#d7c4a3] lg:text-xl">Results show the title, why it matched, and how to watch it.</p>
         )}
       </div>
     </div>
