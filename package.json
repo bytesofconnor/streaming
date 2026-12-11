@@ -6,10 +6,11 @@
     "dev": "next dev",
     "build": "node scripts/ensure-index.mjs && next build",
     "build:index": "node --experimental-strip-types scripts/build_embeddings.mts",
+    "build:trailers": "node --experimental-strip-types scripts/build_trailers.mts",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/resolve.test.mts tests/soccer.test.mts tests/title.test.mts tests/search.test.mts tests/timeline.test.mts tests/live-guide.test.mts tests/oscar-contenders.test.mts",
+    "test": "node --experimental-strip-types --test tests/resolve.test.mts tests/soccer.test.mts tests/title.test.mts tests/search.test.mts tests/timeline.test.mts tests/live-guide.test.mts tests/oscar-contenders.test.mts tests/trailers.test.mts",
     "test:data": "node --experimental-strip-types --test tests/data.test.mts",
     "test:a11y": "playwright test"
   },

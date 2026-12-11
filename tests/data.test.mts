@@ -206,6 +206,40 @@ test("coverage stays at or above the DATA_AUDIT baseline", () => {
   );
 });
 
+test("trailers are oEmbed-checked YouTube ids keyed by public slug", () => {
+  const doc = read("data/trailers.json");
+  assert.equal(doc.version, 1);
+  assert.equal(typeof doc.generatedAt, "string");
+  assert.ok(Array.isArray(doc.notes));
+  const coverage = doc.coverage as {
+    titles: number;
+    withQid: number;
+    withCandidate: number;
+    verified: number;
+    fromWikidata: number;
+    fromTmdb: number;
+    tmdbEnabled: boolean;
+  };
+  const trailers = doc.trailers as Record<string, { youtubeId?: string; source?: string; checkedAt?: string; oembedTitle?: string }>;
+  const slugs = Object.keys(trailers);
+  assert.deepEqual(slugs, [...slugs].sort());
+  assert.equal(coverage.verified, slugs.length);
+  assert.equal(coverage.fromWikidata + coverage.fromTmdb, slugs.length);
+  assert.ok(coverage.titles >= slugs.length);
+  assert.ok(coverage.withQid <= coverage.titles);
+  assert.ok(coverage.withCandidate <= coverage.withQid);
+  assert.equal(typeof coverage.tmdbEnabled, "boolean");
+  assert.ok(slugs.length > 0);
+  for (const [slug, row] of Object.entries(trailers)) {
+    assert.match(slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    assert.match(row.youtubeId || "", /^[A-Za-z0-9_-]{11}$/);
+    assert.ok(row.source === "wikidata:P1651" || row.source === "tmdb:videos");
+    assert.equal(Number.isNaN(Date.parse(row.checkedAt || "")), false);
+    assert.equal(typeof row.oembedTitle, "string");
+    assert.ok(row.oembedTitle?.trim());
+  }
+});
+
 test("director index and catalog details are sourced and indexable", () => {
   const people = read("data/people/people.json");
   const details = read("data/catalog/details.json");

@@ -5,6 +5,7 @@ import { PosterArt } from "@/components/Artwork";
 import { rasterUrl } from "@/lib/artwork/urls";
 import type { Linked, RatingView, TitleView } from "@/lib/title/view";
 import { TitleCard } from "./TitleCard";
+import { TrailerSection } from "./TrailerSection";
 
 function People({ label, people }: { label: string; people: Linked[] }) {
   if (people.length === 0) return null;
@@ -74,7 +75,8 @@ export function TitleScreen({ view }: { view: TitleView }) {
   return (
     <article>
       <Breadcrumbs items={[{ href: "/", label: "Home" }, parent, { label: view.title }]} />
-      <header className="overflow-hidden rounded-3xl bg-[#0e0d0b]">
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(20rem,36rem)] lg:items-start lg:gap-x-8">
+      <header className="overflow-hidden rounded-3xl bg-[#0e0d0b] lg:col-start-1 lg:row-start-1">
         {backdrop ? (
           <div className="relative h-52 bg-[#241f1a] sm:h-72 lg:h-96">
             <Image src={backdrop} alt="" fill priority sizes="100vw" className="object-cover" />
@@ -102,7 +104,7 @@ export function TitleScreen({ view }: { view: TitleView }) {
       </header>
 
       {hasRatings ? (
-        <ul className="mt-4 space-y-1 text-base">
+        <ul className="mt-4 space-y-1 text-base lg:col-start-1 lg:row-start-2">
           <RatingLine label="IMDb" figure={view.ratings.imdb} />
           <RatingLine label="Rotten Tomatoes" figure={view.ratings.rottenTomatoes} />
           <RatingLine label="Metacritic" figure={view.ratings.metacritic} />
@@ -110,7 +112,7 @@ export function TitleScreen({ view }: { view: TitleView }) {
       ) : null}
 
       {view.watch ? (
-        <section aria-labelledby="how-to-watch" className="mt-6 rounded-3xl border border-[#f0b45a] bg-[#191714] p-5">
+        <section aria-labelledby="how-to-watch" className="mt-6 rounded-3xl border border-[#f0b45a] bg-[#191714] p-5 lg:col-start-1 lg:row-start-3">
           <h2 id="how-to-watch" className="text-base text-[#f0b45a]">
             How to watch
           </h2>
@@ -136,6 +138,14 @@ export function TitleScreen({ view }: { view: TitleView }) {
           ) : null}
         </section>
       ) : null}
+
+      <TrailerSection
+        slug={view.slug}
+        title={view.title}
+        year={view.year}
+        className="mt-6 lg:col-start-2 lg:row-start-1 lg:row-span-3 lg:mt-0"
+      />
+      </div>
 
       <People label={view.directors.length > 1 ? "Directors" : "Director"} people={view.directors} />
       <People label={view.writers.length > 1 ? "Writers" : "Writer"} people={view.writers} />
