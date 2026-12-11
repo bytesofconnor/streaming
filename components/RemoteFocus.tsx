@@ -24,7 +24,7 @@ export function RemoteFocus() {
       if (event.key !== "ArrowUp" && event.key !== "ArrowDown" && event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       const current = document.activeElement;
       if (editable(current) && (event.key === "ArrowLeft" || event.key === "ArrowRight")) return;
-      if (current instanceof HTMLElement && current.classList.contains("era-hit")) return;
+      if (current instanceof HTMLElement && current.closest(".era-hit, .poster-rail, .tl-scroll, .era-sheet, .era-jump")) return;
       const items = focusables();
       if (items.length === 0) return;
       if (!(current instanceof HTMLElement) || !items.includes(current)) {

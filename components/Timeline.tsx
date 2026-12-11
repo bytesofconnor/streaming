@@ -1,19 +1,25 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { type PointerEvent as ReactPointerEvent, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { EraList } from "@/components/history/EraList";
+import { Swimlane, type PlacedEra } from "@/components/history/Swimlane";
+import { Thumb } from "@/components/history/Thumb";
+import { BANDS } from "@/lib/timeline/bands";
+import { packLanes } from "@/lib/timeline/layout";
+import { placeBar } from "@/lib/timeline/place";
 import {
   axisTicks,
   buildStops,
+  depthLimit,
   nearestZoom,
+  tToYear,
   yearLabel,
   yearToT,
   zoomWidth,
   type ZoomName,
 } from "@/lib/timeline/scale";
-import { packLanes } from "@/lib/timeline/layout";
-import type { TimelineEra, TimelinePoster } from "@/lib/timeline/types";
+import type { TimelineEra } from "@/lib/timeline/types";
 
 const ZOOMS: { id: ZoomName; label: string }[] = [
   { id: "millennia", label: "Millennia" },
@@ -21,550 +27,706 @@ const ZOOMS: { id: ZoomName; label: string }[] = [
   { id: "decades", label: "Decades" },
 ];
 
-function isVertical() {
-  return window.matchMedia("(max-width: 1023px)").matches;
-}
+const GUTTER = 200;
 
-function prefersReducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-function Thumb({ poster, large = false }: { poster: TimelinePoster; large?: boolean }) {
-  const frame = large ? "relative block aspect-[2/3] overflow-hidden rounded-xl bg-[#241f1a]" : "relative block h-12 w-8 overflow-hidden rounded-md bg-[#241f1a]";
-  if (poster.kind === "raster") {
-    return (
-      <span className={frame}>
-        <Image src={poster.src} alt="" fill sizes={large ? "144px" : "48px"} className="object-contain" />
-      </span>
-    );
-  }
-  return (
-    <span className={frame}>
-      {/* SVG and hosts outside the image allowlist stay a plain image. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={poster.src} alt="" className="h-full w-full object-contain" />
-    </span>
+function useNarrow() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const query = window.matchMedia("(max-width: 1023px)");
+      query.addEventListener("change", onChange);
+      return () => query.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia("(max-width: 1023px)").matches,
+    () => false,
   );
 }
 
-const NAMED_LABELS = new Set(["3000 BC", "1 AD", "1066", "1492", "1776", "1914", "1969", "Today"]);
-
-function labelWidth(era: { name: string; count: number }) {
-  const meta = `${era.count} ${era.count === 1 ? "title" : "titles"}`;
-  return Math.ceil(Math.max(era.name.length * 10.4, meta.length * 9.2) + 40);
+function countLabel(count: number) {
+  return `${count} ${count === 1 ? "title" : "titles"}`;
 }
 
-function mobileBlock(era: { name: string }) {
-  const lines = Math.max(1, Math.ceil(era.name.length / 16)) + 1;
-  return lines * 24 + 36;
+function labelPx(era: TimelineEra, todayYear: number) {
+  const meta = `${yearLabel(era.start, todayYear)} – ${yearLabel(era.end, todayYear)} · ${countLabel(era.count)}`;
+  return Math.max(era.name.length * 11, meta.length * 9.2) + 48;
 }
 
-function placeEra(era: { name: string; count: number; start: number; end: number }, stops: ReturnType<typeof buildStops>, track: number, vertical: boolean) {
-  const t0 = yearToT(stops, era.start);
-  const span = Math.max(0, yearToT(stops, era.end) - t0);
-  const reserve = vertical ? mobileBlock(era) : labelWidth(era);
-  const beside = span * track < reserve - (vertical ? 4 : 8);
-  const box = beside ? (reserve + 16) / track : Math.max(span, 0.004);
-  const side = beside && t0 + box > 0.985 ? "end" : "start";
-  const visualStart = side === "end" ? Math.max(0, t0 + span - box) : t0;
-  const visualEnd = visualStart + (beside ? box : Math.max(span, box));
-  const barPx = Math.max(span * track, 10);
-  return {
-    visualStart,
-    visualEnd,
-    box,
-    beside,
-    side,
-    bar: beside ? `${Math.max(6, Math.min(42, (barPx / (reserve + 16)) * 100))}%` : "100%",
-  };
-}
-
-function placeTicks(ticks: { year: number; label: string; t: number }[], trackPx: number) {
-  const chosen: { year: number; label: string; t: number; px: number }[] = [];
-  for (const tick of ticks) {
-    if (!NAMED_LABELS.has(tick.label)) continue;
-    chosen.push({ ...tick, px: tick.t * trackPx });
-  }
-  for (const tick of ticks) {
-    if (NAMED_LABELS.has(tick.label)) continue;
-    const px = tick.t * trackPx;
-    if (chosen.some((item) => Math.abs(item.px - px) < 72)) continue;
-    chosen.push({ ...tick, px });
-  }
-  return chosen.sort((a, b) => a.t - b.t);
+function reducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 export function Timeline({
   eras,
   todayYear,
   variant,
+  initialZoom = "millennia",
+  initialAt = null,
+  initialEra = null,
 }: {
   eras: TimelineEra[];
   todayYear: number;
   variant: "full" | "preview";
+  initialZoom?: ZoomName;
+  initialAt?: number | null;
+  initialEra?: string | null;
 }) {
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const viewWidthRef = useRef(1);
+  const narrow = useNarrow();
+  const stops = useMemo(() => {
+    const years = eras.flatMap((era) => [era.start, era.end]);
+    const min = Math.min(...years, -10000);
+    const max = Math.max(...years, todayYear + 1);
+    return buildStops(todayYear, min, max);
+  }, [eras, todayYear]);
+  const known = eras.some((era) => era.id === initialEra) ? initialEra : null;
+  const [viewWidth, setViewWidth] = useState(() => zoomWidth(stops, todayYear, initialZoom));
+  const [openId, setOpenId] = useState<string | null>(variant === "full" ? known : null);
+  const [band, setBand] = useState("all");
+  const [query, setQuery] = useState("");
+  const [activeMatch, setActiveMatch] = useState(0);
+  const [hot, setHot] = useState<{ id: string; top: number; left: number; maxHeight: number } | null>(null);
+  const [axisPx, setAxisPx] = useState(1200);
+  const [edges, setEdges] = useState({ left: false, right: false });
+  const [windowFrame, setWindowFrame] = useState({ start: 0, end: 1 });
+  const [viewing, setViewing] = useState("the whole timeline");
+  const scroller = useRef<HTMLDivElement>(null);
   const anchorRef = useRef<{ t: number; ratio: number } | null>(null);
-  const dragRef = useRef<{ x: number; y: number; left: number; top: number; moved: boolean } | null>(null);
+  const viewWidthRef = useRef(viewWidth);
+  const openRef = useRef(openId);
+  const hoverTimer = useRef<number>(0);
+  const scrollTimer = useRef<number>(0);
+  const drag = useRef({ active: false, x: 0, left: 0, moved: false, vx: 0, stamp: 0 });
   const suppressClick = useRef(false);
-  const [viewWidth, setViewWidth] = useState(1);
-  const [expanded, setExpanded] = useState<string | null | undefined>(undefined);
-  const [axisPx, setAxisPx] = useState(0);
-  const hashId = useSyncExternalStore(
-    (onStoreChange) => {
-      window.addEventListener("hashchange", onStoreChange);
-      return () => window.removeEventListener("hashchange", onStoreChange);
-    },
-    () => window.location.hash.replace(/^#era-/, ""),
-    () => "",
-  );
-  const hashEra = eras.some((era) => era.id === hashId) ? hashId : null;
-  const openId = expanded === undefined ? hashEra : expanded;
+  const narrowRef = useRef(narrow);
+  const zoom = nearestZoom(stops, todayYear, viewWidth);
 
-  const minYear = eras.reduce((min, era) => Math.min(min, era.start), todayYear);
-  const maxYear = eras.reduce((max, era) => Math.max(max, era.end), todayYear);
-  const stops = useMemo(() => buildStops(todayYear, minYear, maxYear), [todayYear, minYear, maxYear]);
-  const decadeWidth = zoomWidth(stops, todayYear, "decades");
-  const activeZoom = nearestZoom(stops, todayYear, viewWidth);
-  const todayT = yearToT(stops, todayYear);
-  const ticks = useMemo(() => {
-    const raw = axisTicks(activeZoom, todayYear).map((tick) => ({ ...tick, t: yearToT(stops, tick.year) }));
-    return placeTicks(raw, axisPx / viewWidth);
-  }, [activeZoom, todayYear, stops, axisPx, viewWidth]);
-
-  const vertical = useSyncExternalStore(
-    (onStoreChange) => {
-      const query = window.matchMedia("(max-width: 1023px)");
-      query.addEventListener("change", onStoreChange);
-      return () => query.removeEventListener("change", onStoreChange);
-    },
-    () => window.matchMedia("(max-width: 1023px)").matches,
-    () => false,
-  );
-  const shown = useMemo(() => {
-    const depthLimit = activeZoom === "millennia" ? 0 : activeZoom === "centuries" ? 1 : 99;
-    const selected = eras.find((era) => era.id === openId);
-    const visible = eras.filter((era) => {
-      if (era.depth <= depthLimit) return true;
-      if (!selected) return false;
-      return era.id === selected.id || era.parentId === selected.id || era.id === selected.parentId;
+  const visible = useMemo(() => {
+    const limit = depthLimit(zoom);
+    const open = eras.find((era) => era.id === openId);
+    const keep = new Set<string>();
+    if (open) {
+      keep.add(open.id);
+      if (open.parentId) keep.add(open.parentId);
+      for (const era of eras) if (era.parentId === open.id) keep.add(era.id);
+    }
+    return eras.filter((era) => {
+      if (band !== "all" && era.band !== band && !keep.has(era.id)) return false;
+      return era.depth <= limit || keep.has(era.id);
     });
-    const track = (axisPx > 0 ? axisPx : 960) / Math.max(viewWidth, 0.04);
-    const placed = visible.map((era) => ({ era, place: placeEra(era, stops, track, vertical) }));
-    const shaped = placed.map(({ era, place }) => ({
-      ...era,
-      start: place.visualStart,
-      end: place.visualEnd + 12 / track,
-    }));
-    const assigned = packLanes(shaped);
-    return placed.map(({ era, place }) => ({ ...era, ...place, lane: assigned.get(era.id) ?? 0 }));
-  }, [activeZoom, axisPx, eras, openId, stops, vertical, viewWidth]);
-  const order = useMemo(
-    () => [...shown].sort((a, b) => a.start - b.start || a.end - b.end || a.name.localeCompare(b.name)),
-    [shown],
-  );
-  const laneCount = shown.reduce((max, era) => Math.max(max, era.lane + 1), 0);
-  const laneDepth = useMemo(() => {
-    const depths: number[] = [];
-    for (const era of shown) depths[era.lane] = era.depth;
-    return depths;
-  }, [shown]);
+  }, [eras, zoom, openId, band]);
 
-  function readCenter() {
-    const el = viewportRef.current;
-    if (!el) return yearToT(stops, todayYear);
-    const vertical = isVertical();
-    const size = vertical ? el.scrollHeight : el.scrollWidth;
-    const view = vertical ? el.clientHeight : el.clientWidth;
-    const scroll = vertical ? el.scrollTop : el.scrollLeft;
-    if (size <= 0) return yearToT(stops, todayYear);
-    return (scroll + view / 2) / size;
+  const track = Math.max(480, axisPx / Math.max(viewWidth, 0.04) - GUTTER);
+  const placed = useMemo(() => {
+    return visible.map((era) => ({
+      ...era,
+      ...placeBar(yearToT(stops, era.start), yearToT(stops, era.end), labelPx(era, todayYear), track),
+    }));
+  }, [visible, stops, todayYear, track]);
+
+  const swimGroups = useMemo(() => {
+    return BANDS.flatMap((item) => {
+      const members = placed.filter((era) => era.band === item.id);
+      if (members.length === 0) return [];
+      const lanes = packLanes(
+        members.map((era) => ({
+          id: era.id,
+          depth: era.depth,
+          start: era.t0 * 1000,
+          end: (era.t0 + era.span) * 1000,
+        })),
+      );
+      const rows = new Map<number, PlacedEra[]>();
+      for (const era of members) {
+        const lane = lanes.get(era.id) ?? 0;
+        const list = rows.get(lane) ?? [];
+        list.push(era);
+        rows.set(lane, list);
+      }
+      return [{
+        id: item.id,
+        label: item.label,
+        lanes: [...rows.entries()]
+          .sort((a, b) => a[0] - b[0])
+          .map(([, list]) => list.sort((a, b) => a.t0 - b.t0)),
+      }];
+    });
+  }, [placed]);
+
+  const listGroups = useMemo(() => {
+    return BANDS.flatMap((item) => {
+      const members = visible.filter((era) => era.band === item.id).sort((a, b) => a.start - b.start || a.name.localeCompare(b.name));
+      return members.length ? [{ id: item.id, label: item.label, eras: members }] : [];
+    });
+  }, [visible]);
+
+  const ticks = useMemo(
+    () => axisTicks(zoom, todayYear).map((tick) => ({ ...tick, t: yearToT(stops, tick.year) })),
+    [zoom, todayYear, stops],
+  );
+  const matches = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    if (!needle) return [];
+    return eras.filter((era) => era.name.toLowerCase().includes(needle)).slice(0, 8);
+  }, [eras, query]);
+  const hotEra = eras.find((era) => era.id === hot?.id);
+  const hotChildren = hotEra ? eras.filter((era) => era.parentId === hotEra.id) : [];
+
+  function timeWidth() {
+    const el = scroller.current;
+    if (!el) return 1;
+    return Math.max(1, el.scrollWidth - GUTTER);
+  }
+
+  function readT(ratio: number) {
+    const el = scroller.current;
+    if (!el) return 0;
+    const view = Math.max(1, el.clientWidth - GUTTER);
+    return Math.max(0, Math.min(1, (el.scrollLeft + ratio * view) / timeWidth()));
   }
 
   function applyAnchor() {
-    const el = viewportRef.current;
+    const el = scroller.current;
     const anchor = anchorRef.current;
     if (!el || !anchor) return;
-    const vertical = isVertical();
-    const size = vertical ? el.scrollHeight : el.scrollWidth;
-    const view = vertical ? el.clientHeight : el.clientWidth;
-    const next = anchor.t * size - anchor.ratio * view;
-    const max = Math.max(0, size - view);
-    const value = Math.min(max, Math.max(0, next));
-    if (vertical) el.scrollTop = value;
-    else el.scrollLeft = value;
+    const view = Math.max(1, el.clientWidth - GUTTER);
+    el.scrollLeft = Math.max(0, anchor.t * timeWidth() - anchor.ratio * view);
   }
 
-  function zoomTo(name: ZoomName) {
-    anchorRef.current = { t: readCenter(), ratio: 0.5 };
-    const next = zoomWidth(stops, todayYear, name);
-    viewWidthRef.current = next;
-    setViewWidth(next);
-  }
-
-  function frameEra(id: string) {
-    const era = eras.find((item) => item.id === id);
-    if (!era) return;
-    const hasInside = eras.some((item) => item.parentId === id);
-    if (!hasInside && era.depth === 0) return;
-    const target = zoomWidth(stops, todayYear, era.depth >= 1 ? "decades" : "centuries");
-    const next = Math.min(viewWidthRef.current, target);
-    if (next >= viewWidthRef.current - 0.005) return;
-    anchorRef.current = { t: yearToT(stops, (era.start + era.end) / 2), ratio: 0.42 };
-    viewWidthRef.current = next;
-    setViewWidth(next);
-  }
-
-  function openEra(id: string) {
-    if (variant !== "full") return;
-    setExpanded(id);
-    frameEra(id);
-  }
-
-  useLayoutEffect(() => {
-    applyAnchor();
-  }, [viewWidth]);
-
-  const framedHash = useRef<string | null>(null);
-  useEffect(() => {
-    if (!hashEra || framedHash.current === hashEra) return;
-    const era = eras.find((item) => item.id === hashEra);
-    framedHash.current = hashEra;
-    if (!era || era.depth === 0) return;
-    frameEra(hashEra);
-    // The hash is framed once. frameEra also closes over the current scale.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [eras, hashEra]);
-
-  useLayoutEffect(() => {
-    const el = viewportRef.current;
+  function syncFrame() {
+    const el = scroller.current;
     if (!el) return;
-    const measure = () => {
-      const vertical = window.matchMedia("(max-width: 1023px)").matches;
-      const next = Math.max(320, Math.round(vertical ? el.clientHeight : el.clientWidth));
-      setAxisPx((current) => (Math.abs(current - next) < 2 ? current : next));
-    };
+    const time = timeWidth();
+    const view = Math.max(1, el.clientWidth - GUTTER);
+    const start = Math.max(0, Math.min(1, el.scrollLeft / time));
+    const end = Math.max(start, Math.min(1, (el.scrollLeft + view) / time));
+    setEdges({
+      left: el.scrollLeft > 8,
+      right: el.scrollLeft + el.clientWidth < el.scrollWidth - 8,
+    });
+    setWindowFrame((prev) => (Math.abs(prev.start - start) < 0.002 && Math.abs(prev.end - end) < 0.002 ? prev : { start, end }));
+    const startYear = Math.round(tToYear(stops, start));
+    const endYear = Math.round(tToYear(stops, end));
+    setViewing(`${yearLabel(startYear, todayYear)} – ${yearLabel(endYear, todayYear)}`);
+  }
+
+  function writeUrl(era: string | null, mode: "push" | "replace") {
+    if (variant !== "full") return;
+    const name = nearestZoom(stops, todayYear, viewWidthRef.current);
+    const at = Math.round(tToYear(stops, readT(0.5)));
+    const url = new URL(window.location.href);
+    if (name === "millennia") url.searchParams.delete("zoom");
+    else url.searchParams.set("zoom", name);
+    url.searchParams.set("at", String(at));
+    if (era) url.searchParams.set("era", era);
+    else url.searchParams.delete("era");
+    const next = `${url.pathname}${url.search}${url.hash}`;
+    const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (next === current) return;
+    const method = mode === "push" ? "pushState" : "replaceState";
+    window.history[method](null, "", next);
+  }
+
+  function revealRow(node: HTMLElement) {
+    const top = node.getBoundingClientRect().top;
+    if (top >= 120 && top <= window.innerHeight - 160) return;
+    const next = window.scrollY + top - 132;
+    window.scrollTo({ top: Math.max(0, next), behavior: reducedMotion() ? "auto" : "smooth" });
+  }
+
+  function focusHeader(id: string) {
+    window.requestAnimationFrame(() => {
+      const node = document.getElementById(`era-row-${id}`);
+      if (!node) return;
+      revealRow(node);
+      node.focus({ preventScroll: true });
+    });
+  }
+
+  function ensureZoom(era: TimelineEra) {
+    const want: ZoomName = era.depth >= 2 ? "decades" : era.depth === 1 ? "centuries" : "millennia";
+    const order: ZoomName[] = ["millennia", "centuries", "decades"];
+    const current = nearestZoom(stops, todayYear, viewWidthRef.current);
+    const next = order.indexOf(want) > order.indexOf(current) ? want : current;
+    anchorRef.current = { t: yearToT(stops, (era.start + era.end) / 2), ratio: 0.35 };
+    if (next !== current) {
+      const width = zoomWidth(stops, todayYear, next);
+      viewWidthRef.current = width;
+      setViewWidth(width);
+    }
+  }
+
+  function toggle(id: string) {
+    const next = openRef.current === id ? null : id;
+    const era = eras.find((item) => item.id === id);
+    if (next && era) ensureZoom(era);
+    setOpenId(next);
+    setHot(null);
+    writeUrl(next, "push");
+    if (variant !== "full") return;
+    if (narrowRef.current) {
+      if (!next) focusHeader(id);
+      return;
+    }
+    focusHeader(next ?? id);
+  }
+
+  function setZoom(name: ZoomName) {
+    anchorRef.current = { t: readT(0.5), ratio: 0.5 };
+    const width = zoomWidth(stops, todayYear, name);
+    viewWidthRef.current = width;
+    setViewWidth(width);
+    writeUrl(openRef.current, "replace");
+  }
+
+  function nudge(delta: number) {
+    anchorRef.current = { t: Math.max(0, Math.min(1, readT(0.5) + delta)), ratio: 0.5 };
+    applyAnchor();
+    syncFrame();
+  }
+
+  function showHot(id: string | null, element: HTMLElement | null) {
+    window.clearTimeout(hoverTimer.current);
+    if (!id || !element) {
+      hoverTimer.current = window.setTimeout(() => setHot(null), 140);
+      return;
+    }
+    const coarse = window.matchMedia("(hover: none)").matches;
+    if (coarse && !element.matches(":focus")) return;
+    const delay = element.matches(":focus") ? 0 : 250;
+    hoverTimer.current = window.setTimeout(() => {
+      const rect = element.getBoundingClientRect();
+      const cardHeight = Math.min(420, window.innerHeight - 24);
+      const below = rect.bottom + 12;
+      let top = below + cardHeight > window.innerHeight - 8 ? Math.max(8, rect.top - cardHeight - 12) : below;
+      top = Math.max(8, Math.min(top, window.innerHeight - cardHeight - 8));
+      setHot({
+        id,
+        top,
+        left: Math.max(8, Math.min(rect.left, window.innerWidth - 440)),
+        maxHeight: window.innerHeight - top - 12,
+      });
+    }, delay);
+  }
+
+  function move(scope: "lane" | "list", id: string, key: string) {
+    const order = scope === "lane"
+      ? [...visible].sort((a, b) => yearToT(stops, a.start) - yearToT(stops, b.start) || a.lane - b.lane).map((era) => era.id)
+      : listGroups.flatMap((group) => {
+          const tops = group.eras.filter((era) => !group.eras.some((parent) => parent.id === era.parentId));
+          return tops.flatMap((era) => [era.id, ...group.eras.filter((child) => child.parentId === era.id).map((child) => child.id)]);
+        });
+    const index = order.indexOf(id);
+    if (index < 0) return;
+    const forward = key === "ArrowRight" || key === "ArrowDown";
+    const next = order[index + (forward ? 1 : -1)];
+    if (!next) return;
+    document.getElementById(scope === "lane" ? `era-bar-${next}` : `era-row-${next}`)?.focus();
+  }
+
+  function choose(era: TimelineEra) {
+    setQuery("");
+    setBand("all");
+    ensureZoom(era);
+    setOpenId(era.id);
+    writeUrl(era.id, "push");
+    if (!narrowRef.current) focusHeader(era.id);
+  }
+
+  useEffect(() => {
+    viewWidthRef.current = viewWidth;
+    openRef.current = openId;
+    narrowRef.current = narrow;
+  }, [viewWidth, openId, narrow]);
+
+  useLayoutEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    const measure = () => setAxisPx(el.clientWidth || 1200);
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(el);
     return () => observer.disconnect();
+  }, [narrow]);
+
+  useLayoutEffect(() => {
+    applyAnchor();
+    syncFrame();
+    // Zoom and band layout change the scroll width. The helpers read the scroller ref.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [viewWidth, swimGroups.length]);
+
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    const onScroll = () => {
+      syncFrame();
+      window.clearTimeout(scrollTimer.current);
+      scrollTimer.current = window.setTimeout(() => writeUrl(openRef.current, "replace"), 400);
+    };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => el.removeEventListener("scroll", onScroll);
+  });
+
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    const onWheel = (event: WheelEvent) => {
+      if (event.ctrlKey) {
+        event.preventDefault();
+        const rect = el.getBoundingClientRect();
+        const ratio = (event.clientX - rect.left - GUTTER) / Math.max(1, el.clientWidth - GUTTER);
+        const clamped = Math.max(0.05, Math.min(0.95, ratio));
+        const next = Math.min(1, Math.max(zoomWidth(stops, todayYear, "decades"), viewWidthRef.current * (event.deltaY > 0 ? 1.12 : 0.88)));
+        anchorRef.current = { t: readT(clamped), ratio: clamped };
+        viewWidthRef.current = next;
+        setViewWidth(next);
+        return;
+      }
+      const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY) || event.shiftKey;
+      if (!horizontal) return;
+      event.preventDefault();
+      el.scrollLeft += event.shiftKey && event.deltaX === 0 ? event.deltaY : event.deltaX;
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  });
+
+  useEffect(() => {
+    if (variant !== "full") return;
+    const boot = window.requestAnimationFrame(() => {
+      if (known) {
+        const era = eras.find((item) => item.id === known);
+        if (era) anchorRef.current = { t: yearToT(stops, (era.start + era.end) / 2), ratio: 0.35 };
+      } else if (initialAt != null) {
+        anchorRef.current = { t: yearToT(stops, initialAt), ratio: 0.5 };
+      }
+      applyAnchor();
+      const hash = window.location.hash.replace(/^#era-/, "");
+      if (!known && hash && eras.some((era) => era.id === hash)) {
+        setOpenId(hash);
+        writeUrl(hash, "replace");
+      }
+    });
+    function onPop() {
+      const params = new URLSearchParams(window.location.search);
+      const name = params.get("zoom");
+      const nextZoom = name === "centuries" || name === "decades" || name === "millennia" ? name : "millennia";
+      const width = zoomWidth(stops, todayYear, nextZoom);
+      viewWidthRef.current = width;
+      setViewWidth(width);
+      const era = params.get("era");
+      setOpenId(era && eras.some((item) => item.id === era) ? era : null);
+      const at = Number(params.get("at"));
+      anchorRef.current = { t: yearToT(stops, Number.isFinite(at) ? at : todayYear), ratio: 0.5 };
+      window.requestAnimationFrame(applyAnchor);
+    }
+    window.addEventListener("popstate", onPop);
+    return () => {
+      window.cancelAnimationFrame(boot);
+      window.removeEventListener("popstate", onPop);
+    };
+    // The first visit restores the URL once. Later Back and Forward use popstate.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
-    const el = viewportRef.current;
-    if (!el) return;
-    const centerOf = () => {
-      const vertical = isVertical();
-      const size = vertical ? el.scrollHeight : el.scrollWidth;
-      const view = vertical ? el.clientHeight : el.clientWidth;
-      const scroll = vertical ? el.scrollTop : el.scrollLeft;
-      if (size <= 0) return yearToT(stops, todayYear);
-      return (scroll + view / 2) / size;
-    };
-    const onResize = () => {
-      anchorRef.current = { t: centerOf(), ratio: 0.5 };
-      applyAnchor();
-    };
-    window.addEventListener("resize", onResize);
-
-    const points = new Map<number, { x: number; y: number }>();
-    let pinchStart = 0;
-    let pinchWidth = 1;
-    const distance = () => {
-      const [a, b] = [...points.values()];
-      if (!a || !b) return 0;
-      return Math.hypot(a.x - b.x, a.y - b.y);
-    };
-    const onPointerDown = (event: PointerEvent) => {
-      points.set(event.pointerId, { x: event.clientX, y: event.clientY });
-      if (points.size === 2) {
-        pinchStart = distance();
-        pinchWidth = viewWidthRef.current;
-      }
-    };
-    const onPointerMove = (event: PointerEvent) => {
-      if (!points.has(event.pointerId)) return;
-      points.set(event.pointerId, { x: event.clientX, y: event.clientY });
-      if (points.size === 2 && pinchStart > 8) {
-        event.preventDefault();
-        const next = Math.min(1, Math.max(decadeWidth, pinchWidth * (pinchStart / Math.max(distance(), 1))));
-        anchorRef.current = { t: centerOf(), ratio: 0.5 };
-        viewWidthRef.current = next;
-        setViewWidth(next);
-      }
-    };
-    const onPointerEnd = (event: PointerEvent) => {
-      points.delete(event.pointerId);
-    };
-    const onWheel = (event: WheelEvent) => {
-      if (!event.ctrlKey) return;
-      event.preventDefault();
-      const rect = el.getBoundingClientRect();
-      const ratio = isVertical()
-        ? (event.clientY - rect.top) / Math.max(rect.height, 1)
-        : (event.clientX - rect.left) / Math.max(rect.width, 1);
-      const size = isVertical() ? el.scrollHeight : el.scrollWidth;
-      const scroll = isVertical() ? el.scrollTop : el.scrollLeft;
-      const view = isVertical() ? el.clientHeight : el.clientWidth;
-      const t = size > 0 ? (scroll + ratio * view) / size : yearToT(stops, todayYear);
-      const next = Math.min(1, Math.max(decadeWidth, viewWidthRef.current * Math.exp(event.deltaY * 0.0016)));
-      anchorRef.current = { t, ratio };
-      viewWidthRef.current = next;
-      setViewWidth(next);
-    };
-    el.addEventListener("pointerdown", onPointerDown);
-    el.addEventListener("pointermove", onPointerMove, { passive: false });
-    el.addEventListener("pointerup", onPointerEnd);
-    el.addEventListener("pointercancel", onPointerEnd);
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => {
-      window.removeEventListener("resize", onResize);
-      el.removeEventListener("pointerdown", onPointerDown);
-      el.removeEventListener("pointermove", onPointerMove);
-      el.removeEventListener("pointerup", onPointerEnd);
-      el.removeEventListener("pointercancel", onPointerEnd);
-      el.removeEventListener("wheel", onWheel);
-    };
-  }, [decadeWidth, stops, todayYear]);
+    if (!openId || variant !== "full" || narrow) return;
+    const node = document.getElementById(`era-row-${openId}`);
+    if (node) revealRow(node);
+  }, [openId, narrow, variant]);
 
   useEffect(() => {
-    if (variant !== "full" || !hashEra) return;
-    const frame = requestAnimationFrame(() => reveal(hashEra));
-    return () => cancelAnimationFrame(frame);
-  }, [hashEra, variant]);
-
-  function move(era: TimelineEra, key: string) {
-    if (key === "ArrowRight" || key === "ArrowLeft") {
-      const index = order.findIndex((item) => item.id === era.id);
-      const next = order[index + (key === "ArrowRight" ? 1 : -1)];
-      if (!next) return;
-      focusEra(next.id);
-      return;
+    function onKey(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      if (!openRef.current && !hot) return;
+      const id = openRef.current;
+      if (id) {
+        setOpenId(null);
+        writeUrl(null, "push");
+        focusHeader(id);
+      }
+      setHot(null);
     }
-    if (key === "ArrowDown" || key === "ArrowUp") {
-      const lane = era.lane + (key === "ArrowDown" ? 1 : -1);
-      const mid = (era.start + era.end) / 2;
-      const candidates = shown.filter((item) => item.lane === lane);
-      if (candidates.length === 0) return;
-      const overlapping = candidates.filter((item) => item.start <= mid && mid <= item.end);
-      const pool = overlapping.length > 0 ? overlapping : candidates;
-      const next = pool.reduce((best, item) => {
-        const bestDistance = Math.abs((best.start + best.end) / 2 - mid);
-        const distance = Math.abs((item.start + item.end) / 2 - mid);
-        return distance < bestDistance ? item : best;
-      });
-      focusEra(next.id);
-    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  function onPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
+    if (event.button !== 0) return;
+    const el = scroller.current;
+    if (!el) return;
+    drag.current = { active: true, x: event.clientX, left: el.scrollLeft, moved: false, vx: 0, stamp: performance.now() };
+    el.setPointerCapture(event.pointerId);
   }
 
-  function reveal(id: string) {
-    const node = document.getElementById(`era-${id}`);
-    const viewport = viewportRef.current;
-    if (!node || !viewport) return;
-    if (node !== document.activeElement) node.focus({ preventScroll: true });
-    const nodeRect = node.getBoundingClientRect();
-    const viewRect = viewport.getBoundingClientRect();
-    const margin = 16;
-    let left = viewport.scrollLeft;
-    let top = viewport.scrollTop;
-    if (nodeRect.left < viewRect.left + margin) left -= viewRect.left + margin - nodeRect.left;
-    else if (nodeRect.right > viewRect.right - margin) left += nodeRect.right - (viewRect.right - margin);
-    const topMargin = isVertical() ? margin : 56;
-    if (nodeRect.top < viewRect.top + topMargin) top -= viewRect.top + topMargin - nodeRect.top;
-    else if (nodeRect.bottom > viewRect.bottom - margin) top += nodeRect.bottom - (viewRect.bottom - margin);
-    viewport.scrollTo({ left, top, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  function onPointerMove(event: ReactPointerEvent<HTMLDivElement>) {
+    const el = scroller.current;
+    if (!el || !drag.current.active) return;
+    const dx = event.clientX - drag.current.x;
+    if (Math.abs(dx) > 6) drag.current.moved = true;
+    const now = performance.now();
+    const dt = Math.max(1, now - drag.current.stamp);
+    drag.current.vx = (dx - (drag.current.left - el.scrollLeft)) / dt;
+    drag.current.stamp = now;
+    el.scrollLeft = drag.current.left - dx;
   }
 
-  function focusEra(id: string) {
-    openEra(id);
-    requestAnimationFrame(() => reveal(id));
+  function onPointerUp(event: ReactPointerEvent<HTMLDivElement>) {
+    const el = scroller.current;
+    if (drag.current.moved) suppressClick.current = true;
+    const velocity = drag.current.vx;
+    drag.current.active = false;
+    el?.releasePointerCapture(event.pointerId);
+    if (!el || reducedMotion() || Math.abs(velocity) < 0.05) return;
+    let last = performance.now();
+    let vx = -velocity * 16;
+    const step = (now: number) => {
+      if (drag.current.active) return;
+      const dt = now - last;
+      last = now;
+      el.scrollLeft += vx * dt;
+      vx *= 0.92;
+      if (Math.abs(vx) > 0.02) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
   }
 
-  function onKeyDown(era: TimelineEra, event: React.KeyboardEvent) {
-    if (!["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(event.key)) return;
-    event.preventDefault();
-    event.stopPropagation();
-    move(era, event.key);
-  }
-
-  if (eras.length === 0) {
-    return <p className="mt-6 text-lg text-[#d7c4a3]">No eras with titles yet.</p>;
-  }
-
-  const lanes = Array.from({ length: laneCount }, (_, lane) => shown.filter((era) => era.lane === lane));
+  const previewGroups = BANDS.flatMap((item) => {
+    const members = eras.filter((era) => era.band === item.id && era.depth === 0);
+    return members.length ? [{ id: item.id, label: item.label, eras: members }] : [];
+  });
 
   return (
-    <section aria-label={variant === "preview" ? "History timeline preview" : "History timeline"} className="mt-6" data-timeline>
+    <section className="mt-6" aria-label="History timeline">
       <div className="flex flex-wrap items-center gap-2">
-        <div role="group" aria-label="Timeline zoom" className="flex flex-wrap gap-2">
-          {ZOOMS.map((zoom) => (
-            <button
-              key={zoom.id}
-              type="button"
-              aria-pressed={activeZoom === zoom.id}
-              onClick={() => zoomTo(zoom.id)}
-              className="chip"
-            >
-              {zoom.label}
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Zoom">
+          {ZOOMS.map((item) => (
+            <button key={item.id} type="button" className="chip" aria-pressed={zoom === item.id} onClick={() => setZoom(item.id)}>
+              {item.label}
             </button>
           ))}
         </div>
-        <p className="text-lg text-[#d7c4a3]">Zoom in for the periods inside each era. Left and right move between eras.</p>
+        {variant === "full" ? <p className="min-w-0 text-base text-[#d7c4a3] lg:text-lg" aria-live="polite">Now viewing {viewing}</p> : null}
       </div>
-      <div
-        ref={viewportRef}
-        className={`timeline-viewport mt-3 cursor-grab ${variant === "preview" ? "preview" : "full"}`}
-        style={{ ["--zoom" as string]: viewWidth }}
-        onPointerDown={(event) => {
-          if (event.pointerType !== "mouse" || event.button !== 0) return;
-          const el = viewportRef.current;
-          if (!el) return;
-          dragRef.current = { x: event.clientX, y: event.clientY, left: el.scrollLeft, top: el.scrollTop, moved: false };
-        }}
-        onPointerMove={(event) => {
-          const drag = dragRef.current;
-          const el = viewportRef.current;
-          if (!drag || !el) return;
-          const dx = event.clientX - drag.x;
-          const dy = event.clientY - drag.y;
-          if (Math.abs(dx) + Math.abs(dy) > 5) drag.moved = true;
-          el.scrollLeft = drag.left - dx;
-          el.scrollTop = drag.top - dy;
-        }}
-        onPointerUp={() => {
-          suppressClick.current = Boolean(dragRef.current?.moved);
-          dragRef.current = null;
-        }}
-        onClickCapture={(event) => {
-          if (!suppressClick.current) return;
-          event.preventDefault();
-          event.stopPropagation();
-          suppressClick.current = false;
-        }}
-      >
-        <div className="timeline-track" style={{ ["--zoom" as string]: viewWidth }}>
-          <div className="today-line" style={{ ["--t" as string]: todayT }} />
-          <div className="timeline-axis" aria-hidden="true">
-            {ticks.map((tick) => (
-              <span
-                key={`${tick.year}-${tick.label}`}
-                className={`tick ${tick.label === "Today" ? "font-semibold text-[#f0b45a]" : ""}`}
-                data-edge={tick.t < 0.03 ? "start" : tick.t > 0.97 ? "end" : undefined}
-                style={{ ["--t" as string]: tick.t }}
-              >
-                {tick.label}
-              </span>
-            ))}
-          </div>
-          <div className="timeline-lanes">
-            {lanes.map((laneEras, lane) => {
-              const open = laneEras.find((era) => era.id === openId);
-              const previousDepth = lane > 0 ? laneDepth[lane - 1] : laneDepth[lane];
-              return (
-                <div
-                  key={lane}
-                  className={`timeline-lane ${laneDepth[lane] !== previousDepth ? "lane-gap" : ""}`}
-                  onBlur={(event) => {
-                    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                      setExpanded((current) => (current && laneEras.some((era) => era.id === current) ? null : current));
-                    }
-                  }}
-                >
-                  <div className="lane-bars">
-                  {laneEras.map((era) => {
-                    const beside = era.beside;
-                    const side = era.side;
-                    const style = {
-                      ["--t0" as string]: era.visualStart,
-                      ["--box" as string]: era.box,
-                      ["--bar" as string]: era.bar,
-                    };
-                    const titles = `${era.count} ${era.count === 1 ? "title" : "titles"}`;
-                    const body = (
-                      <>
-                        {beside ? <span className="era-bar" /> : null}
-                        <span className="era-copy">
-                          <span className="era-name">{era.name}</span>
-                          <span className="sr-only">
-                            , {yearLabel(era.start, todayYear)} to {yearLabel(era.end, todayYear)},{" "}
-                          </span>
-                          <span className="era-count">{titles}</span>
-                        </span>
-                      </>
-                    );
-                    if (variant === "preview") {
-                      return (
-                        <Link
-                          key={era.id}
-                          id={`era-${era.id}`}
-                          href={`/history#era-${era.id}`}
-                          className="era-hit"
-                          data-depth={Math.min(era.depth, 2)}
-                          data-fit={beside ? "beside" : "inside"}
-                          data-side={side}
-                          style={style}
-                          onKeyDown={(event) => onKeyDown(era, event)}
-                        >
-                          {body}
-                        </Link>
-                      );
-                    }
-                    return (
-                      <button
-                        key={era.id}
-                        id={`era-${era.id}`}
-                        type="button"
-                        aria-expanded={openId === era.id}
-                        aria-controls={openId === era.id ? `era-panel-${era.id}` : undefined}
-                        className="era-hit"
-                        data-depth={Math.min(era.depth, 2)}
-                        data-fit={beside ? "beside" : "inside"}
-                        data-side={side}
-                        style={style}
-                        onFocus={() => setExpanded(era.id)}
-                        onClick={() => openEra(era.id)}
-                        onKeyDown={(event) => onKeyDown(era, event)}
-                      >
-                        {body}
-                      </button>
-                    );
-                  })}
-                  </div>
-                  {variant === "full" && open ? (
-                    <div id={`era-panel-${open.id}`} className="era-panel" style={{ ["--t0" as string]: yearToT(stops, open.start) }}>
-                      <div className="flex flex-wrap items-baseline justify-between gap-3">
-                        <div className="min-w-0">
-                          <h2 className="section-title wrap">{open.name}</h2>
-                          <p className="mt-1 text-base text-[#d7c4a3] lg:text-lg">
-                            {yearLabel(open.start, todayYear)} – {yearLabel(open.end, todayYear)} · {open.count}{" "}
-                            {open.count === 1 ? "title" : "titles"}
-                          </p>
-                        </div>
-                        <Link href={`/history/${open.id}`} className="chip">
-                          Open era
-                        </Link>
-                      </div>
-                      {open.posters.length > 0 ? (
-                        <ul className="mt-3 flex gap-3 overflow-x-auto py-2">
-                          {open.posters.map((poster) => (
-                            <li key={poster.src} className="w-28 shrink-0 sm:w-36">
-                              <Link href={poster.href} className="block rounded-xl">
-                                <Thumb poster={poster} large />
-                                <span className="wrap mt-2 block text-base leading-snug lg:text-lg">{poster.title}</span>
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      ) : null}
-                    </div>
-                  ) : null}
-                </div>
-              );
-            })}
-          </div>
+      {variant === "full" ? (
+        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Regions">
+          <button type="button" className="chip" aria-pressed={band === "all"} onClick={() => setBand("all")}>All regions</button>
+          {BANDS.map((item) => (
+            <button key={item.id} type="button" className="chip" aria-pressed={band === item.id} onClick={() => setBand(item.id)}>
+              {item.label}
+            </button>
+          ))}
         </div>
+      ) : null}
+      {variant === "full" ? (
+        <div className="era-jump relative mt-3 max-w-xl">
+          <label className="block text-base lg:text-lg" htmlFor="era-jump">
+            Find an era
+          </label>
+          <input
+            id="era-jump"
+            className="mt-1 w-full rounded-xl border border-[#8a7d6c] bg-[#191714] px-3 py-2 text-base lg:text-lg"
+            role="combobox"
+            aria-expanded={matches.length > 0}
+            aria-controls={matches.length > 0 ? "era-jump-list" : undefined}
+            aria-autocomplete="list"
+            value={query}
+            placeholder="Search eras"
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setActiveMatch(0);
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowDown") {
+                event.preventDefault();
+                setActiveMatch((index) => Math.min(matches.length - 1, index + 1));
+              } else if (event.key === "ArrowUp") {
+                event.preventDefault();
+                setActiveMatch((index) => Math.max(0, index - 1));
+              } else if (event.key === "Enter" && matches[activeMatch]) {
+                event.preventDefault();
+                choose(matches[activeMatch]);
+              } else if (event.key === "Escape" && query) {
+                event.stopPropagation();
+                setQuery("");
+              }
+            }}
+          />
+          {matches.length > 0 ? (
+            <ul id="era-jump-list" role="listbox" className="absolute z-20 mt-1 w-full rounded-xl border border-[#8a7d6c] bg-[#191714] p-1">
+              {matches.map((era, index) => (
+                <li key={era.id}>
+                  <button type="button" role="option" aria-selected={index === activeMatch} className={`w-full rounded-lg px-3 py-2 text-left text-base lg:text-lg ${index === activeMatch ? "bg-[#f0b45a] text-[#1a140c]" : ""}`} onClick={() => choose(era)}>
+                    {era.name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      ) : null}
+
+      <div className="relative mt-4 hidden lg:block">
+        <div
+          ref={scroller}
+          className="tl-scroll"
+          data-preview={variant === "preview" ? "true" : "false"}
+          tabIndex={0}
+          aria-label="Timeline"
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onClickCapture={(event) => {
+            if (!suppressClick.current) return;
+            event.preventDefault();
+            event.stopPropagation();
+            suppressClick.current = false;
+          }}
+          onKeyDown={(event) => {
+            if (event.target !== event.currentTarget) return;
+            if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+              event.preventDefault();
+              const el = scroller.current;
+              if (!el) return;
+              el.scrollBy({ left: (event.key === "ArrowRight" ? 1 : -1) * el.clientWidth * 0.6, behavior: reducedMotion() ? "auto" : "smooth" });
+            }
+          }}
+        >
+          <Swimlane
+            groups={swimGroups}
+            ticks={ticks}
+            todayT={yearToT(stops, todayYear)}
+            todayYear={todayYear}
+            viewWidth={viewWidth}
+            openId={openId}
+            hotId={hot?.id ?? null}
+            preview={variant === "preview"}
+            onToggle={toggle}
+            onHot={showHot}
+            onKey={(id, key) => move("lane", id, key)}
+          />
+        </div>
+        {edges.left ? <span className="tl-fade tl-fade-left" aria-hidden="true" /> : null}
+        {edges.right ? <span className="tl-fade tl-fade-right" aria-hidden="true" /> : null}
+        {edges.left ? (
+          <button type="button" className="tl-arrow tl-arrow-left" aria-label="Scroll timeline earlier" onClick={() => scroller.current?.scrollBy({ left: -Math.max(240, (scroller.current?.clientWidth || 0) * 0.7), behavior: reducedMotion() ? "auto" : "smooth" })}>
+            <span aria-hidden="true">‹</span>
+          </button>
+        ) : null}
+        {edges.right ? (
+          <button type="button" className="tl-arrow tl-arrow-right" aria-label="Scroll timeline later" onClick={() => scroller.current?.scrollBy({ left: Math.max(240, (scroller.current?.clientWidth || 0) * 0.7), behavior: reducedMotion() ? "auto" : "smooth" })}>
+            <span aria-hidden="true">›</span>
+          </button>
+        ) : null}
       </div>
+
+      {variant === "full" ? (
+        <div
+          className="tl-map mt-3 hidden lg:block"
+          role="slider"
+          tabIndex={0}
+          aria-label="Timeline overview"
+          aria-valuemin={Math.round(tToYear(stops, 0))}
+          aria-valuemax={Math.round(tToYear(stops, 1))}
+          aria-valuenow={Math.round(tToYear(stops, (windowFrame.start + windowFrame.end) / 2))}
+          aria-valuetext={`Now viewing ${viewing}`}
+          onKeyDown={(event) => {
+            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+            event.preventDefault();
+            event.stopPropagation();
+            nudge(event.key === "ArrowRight" ? 0.06 : -0.06);
+          }}
+          onPointerDown={(event) => {
+            const target = event.currentTarget;
+            const place = (clientX: number) => {
+              const rect = target.getBoundingClientRect();
+              const t = (clientX - rect.left) / Math.max(1, rect.width);
+              anchorRef.current = { t: Math.max(0, Math.min(1, t)), ratio: 0.5 };
+              applyAnchor();
+              syncFrame();
+            };
+            place(event.clientX);
+            target.setPointerCapture(event.pointerId);
+            const onMove = (move: PointerEvent) => place(move.clientX);
+            const onUp = () => {
+              target.removeEventListener("pointermove", onMove);
+              target.removeEventListener("pointerup", onUp);
+            };
+            target.addEventListener("pointermove", onMove);
+            target.addEventListener("pointerup", onUp);
+          }}
+        >
+          {placed.map((era) => (
+            <span key={era.id} className="tl-map-bar" style={{ left: `${era.t0 * 100}%`, width: `${Math.max(era.span * 100, 0.6)}%` }} />
+          ))}
+          <span className="tl-window" style={{ left: `${windowFrame.start * 100}%`, width: `${Math.max((windowFrame.end - windowFrame.start) * 100, 2)}%` }} />
+        </div>
+      ) : null}
+
+      {variant === "preview" ? (
+        <div className="mt-4 space-y-5 lg:hidden">
+          {previewGroups.map((group) => (
+            <section key={group.id} aria-labelledby={`preview-${group.id}`}>
+              <h2 id={`preview-${group.id}`} className="band-sticky">{group.label}</h2>
+              <ul className="mt-2 space-y-2">
+                {group.eras.map((era) => (
+                  <li key={era.id}>
+                    <Link href={`/history?era=${era.id}`} className="era-row">
+                      <span className="min-w-0 flex-1 px-3 py-3">
+                        <span className="block text-lg">{era.name}</span>
+                        <span className="mt-1 block text-base text-[#d7c4a3]">{yearLabel(era.start, todayYear)} – {yearLabel(era.end, todayYear)} · {countLabel(era.count)}</span>
+                      </span>
+                      <span className="flex shrink-0 gap-2 pr-3">
+                        {era.posters.slice(0, 2).map((poster) => <Thumb key={poster.src} poster={poster} />)}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      ) : (
+        <EraList
+          groups={listGroups}
+          todayYear={todayYear}
+          openId={openId}
+          sheet={narrow}
+          stops={stops}
+          onToggle={toggle}
+          onKey={(id, key) => move("list", id, key)}
+        />
+      )}
+
+      {hot && hotEra ? (
+        <div
+          className="era-hover"
+          style={{ top: hot.top, left: hot.left, maxHeight: hot.maxHeight }}
+          role="region"
+          aria-label={`${hotEra.name} preview`}
+          onMouseEnter={() => window.clearTimeout(hoverTimer.current)}
+          onMouseLeave={() => showHot(null, null)}
+        >
+          <p className="section-title">{hotEra.name}</p>
+          <p className="mt-1 text-base text-[#d7c4a3]">
+            {yearLabel(hotEra.start, todayYear)} – {yearLabel(hotEra.end, todayYear)} · {countLabel(hotEra.count)} verified
+          </p>
+          {hotEra.posters.length > 0 ? (
+            <ul className="mt-3 space-y-2">
+              {hotEra.posters.slice(0, 3).map((poster) => (
+                <li key={poster.src + poster.title} className="flex items-center gap-3">
+                  <Thumb poster={poster} />
+                  <span className="min-w-0 text-base leading-snug">{poster.title}</span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {hotChildren.length > 0 ? (
+            <p className="mt-3 text-base">Periods inside: {hotChildren.map((child) => child.name).join(", ")}</p>
+          ) : null}
+          <Link href={variant === "preview" ? `/history?era=${hotEra.id}` : `/history/${hotEra.id}`} className="chip mt-3">
+            Open era
+          </Link>
+        </div>
+      ) : null}
     </section>
   );
 }

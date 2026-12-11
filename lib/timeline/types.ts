@@ -14,5 +14,6 @@ export type TimelineEra = {
   depth: number;
   lane: number;
   count: number;
+  band: string;
   posters: TimelinePoster[];
 };
